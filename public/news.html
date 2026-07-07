@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>News - VLEGI Space Capsule</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #03070f; --surface: rgba(10,16,26,0.9); --surface-soft: rgba(12,20,32,0.72);
+    --border: rgba(180,210,235,0.12); --border-hover: rgba(124,199,255,0.46);
+    --text-primary: #f7fbff; --text-secondary: rgba(226,235,244,0.72); --text-muted: rgba(198,211,225,0.48);
+    --accent: #7cc7ff; --accent-strong: #3aa7ff; --accent-glow: rgba(124,199,255,0.18); --radius: 8px;
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { background: var(--bg); }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background:
+      radial-gradient(circle at 16% 8%, rgba(58,167,255,0.14), transparent 30%),
+      radial-gradient(circle at 82% 18%, rgba(201,213,223,0.08), transparent 28%),
+      linear-gradient(180deg, #02060d 0%, var(--bg) 52%, #050911 100%);
+    color: var(--text-primary); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  h1, h2, h3 { font-family: 'Poppins', sans-serif; font-weight: 600; line-height: 1.2; }
+  h2 { font-size: clamp(28px, 4vw, 42px); margin-bottom: 12px; }
+  .section-subtitle { color: var(--accent); font-size: 13px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; font-family: 'Inter', sans-serif; }
+
+  /* 页面样式说明：保留原有结构，仅用于视觉样式。 */
+  .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; padding: 18px clamp(22px, 4vw, 60px); transition: all 0.4s; font-family: 'Inter', sans-serif; background: rgba(3,7,15,0.52); border-bottom: 1px solid rgba(124,199,255,0.12); backdrop-filter: blur(10px); }
+  .nav.scrolled { background: rgba(3,7,15,0.94); backdrop-filter: blur(18px); border-bottom: 1px solid rgba(124,199,255,0.16); }
+  .nav-logo { font-size: 19px; font-weight: 700; letter-spacing: 3px; color: #fff; text-decoration: none; }
+  .nav-logo span { font-weight: 300; color: var(--accent); }
+  .nav-back { color: var(--text-secondary); text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; transition: color 0.3s; display: flex; align-items: center; gap: 8px; }
+  .nav-back:hover { color: #fff; }
+  .nav-back .arrow { font-size: 18px; transition: transform 0.3s; }
+  .nav-back:hover .arrow { transform: translateX(-4px); }
+  @media (max-width: 768px) { .nav { padding: 16px 24px; } }
+
+  /* 页面样式说明：保留原有结构，仅用于视觉样式。 */
+  .news-header { padding: 150px clamp(20px, 5vw, 60px) 66px; text-align: center; position: relative; overflow: hidden; }
+  .news-header::after { content: ''; position: absolute; left: 50%; bottom: 20px; width: min(720px, 86vw); height: 1px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, rgba(124,199,255,0.36), transparent); }
+  .news-header h1 { font-size: clamp(42px, 6vw, 72px); margin-bottom: 16px; letter-spacing: 0; }
+  .news-header p { color: var(--text-secondary); font-size: 17px; font-weight: 300; max-width: 760px; margin: 0 auto; line-height: 1.8; }
+  .news-header .header-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 28px; }
+  .news-chip { min-height: 38px; display: inline-flex; align-items: center; padding: 0 16px; border: 1px solid var(--border); border-radius: 999px; color: rgba(226,235,244,0.82); font: 600 12px/1 'Inter', sans-serif; letter-spacing: 1px; text-transform: uppercase; background: rgba(255,255,255,0.03); }
+  @media (max-width: 768px) { .news-header { padding: 116px 18px 46px; } .news-header p { font-size: 15px; } }
+
+  /* 页面样式说明：保留原有结构，仅用于视觉样式。 */
+  section { padding: 44px clamp(20px, 5vw, 60px) 92px; }
+  @media (max-width: 768px) { section { padding: 22px 18px 68px; } }
+  .container { max-width: 1180px; margin: 0 auto; }
+  .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+  @media (max-width: 1024px) { .news-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px)  { .news-grid { grid-template-columns: 1fr; } }
+
+  .news-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden; cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+    min-height: 100%; display: flex; flex-direction: column; box-shadow: 0 18px 44px rgba(0,0,0,0.24);
+  }
+  .news-card.featured { grid-column: span 2; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); min-height: 360px; }
+  .news-card:hover { border-color: var(--border-hover); transform: translateY(-4px); box-shadow: 0 24px 56px rgba(0,0,0,0.46), 0 0 28px rgba(124,199,255,0.12); }
+  .news-card-img { height: 218px; overflow: hidden; background: #0a0a0f; position: relative; }
+  .news-card-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(2,6,13,0.32)); }
+  .news-card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+  .news-card.featured .news-card-img { height: 100%; min-height: 360px; }
+  .news-card:hover .news-card-img img { transform: scale(1.05); }
+  .news-card-body { padding: 24px 24px 26px; display: flex; flex-direction: column; flex: 1; }
+  .news-card-body .nc-date { font-size: 11px; color: var(--accent); font-family: 'Inter', sans-serif; letter-spacing: 1.5px; margin-bottom: 10px; text-transform: uppercase; font-weight: 700; }
+  .news-card-body h3 { font-size: 19px; margin-bottom: 10px; line-height: 1.28; }
+  .news-card.featured .news-card-body h3 { font-size: clamp(26px, 3vw, 36px); }
+  .news-card-body p { font-size: 14px; color: var(--text-secondary); font-weight: 300; line-height: 1.72; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .news-card-body .nc-read { display: inline-flex; align-items: center; margin-top: auto; padding-top: 22px; color: var(--accent); font-size: 12px; font-weight: 700; font-family: 'Inter', sans-serif; letter-spacing: 1px; text-transform: uppercase; }
+  .news-card:hover .nc-read { color: #fff; }
+  @media (max-width: 900px) { .news-card.featured { grid-column: span 1; display: flex; min-height: 100%; } .news-card.featured .news-card-img { height: 240px; min-height: 0; } }
+
+  /* 页面样式说明：保留原有结构，仅用于视觉样式。 */
+  .article-overlay { position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,0.94); backdrop-filter: blur(12px); display: flex; align-items: center; justify-content: center; opacity: 0; visibility: hidden; transition: all 0.3s; padding: 40px; cursor: pointer; }
+  .article-overlay.open { opacity: 1; visibility: visible; }
+  .article-modal { background: #07101c; border: 1px solid var(--border); border-radius: var(--radius); max-width: 900px; width: 100%; max-height: 88vh; overflow-y: auto; cursor: default; padding: 0; transform: scale(0.95); transition: transform 0.35s; box-shadow: 0 28px 80px rgba(0,0,0,0.56); }
+  .article-overlay.open .article-modal { transform: scale(1); }
+  .article-hero { width: 100%; height: 300px; object-fit: cover; display: none; background: #02060d; }
+  .article-modal.has-cover .article-hero { display: block; }
+  .article-content { padding: clamp(28px, 5vw, 46px); }
+  .article-modal h2 { font-size: clamp(26px, 3vw, 38px); margin-bottom: 10px; }
+  .article-modal .am-date { color: var(--accent); font-size: 12px; font-family: 'Inter', sans-serif; margin-bottom: 24px; letter-spacing: 1px; text-transform: uppercase; font-weight: 700; }
+  .article-modal .am-body { color: var(--text-secondary); font-size: 15px; line-height: 1.95; font-weight: 300; }
+  .article-modal .am-body img { max-width: 100%; border-radius: 4px; margin: 16px 0; }
+  .article-modal .am-close { position: absolute; top: 20px; right: 24px; background: none; border: none; color: rgba(255,255,255,0.5); font-size: 30px; cursor: pointer; transition: color 0.3s; z-index: 2; }
+  .article-modal .am-close:hover { color: #fff; }
+  @media (max-width: 768px) { .article-overlay { padding: 16px; } .article-hero { height: 220px; } }
+
+  /* 页面样式说明：保留原有结构，仅用于视觉样式。 */
+  footer { background: #050505; border-top: 1px solid var(--border); padding: 60px 60px 30px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; max-width: 1280px; margin: 0 auto; }
+  @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+  .footer-col h4 { font-size: 14px; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 2px; font-family: 'Inter', sans-serif; }
+  .footer-col p, .footer-col a { font-size: 13px; color: var(--text-muted); text-decoration: none; display: block; margin-bottom: 8px; font-weight: 300; transition: color 0.3s; }
+  .footer-col a:hover { color: #fff; }
+  .footer-bottom { max-width: 1280px; margin: 40px auto 0; padding-top: 24px; border-top: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--text-muted); }
+
+  /* 页面样式说明：保留原有结构，仅用于视觉样式。 */
+  .side-contact { position: fixed; right: 0; top: 50%; transform: translateY(-50%); z-index: 998; display: flex; flex-direction: column; gap: 1px; }
+  .sc-item { position: relative; display: flex; align-items: center; justify-content: flex-end; }
+  .sc-btn { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: rgba(20,20,25,0.92); border: 1px solid rgba(255,255,255,0.08); border-right: none; color: rgba(255,255,255,0.75); cursor: pointer; transition: all 0.3s; position: relative; z-index: 2; text-decoration: none; }
+  .sc-btn:hover { background: var(--surface); color: var(--accent); border-color: rgba(33,150,243,0.25); }
+  .sc-btn svg { width: 18px; height: 18px; fill: currentColor; }
+  .sc-panel { position: absolute; right: 54px; top: 50%; transform: translateY(-50%); background: var(--surface); color: var(--text-primary); padding: 10px 16px; border-radius: 4px; font-size: 13px; white-space: nowrap; font-family: 'Inter', sans-serif; font-weight: 500; border: 1px solid var(--border); opacity: 0; visibility: hidden; pointer-events: none; transition: all 0.25s; box-shadow: 0 4px 24px rgba(0,0,0,0.4); }
+  .sc-item:hover .sc-panel { opacity: 1; visibility: visible; }
+  .sc-panel a { color: var(--accent); text-decoration: none; }
+  .sc-qr-popup { position: absolute; right: 54px; top: 50%; transform: translateY(-50%); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px; text-align: center; opacity: 0; visibility: hidden; pointer-events: none; transition: all 0.25s; box-shadow: 0 8px 32px rgba(0,0,0,0.5); z-index: 10; }
+  .sc-item.qr-open .sc-qr-popup { opacity: 1; visibility: visible; pointer-events: auto; }
+  .sc-qr-popup img { width: 140px; height: 140px; border-radius: 4px; background: #fff; object-fit: contain; }
+  .sc-qr-popup span { display: block; margin-top: 8px; font-size: 11px; color: var(--text-muted); font-family: 'Inter', sans-serif; }
+  @media (max-width: 768px) { .side-contact { right: 0; top: auto; bottom: 0; transform: none; flex-direction: row; } .sc-btn { width: 38px; height: 38px; } }
+
+  /* 页面样式说明：保留原有结构，仅用于视觉样式。 */
+  .loading-state, .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); grid-column: 1/-1; }
+  .loading-state { color: var(--text-muted); }
+  .empty-state { color: var(--text-muted); font-size: 15px; }
+</style>
+<script src="/js/lang.js"></script>
+</head>
+<body data-i18n-title="meta.newsTitle">
+
+<!-- Nav -->
+<nav class="nav" id="nav">
+  <a href="index.html" class="nav-back"><span aria-hidden="true">&larr;</span> <span data-i18n="nav.backHome">Back to Home</span></a>
+  <a href="index.html" class="nav-logo">VLEGI<span>.</span></a>
+</nav>
+
+<!-- Header -->
+<div class="news-header">
+  <p class="section-subtitle" data-i18n="newsPage.subtitle">News & Insights</p>
+  <h1 data-i18n="newsPage.title">Prefab Living Insights</h1>
+  <p data-i18n="newsPage.desc">Explore VLEGI project stories, modular housing trends, and product insights for resorts, glamping camps, scenic destinations, and commercial spaces.</p>
+  <div class="header-actions">
+    <span class="news-chip" data-i18n="newsPage.chip1">Space Capsule Homes</span>
+    <span class="news-chip" data-i18n="newsPage.chip2">Global Projects</span>
+    <span class="news-chip" data-i18n="newsPage.chip3">Factory Direct</span>
+  </div>
+</div>
+
+<!-- News Grid -->
+<section>
+  <div class="container">
+    <div class="news-grid" id="newsGrid">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Article Modal -->
+<div class="article-overlay" id="articleOverlay">
+  <div class="article-modal">
+    <button class="am-close" id="articleClose">&times;</button>
+    <img class="article-hero" id="articleHero" alt="">
+    <div class="article-content">
+      <h2 id="articleTitle"></h2>
+      <div class="am-date" id="articleDate"></div>
+      <div class="am-body" id="articleBody"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Side Contact -->
+<div class="side-contact" id="sideContact">
+  <div class="sc-item"><a class="sc-btn" href="mailto:lebronyi@ganqiglobal.com"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a><div class="sc-panel"><a href="mailto:lebronyi@ganqiglobal.com">lebronyi@ganqiglobal.com</a></div></div>
+  <div class="sc-item"><a class="sc-btn" href="tel:+86-18827911331"><svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></a><div class="sc-panel"><a href="tel:+86-18827911331">+86-18827911331</a></div></div>
+  <div class="sc-item" data-qr="wechat"><div class="sc-btn"><svg viewBox="0 0 24 24"><path d="M8.69 12.06c0-.5.4-.9.9-.9h.01c.5 0 .9.4.9.9 0 .5-.4.9-.9.9h-.01a.9.9 0 01-.9-.9zm4.67-.9c-.5 0-.9.4-.9.9 0 .5.4.9.9.9h.01c.5 0 .9-.4.9-.9 0-.5-.4-.9-.9-.9h-.01zm-3.84-1.29c-2.78 0-5.13 2.03-5.13 4.64 0 1.39.68 2.65 1.77 3.5l-.62 1.86 2.04-1.13c.62.27 1.29.41 1.98.41.22 0 .43-.01.64-.04-.06-.26-.1-.54-.1-.82 0-2.76 2.36-5 5.27-5 .29 0 .57.02.85.07A4.84 4.84 0 009.52 9.87zm6.24.56c-2.47 0-4.47 1.91-4.47 4.26 0 2.36 2 4.26 4.47 4.26.78 0 1.53-.19 2.19-.54l1.77.98-.53-1.63a4.11 4.11 0 001.49-3.07c0-2.35-2-4.26-4.47-4.26h-.45zm2.17 2.26c.25 0 .45.2.45.45s-.2.45-.45.45h-.01a.45.45 0 01-.45-.45c0-.25.2-.45.45-.45h.01zm-3.33 0c.25 0 .45.2.45.45s-.2.45-.45.45h-.01a.45.45 0 01-.45-.45c0-.25.2-.45.45-.45h.01z"/></svg></div><div class="sc-qr-popup"><img src="images/contact/wechat.png" alt="WeChat QR"><span>扫码添加微信</span></div></div>
+  <div class="sc-item" data-qr="whatsapp"><div class="sc-btn"><svg viewBox="0 0 24 24"><path d="M17.47 14.41c-.29-.14-1.69-.83-1.95-.93-.26-.09-.45-.14-.64.15-.19.28-.74.92-.91 1.11-.16.19-.33.21-.62.07-.29-.14-1.22-.45-2.32-1.43-.86-.77-1.44-1.71-1.61-2-.16-.29-.02-.44.13-.59.13-.13.29-.34.43-.5.14-.17.2-.29.29-.49.1-.19.05-.37-.02-.51-.07-.15-.64-1.55-.88-2.12-.23-.56-.47-.48-.64-.5-.16-.01-.35-.01-.54-.01-.19 0-.49.07-.74.34-.26.27-.98.96-.98 2.33 0 1.38 1 2.71 1.14 2.9.14.18 1.97 3.01 4.78 4.22.66.29 1.18.46 1.59.59.67.21 1.28.18 1.76.11.53-.08 1.65-.67 1.88-1.32.23-.65.23-1.21.16-1.33-.07-.11-.25-.18-.54-.32zM12 2C6.48 2 2 6.48 2 12c0 1.85.49 3.66 1.42 5.23L2 22l4.96-1.31A10.01 10.01 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18.38c-1.58 0-3.13-.41-4.49-1.17l-.32-.19-2.93.77.78-2.85-.21-.33A8.25 8.25 0 013.62 12c0-4.62 3.76-8.38 8.38-8.38s8.38 3.76 8.38 8.38-3.76 8.38-8.38 8.38z"/></svg></div><div class="sc-qr-popup"><img src="images/contact/WhatsApp.png" alt="WhatsApp QR"><span>WhatsApp 扫码联系</span></div></div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col"><h4>VLEGI Space Capsule</h4><p>Ganqi Overseas International - A global provider of modular mobile housing solutions.</p></div>
+    <div class="footer-col"><h4>Product</h4><a href="index.html#products">VLEGI Standard</a><a href="index.html#products">Modular Series</a><a href="index.html#products">Office Series</a></div>
+    <div class="footer-col"><h4>Support</h4><a href="index.html#cooperation">Cooperation Process</a><a href="index.html#advantages">Specifications</a><a href="index.html#contact">After Sales</a></div>
+    <div class="footer-col"><h4>Contact</h4><a href="mailto:info@vlegi-capsule.com">info@vlegi-capsule.com</a><a href="#">Jiangxi, China</a></div>
+  </div>
+  <div class="footer-bottom">© 2026 VLEGI Space Capsule · Ganqi Overseas International. All rights reserved.</div>
+</footer>
+
+<script>
+// 页面脚本逻辑说明：保留原有业务交互。
+let newsArticles = [];
+async function loadNews() {
+  const grid = document.getElementById('newsGrid');
+  try {
+    const res = await fetch('/api/front/news');
+    const articles = await res.json();
+    newsArticles = Array.isArray(articles) ? articles : [];
+    if (!newsArticles.length) {
+      grid.innerHTML = `<div class="empty-state" data-i18n="newsPage.empty">${window.i18nText('newsPage.empty')}</div>`;
+      return;
+    }
+    grid.innerHTML = newsArticles.map((a, index) => `
+      <div class="news-card ${index === 0 ? 'featured' : ''}" onclick="openArticle(${index})">
+        ${a.cover_img ? `<div class="news-card-img"><img src="${escAttr(a.cover_img)}" alt="${escAttr(a.title)}" onerror="this.parentElement.style.display='none'"></div>` : ''}
+        <div class="news-card-body">
+          <div class="nc-date">${formatDate(a.created_at)}</div>
+          <h3>${escHtml(a.title)}</h3>
+          <p>${escHtml(a.summary || '')}</p>
+          <span class="nc-read" data-i18n="newsPage.readMore">${window.i18nText('newsPage.readMore')}</span>
+        </div>
+      </div>
+    `).join('');
+  } catch (err) {
+    grid.innerHTML = `<div class="empty-state" data-i18n="newsPage.loadError">${window.i18nText('newsPage.loadError')}</div>`;
+  }
+}
+
+// 页面脚本逻辑说明：保留原有业务交互。
+const overlay = document.getElementById('articleOverlay');
+function openArticle(index) {
+  const article = newsArticles[index] || {};
+  const modal = overlay.querySelector('.article-modal');
+  const hero = document.getElementById('articleHero');
+  document.getElementById('articleTitle').textContent = article.title || '';
+  document.getElementById('articleDate').textContent = formatDate(article.created_at);
+  if (article.cover_img) {
+    hero.src = article.cover_img;
+    hero.alt = article.title || '';
+    modal.classList.add('has-cover');
+  } else {
+    hero.removeAttribute('src');
+    hero.alt = '';
+    modal.classList.remove('has-cover');
+  }
+  document.getElementById('articleBody').innerHTML = escHtml(article.content || window.i18nText('newsPage.noContent')).replace(/\n/g, '<br>');
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeArticle() {
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.getElementById('articleClose').addEventListener('click', (e) => { e.stopPropagation(); closeArticle(); });
+overlay.addEventListener('click', function(e) { if (e.target === overlay) closeArticle(); });
+document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && overlay.classList.contains('open')) closeArticle(); });
+
+// 页面脚本逻辑说明：保留原有业务交互。
+function formatDate(d) { if (!d) return ''; return new Date(d.replace(' ','T') + 'Z').toLocaleDateString(document.documentElement.lang || 'en-US', { year:'numeric', month:'long', day:'numeric' }); }
+function escHtml(s) { const d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
+function escAttr(s) { return (s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+// 页面脚本逻辑说明：保留原有业务交互。
+window.addEventListener('scroll', () => { document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 80); });
+
+// 页面脚本逻辑说明：保留原有业务交互。
+document.querySelectorAll('.sc-item[data-qr]').forEach(item => {
+  item.querySelector('.sc-btn').addEventListener('click', function(e) {
+    e.preventDefault();
+    const wasOpen = item.classList.contains('qr-open');
+    document.querySelectorAll('.sc-item.qr-open').forEach(el => el.classList.remove('qr-open'));
+    if (!wasOpen) item.classList.add('qr-open');
+  });
+});
+document.addEventListener('click', function(e) { if (!e.target.closest('.sc-item[data-qr]')) document.querySelectorAll('.sc-item.qr-open').forEach(el => el.classList.remove('qr-open')); });
+
+// 页面脚本逻辑说明：保留原有业务交互。
+loadNews();
+window.addEventListener('vlegi:lang-change', loadNews);
+</script>
+</body>
+</html>

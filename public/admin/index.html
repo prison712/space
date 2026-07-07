@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>后台首页 - VLEGI Admin</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="/admin/admin-ui.css" rel="stylesheet">
+<style>
+  body { background:#0a0a0a; color:#ccc; }
+  .navbar-admin { background:#111; border-bottom:1px solid rgba(255,255,255,0.08); }
+  .navbar-admin .navbar-brand { color:#2196F3; font-weight:600; }
+  .nav-link { color:rgba(255,255,255,0.6) !important; }
+  .nav-link:hover, .nav-link.active { color:#fff !important; }
+  .table { color:#ccc; }
+  .table th { border-color:rgba(255,255,255,0.08); color:#999; font-size:12px; text-transform:uppercase; }
+  .table td { border-color:rgba(255,255,255,0.05); font-size:13px; }
+  .badge-type { font-size:10px; padding:3px 8px; }
+</style>
+<script src="/js/lang.js"></script>
+</head>
+<body data-i18n-title="meta.adminHomeTitle">
+
+<!-- 页面结构说明 -->
+<nav class="navbar navbar-admin navbar-expand">
+  <div class="container">
+    <a class="navbar-brand" href="/admin/index.html" data-i18n="admin.brand">VLEGI Admin</a>
+    <ul class="navbar-nav ms-auto">
+      <li class="nav-item"><a class="nav-link active" href="/admin/index.html" data-i18n="admin.dashboard">控制台</a></li>
+      <li class="nav-item"><a class="nav-link" href="/admin/product.html" data-i18n="admin.productMgmt">产品管理</a></li>
+      <li class="nav-item"><a class="nav-link" href="/admin/news.html" data-i18n="admin.newsMgmt">新闻管理</a></li>
+      <li class="nav-item"><a class="nav-link" href="/admin/visit.html" data-i18n="admin.visitStats">流量统计</a></li>
+      <li class="nav-item"><a class="nav-link" href="/" data-i18n="admin.returnSite">返回官网</a></li>
+      <li class="nav-item"><button class="nav-link btn btn-link" onclick="logout()" data-i18n="admin.logout">退出</button></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="text-white m-0" data-i18n="admin.messages">访客留言</h4>
+    <span class="text-muted small" id="contactCount"></span>
+  </div>
+
+  <div class="table-responsive">
+    <table class="table table-dark table-striped">
+      <thead>
+        <tr><th data-i18n="admin.id">ID</th><th data-i18n="admin.name">姓名</th><th data-i18n="admin.email">邮箱</th><th data-i18n="admin.projectType">项目类型</th><th data-i18n="admin.message">留言</th><th data-i18n="admin.time">时间</th></tr>
+      </thead>
+      <tbody id="contactTable"><tr><td colspan="6" class="text-center text-muted" data-i18n="admin.loading">加载中...</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+// 页面脚本逻辑说明：保留原有业务交互。
+async function checkAuth() {
+  const res = await fetch('/admin/check');
+  const data = await res.json();
+  if (!data.loggedIn) window.location.href = '/admin/login.html';
+  return data.loggedIn;
+}
+
+// 页面脚本逻辑说明：保留原有业务交互。
+async function logout() {
+  await fetch('/admin/logout', { method: 'POST' });
+  window.location.href = '/admin/login.html';
+}
+
+// 页面脚本逻辑说明：保留原有业务交互。
+async function loadContacts() {
+  try {
+    const res = await fetch('/api/contacts');
+    const rows = await res.json();
+    const tbody = document.getElementById('contactTable');
+    document.getElementById('contactCount').textContent = rows.length + ' ' + window.i18nText('admin.messages');
+
+    if (!rows.length) {
+      tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted py-4" data-i18n="admin.noMessages">${window.i18nText('admin.noMessages')}</td></tr>`;
+      return;
+    }
+
+    const typeBadge = { resort:'度假酒店', glamping:'露营', government:'政府应急', realestate:'房产开发', other:'其他' };
+    tbody.innerHTML = rows.map(r => `
+      <tr>
+        <td>${r.id}</td>
+        <td>${esc(r.name)}</td>
+        <td>${esc(r.email)}</td>
+        <td><span class="badge bg-secondary badge-type">${typeBadge[r.project_type] || r.project_type || '-'}</span></td>
+        <td style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(r.message||'')}">${esc(r.message||'-')}</td>
+        <td style="white-space:nowrap;">${(r.created_at||'').slice(0,16)}</td>
+      </tr>`).join('');
+  } catch (err) {
+    document.getElementById('contactTable').innerHTML = `<tr><td colspan="6" class="text-center text-danger py-4">${window.i18nText('newsPage.loadError')}</td></tr>`;
+  }
+}
+
+function esc(s) { const d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
+
+checkAuth().then(loadContacts);
+window.addEventListener('vlegi:lang-change', loadContacts);
+</script>
+</body>
+</html>

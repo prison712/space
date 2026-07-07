@@ -1,0 +1,15 @@
+{
+  "name": "vlegi-capsule",
+  "version": "1.0.0",
+  "description": "VLEGI Space Capsule — Modular Prefab Housing Website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "express-session": "^1.19.0",
+    "multer": "^2.2.0",
+    "sql.js": "^1.12.0"
+  }
+}

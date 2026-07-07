@@ -1,0 +1,163 @@
+太空舱产品详细信息文档
+太空舱产品详细信息文档
+本文档包含所有太空舱产品的详细参数和描述，用于AI生成产品二级页面参考。
+一、模块化太空舱系列
+产品型号：V3
+产品系列：模块化太空舱系列
+户型：一室一卫（One bedroom and one bathroom）
+入住人数：2人
+建筑面积：19.8㎡
+建筑尺寸：5.5(L)×3.6(W)×3.2(H)m
+产品描述：太空舱V3是一款紧凑型模块化移动房屋，外观采用简约现代的灰色设计，搭配黄色装饰线条，科技感十足。舱体采用高强度铝合金框架和聚氨酯保温层，具备良好的隔音隔热性能。内部布局合理，卧室与卫浴分区明确，270°全景落地窗带来充足自然光线。整体体积小巧，运输便捷，适合单人或双人居住，可快速部署于景区、营地等多种场景。
+温度适应范围：-40℃ 至 +55℃
+产品型号：V3b
+产品系列：模块化太空舱系列
+户型：一室一卫一阳台（One bedroom, one balcony, and one bathroom）
+入住人数：2人
+建筑面积：23.76㎡
+建筑尺寸：6.6(L)×3.6(W)×3.2(H)m
+产品描述：太空舱V3b在V3基础上增加了露天阳台设计，将自然景观与居住空间完美融合。阳台采用玻璃护栏，既安全又不遮挡视野，让住户可以足不出户就能享受户外美景。舱体外观延续了模块化系列的科技感设计，灰色主体搭配黄色装饰线条。内部空间布局紧凑而合理，卧室、卫浴功能齐全，适合追求生活品质的双人居住。
+产品标语：露天阳台，把森林搬进卧室（Outdoor balcony, bring the forest into the bedroom）
+温度适应范围：-40℃ 至 +55℃
+产品型号：V5
+产品系列：模块化太空舱系列
+户型：一室一厨一卫（One bedroom, one kitchen, and one bathroom）
+入住人数：2人
+建筑面积：27.72㎡
+建筑尺寸：7.7(L)×3.6(W)×3.2(H)m
+产品描述：太空舱V5增加了独立厨房空间，满足长期居住的烹饪需求。舱体采用模块化设计，工厂预制生产，现场快速组装。外观设计简约大气，灰色主体搭配黄色线条装饰，科技感与现代感兼具。内部功能齐全，卧室、厨房、卫浴分区明确，大面积落地窗保证充足采光。配备智能家居系统，支持一键控制灯光、空调等设备。适合中长期旅居使用，可应用于民宿、营地、度假屋等场景。
+温度适应范围：-40℃ 至 +55℃
+产品型号：V5b
+产品系列：模块化太空舱系列
+户型：一室一厨一卫一阳台（One bedroom, one kitchen, one bathroom, and one balcony）
+入住人数：2人
+建筑面积：31.68㎡
+建筑尺寸：8.8(L)×3.6(W)×3.2(H)m
+产品描述：太空舱V5b是V5的升级版本，在一室一厨一卫的基础上增加了露天阳台，打造更舒适的居住体验。阳台空间宽敞，可放置休闲桌椅，是观景、休憩的绝佳场所。舱体外观延续了模块化系列的经典设计，灰色主体搭配黄色装饰线条，科技感十足。内部空间布局合理，厨房设施齐全，卧室宽敞舒适，卫浴功能完善。大面积落地窗与阳台门形成通透视野，让室内外空间无缝衔接。
+产品标语：露天阳台，把森林搬进卧室（Outdoor balcony, bring the forest into the bedroom）
+温度适应范围：-40℃ 至 +55℃
+产品型号：V7
+产品系列：模块化太空舱系列
+户型：一室一厅一厨一卫（One bedroom, one living room, one kitchen, one bathroom）
+入住人数：2-4人
+建筑面积：35.64㎡
+建筑尺寸：9.9(L)×3.6(W)×3.2(H)m
+产品描述：太空舱V7是模块化系列中的旗舰型号，配备一室一厅一厨一卫完整功能布局，满足家庭或多人居住需求。舱体外观采用深蓝色主体搭配金色装饰线条，高端大气，辨识度高。配备太阳能板供电系统，支持离网使用，节能环保。内部空间宽敞明亮，客厅、卧室、厨房、卫浴功能分区明确，大面积落地窗带来绝佳采光和视野。智能家居系统一应俱全，居住体验堪比星级酒店。适合高端民宿、度假别墅、特色酒店等场景使用。
+产品标语：全球节能环保贡献者（Global contributors to energy conservation and environmental protection）
+温度适应范围：-40℃ 至 +55℃
+特殊配置：太阳能板、离网供电系统
+产品型号：V7+
+产品系列：模块化太空舱系列
+户型：两室一厨一卫（Two bedrooms, one kitchen, and one bathroom）
+入住人数：4人
+建筑面积：52㎡
+建筑尺寸：9.9(L)×3.6(W)×3.2(H)m + 4.4(L)×3.6(W)×3.2(H)m
+产品描述：太空舱V7+采用L型模块化组合设计，由两个舱体拼接而成，形成两室一厨一卫的宽敞布局。外观采用深蓝色主体搭配金色装饰，高端大气，视觉冲击力强。配备太阳能供电系统，支持离网独立运行。内部空间宽敞，两个独立卧室保证居住私密性，公共区域包含厨房和卫浴，功能齐全。大面积落地窗让每个房间都能享受充足采光和户外美景。适合家庭度假、朋友聚会、多人团建等场景，是高端民宿和度假酒店的理想选择。
+产品标语：预制房屋满足多样需求（Prefabricated houses meet diverse needs）
+温度适应范围：-40℃ 至 +55℃
+特殊配置：L型组合布局、太阳能板、离网供电系统
+产品型号：O2
+产品系列：办公舱系列
+户型：商务办公会议室（Business Office Meeting Room）
+办公人数：约24人
+建筑面积：105㎡
+建筑尺寸：20.9(L)×5(W)×3.6(H)m
+产品描述：太空舱O2是专为商务办公场景设计的大型模块化办公舱，可容纳约24人同时办公或会议。舱体外观采用现代简约设计，灰色主体搭配蓝色装饰线条，专业大气。内部空间宽敞明亮，配备完整的会议区和办公区，支持多种布局调整。大面积落地窗保证充足自然采光，营造舒适的办公环境。配备完善的电气系统和网络接口，可快速搭建临时办公点、项目指挥部、移动会议室等。安装便捷，可快速部署，适用于工地办公、临时会议、活动指挥中心等多种场景。
+产品系列：办公舱系列
+产品型号：D7
+产品系列：模块化太空舱系列
+户型：双层舱（Double decker cabin）
+入住人数：4人
+建筑面积：36㎡ + 20㎡ + 16㎡ = 72㎡
+建筑尺寸：9.9(L)×3.6(W)×5.7(H)m
+产品描述：太空舱D7是双层结构的模块化太空舱，在有限占地面积内实现双倍使用空间。外观采用灰色主体搭配白色装饰线条，现代简约，层次感强。一层包含客厅、卧室、厨房、卫浴等完整功能区，二层为独立卧室和观景露台。露台配备玻璃护栏，是观景、休闲的绝佳场所。内部空间布局合理，上下层通过室内楼梯连接，居住私密性好。大面积落地窗保证每层都有充足采光和良好视野。适合用地紧张但需要较大居住空间的场景，如景区民宿、度假别墅等。
+产品特点：双层结构、观景露台、室内楼梯
+产品型号：B7+
+产品系列：模块化太空舱系列
+户型：两室一厨一卫（Two bedrooms, one kitchen, and one bathroom）
+入住人数：4人
+建筑面积：52㎡
+建筑尺寸：9.9(L)×3.6(W)×3.2(H)m + 4.4(L)×3.6(W)×3.2(H)m
+产品描述：太空舱B7+采用L型模块化组合设计，白色简约外观，干净明亮，与自然环境完美融合。由两个舱体拼接形成两室一厨一卫的宽敞布局，适合4人居住。内部空间宽敞舒适，两个独立卧室保证私密性，公共区域包含开放式厨房和卫浴，功能齐全。大面积落地窗让室内充满自然光线，视野开阔。模块化设计支持快速组装和搬迁，可灵活应用于各种场地。适合民宿、度假屋、员工宿舍等多种场景，尤其适合追求简约自然风格的客户。
+产品特点：L型布局、白色简约外观、两室独立
+产品型号：B7d
+产品系列：模块化太空舱系列
+户型：两室一厨一卫（Two bedrooms, one kitchen, and one bathroom）
+入住人数：4-6人
+建筑面积：36㎡ + 24㎡ + 12㎡ = 72㎡
+建筑尺寸：9.9(L)×3.6(W)×5.3(H)m
+产品描述：太空舱B7d是双层结构的模块化太空舱，白色简约外观，清新自然。总建筑面积72㎡，包含两室一厨一卫，可容纳4-6人居住。一层设有客厅、厨房、卫浴和一个卧室，二层为独立卧室和观景露台。室内楼梯连接上下层，居住私密性好。大面积落地窗和露台门保证充足采光和良好视野。模块化设计，工厂预制生产，现场快速组装。适合景区民宿、度假别墅、家庭旅居等场景，尤其适合需要较大空间但占地面积受限的项目。
+产品特点：双层结构、白色外观、观景露台、大空间
+产品型号：R5
+产品系列：模块化太空舱系列
+户型：一室一厨一卫（One bedroom, one kitchen, and one bathroom）
+入住人数：2人
+建筑面积：31.68㎡
+建筑尺寸：8.8(L)×3.6(W)×3.2(H)m
+产品描述：太空舱R5采用人字形屋顶设计，外观清新自然，宛如林间小屋，与周边环境完美融合。白色简约外观，搭配大面积玻璃窗，通透感十足。内部布局为一室一厨一卫，功能齐全，适合2人居住。厨房设施完善，可满足日常烹饪需求。卧室宽敞舒适，卫浴干湿分离。人字形屋顶设计不仅美观，还具备良好的排水和保温性能。适合田园民宿、生态营地、湖畔度假等场景，尤其适合追求自然简约风格的客户。
+产品特点：人字形屋顶、自然风格、白色外观
+二、标准太空舱系列（VLEGI）
+产品型号：A5
+产品系列：标准太空舱系列（VLEGI）
+建筑面积：28㎡
+建筑尺寸：8.5×3.3×3.2m
+产品描述：太空舱A5是一款集智能科技与舒适居住体验于一体的高端产品。它以坚固耐用的镀锌钢结构为框架，搭配质感出众的氟碳喷涂铝合金外壳，兼具颜值与实力。舱内布局合理，全屋智能家居系统一键掌控，各类家电配备齐全，轻松实现拎包入住。270°全景观落地窗引入入室，让居者尽览四季风光。
+英文描述：Space Capsule A5 is a high-end product that integrates intelligent technology with comfortable living experience. It is framed by a sturdy and durable galvanized steel structure, paired with a high-quality fluorocarbon-coated aluminum alloy shell, combining both appearance and functionality. The interior layout is reasonable, with a smart home system that can be controlled with one button, and various household appliances are fully equipped, making it easy to move in with just a suitcase. The 270° panoramic floor-to-ceiling glass brings the scenery of the four seasons into the room, allowing residents to enjoy the beauty of nature.
+产品特点：
+镀锌钢结构框架
+氟碳喷涂铝合金外壳
+全屋智能家居系统
+270°全景落地窗
+拎包入住
+产品型号：A6
+产品系列：标准太空舱系列（VLEGI）
+建筑面积：33㎡
+建筑尺寸：9.9×3.3×3.2m
+产品描述：太空舱A6是一款专为韩国市场研发的旗舰级太空舱民宿。超大舒享空间，通透不压抑，舒适媲美星级套房。外观流线科技感，内饰精致简约，符合韩国高端旅居审美。智能系统，全景视野，干湿分离卫浴，舒适休憩区一应俱全。以匠心工艺与前沿设计，重新定义韩国轻奢旅居新体验。
+英文描述：Space Capsule A6 is a flagship space living capsule specifically developed for the Korean market. It boasts an expansive living space that is airy and unrestrained, offering a level of comfort comparable to that of a star-rated suite. With its sleek and technological exterior and refined yet minimalistic interior, it aligns with the high-end living aesthetic in Korea. Featuring an intelligent system, panoramic views, a wet and dry bathroom, and a comfortable resting area, it redefines the new experience of light luxury living in Korea through craftsmanship and cutting-edge design.
+产品特点：
+旗舰级空间
+流线科技外观
+韩式轻奢风格
+干湿分离卫浴
+智能系统
+产品型号：A7
+产品系列：标准太空舱系列（VLEGI）
+户型：一室一厅一阳台
+建筑面积：38㎡
+建筑尺寸：11.5×3.3×3.2m
+产品描述：太空舱A7，以简约高级的灰白撞色，勾勒出通透开阔的空间质感。氟碳漆涂层加持外壳，防腐、防锈、抗氧化，无惧户外风雨侵蚀。舱内格局匠心独具，一室一厅一阳台的精妙规划，搭配一应俱全的卫浴设施，阔绰空间让行动自在无局促之感。
+英文描述：Space Capsule A7, with its simple and elegant gray and white color contrast, evokes a sense of transparent and spacious interior. The shell is coated with fluorocarbon paint, providing corrosion resistance, rust prevention, and oxidation resistance, making it resistant to outdoor wind and rain erosion. The interior layout is ingeniously designed, with a clever planning of one bedroom, one living room, and one balcony, complemented by fully equipped bathroom facilities. The spacious interior allows for a comfortable and unrestricted living experience.
+产品特点：
+灰白撞色设计
+氟碳漆涂层（防腐、防锈、抗氧化）
+一室一厅一阳台格局
+齐全卫浴设施
+阔绰空间
+产品型号：C5
+产品系列：标准太空舱系列（VLEGI）
+建筑面积：26.25㎡
+建筑尺寸：7.5×3.5×3.2m
+产品描述：太空舱C5，是一款高性价比的旅居优选之作。其设计灵感源自苹果标志性的转角曲线，流畅线条勾勒出时尚简约的外观，辨识度拉满。舱内空间规划精妙，可轻松容纳两张双人床，满足多人旅居需求。对称式结构设计让荷载分布均匀合理，稳固性与耐用性兼备。
+英文描述：Space Capsule C5 is a cost-effective and excellent choice for travel and living. Its design inspiration comes from Apple's iconic corner curve, with smooth lines outlining a stylish and minimalist appearance, making it highly recognizable. The interior space planning is ingenious, easily accommodating two double beds to meet the needs of multiple travelers. The symmetrical structural design ensures even and reasonable load distribution, providing both stability and durability.
+产品特点：
+苹果风转角曲线设计
+高性价比
+可容纳两张双人床
+对称式结构
+稳固耐用
+产品型号：Q5
+产品系列：标准太空舱系列（VLEGI）
+户型：一室一卫
+建筑面积：27㎡
+建筑尺寸：7.5×3.6×3.2m
+产品描述：太空舱Q5，凭借与自然相融的独特魅力圈粉海外市场。超大全天窗是它的点睛之笔，夜幕降临，躺卧舱内即可仰望璀璨星河，沉浸式的体验仿佛将浩瀚太空拥入怀中。一室一卫的精巧格局，却拓展出超乎想象的阔绰空间，无论是山野露营还是湖畔群居，都能完美适配。
+英文描述：Space Capsule Q5, with its unique charm of blending with nature, has attracted fans in overseas markets. The oversized panoramic skylight is its finishing touch. As night falls, one can lie in the capsule and gaze up at the dazzling starry sky, experiencing an immersive sensation as if embracing the vastness of space. The compact layout of one bedroom and one bathroom expands into an unexpectedly spacious living area, perfectly suited for both wilderness camping and lakeside living.
+产品特点：
+超大全天窗
+自然融合风格
+一室一卫精巧格局
+阔绰空间感
+海外市场热销
+文档整理完毕，共16款产品，包含模块化系列11款 + 标准系列5款。
+|（注：部分内容可能由 AI 生成）

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>流量统计 - VLEGI Admin</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="/admin/admin-ui.css" rel="stylesheet">
+<style>
+  body { background:#0a0a0a; color:#ccc; }
+  .navbar-admin { background:#111; border-bottom:1px solid rgba(255,255,255,0.08); }
+  .navbar-admin .navbar-brand { color:#2196F3; font-weight:600; }
+  .nav-link { color:rgba(255,255,255,0.6) !important; }
+  .nav-link:hover, .nav-link.active { color:#fff !important; }
+  .table { color:#ccc; font-size:13px; }
+  .table th { border-color:rgba(255,255,255,0.08); color:#999; font-size:11px; text-transform:uppercase; }
+  .table td { border-color:rgba(255,255,255,0.05); vertical-align:middle; }
+  .stat-card { background:#111; border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:20px 24px; text-align:center; }
+  .stat-card .stat-num { font-size:36px; font-weight:700; color:#2196F3; }
+  .stat-card .stat-label { font-size:11px; color:#999; text-transform:uppercase; letter-spacing:1px; margin-top:4px; }
+  .form-select { background:#1a1a1a; border-color:rgba(255,255,255,0.1); color:#fff; font-size:13px; }
+  .form-select:focus { background:#222; border-color:#2196F3; color:#fff; box-shadow:none; }
+  .pagination .page-link { background:#111; border-color:rgba(255,255,255,0.08); color:#2196F3; }
+  .pagination .page-link:hover { background:#1a1a1a; color:#fff; }
+  .pagination .active .page-link { background:#2196F3; border-color:#2196F3; color:#fff; }
+  .visit-page .stat-card { min-height: 116px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .visit-page .analytics-table { min-width: 0; width: 100%; table-layout: auto; }
+  .visit-page .visitor-table { min-width: 980px; table-layout: fixed; }
+  .visit-page .visitor-table th:nth-child(1), .visit-page .visitor-table td:nth-child(1) { width: 64px; }
+  .visit-page .visitor-table th:nth-child(2), .visit-page .visitor-table td:nth-child(2) { width: 150px; }
+  .visit-page .visitor-table th:nth-child(3), .visit-page .visitor-table td:nth-child(3) { width: 150px; }
+  .visit-page .visitor-table th:nth-child(5), .visit-page .visitor-table td:nth-child(5) { width: 170px; }
+  .visit-page .visitor-table th:nth-child(6), .visit-page .visitor-table td:nth-child(6) { width: 145px; }
+  .visit-page .visit-page-cell { white-space: normal; overflow-wrap: anywhere; line-height: 1.45; color:#d7e4ef; }
+  .visit-page .visit-ua-cell { white-space: normal; overflow-wrap: anywhere; line-height: 1.45; color:#95a6b8; font-size:12px; }
+  @media (min-width: 1400px) {
+    .visit-page .daily-column { flex: 0 0 auto; width: 30%; }
+    .visit-page .visitor-column { flex: 0 0 auto; width: 70%; }
+  }
+</style>
+<script src="/js/lang.js"></script>
+</head>
+<body data-i18n-title="meta.adminVisitTitle">
+
+<!-- 页面结构说明 -->
+<nav class="navbar navbar-admin navbar-expand">
+  <div class="container">
+    <a class="navbar-brand" href="/admin/index.html" data-i18n="admin.brand">VLEGI Admin</a>
+    <ul class="navbar-nav ms-auto">
+      <li class="nav-item"><a class="nav-link" href="/admin/index.html" data-i18n="admin.dashboard">控制台</a></li>
+      <li class="nav-item"><a class="nav-link" href="/admin/product.html" data-i18n="admin.productMgmt">产品管理</a></li>
+      <li class="nav-item"><a class="nav-link" href="/admin/news.html" data-i18n="admin.newsMgmt">新闻管理</a></li>
+      <li class="nav-item"><a class="nav-link active" href="/admin/visit.html" data-i18n="admin.visitStats">流量统计</a></li>
+      <li class="nav-item"><a class="nav-link" href="/" data-i18n="admin.returnSite">返回官网</a></li>
+      <li class="nav-item"><button class="nav-link btn btn-link" onclick="logout()" data-i18n="admin.logout">退出</button></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container py-4 visit-page">
+  <h4 class="text-white mb-4" data-i18n="admin.visitStats">流量统计</h4>
+
+  <!-- 概览卡片 -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-2 col-6">
+      <div class="stat-card"><div class="stat-num" id="statToday">-</div><div class="stat-label" data-i18n="admin.todayVisits">今日访问</div></div>
+    </div>
+    <div class="col-md-2 col-6">
+      <div class="stat-card"><div class="stat-num" id="statTotal">-</div><div class="stat-label" data-i18n="admin.totalVisits">累计访问</div></div>
+    </div>
+    <div class="col-md-2 col-6">
+      <div class="stat-card"><div class="stat-num" id="statCountries">-</div><div class="stat-label" data-i18n="admin.countriesRegions">国家/地区</div></div>
+    </div>
+    <div class="col-md-2 col-6">
+      <div class="stat-card"><div class="stat-num" id="statDays">-</div><div class="stat-label" data-i18n="admin.statDays">统计天数</div></div>
+    </div>
+    <div class="col-md-2 col-6">
+      <div class="stat-card"><div class="stat-num" id="statAvg">-</div><div class="stat-label" data-i18n="admin.avgDaily">日均访问</div></div>
+    </div>
+    <div class="col-md-2 col-6">
+      <div class="stat-card"><div class="stat-num" id="statTodayCountries">-</div><div class="stat-label" data-i18n="admin.todayCountries">今日国家数</div></div>
+    </div>
+  </div>
+
+  <!-- 国家分布 -->
+  <div class="row g-3 mb-4">
+    <div class="col-12">
+      <h5 class="text-white mb-2" data-i18n="admin.countryDistribution">国家 / 地区分布</h5>
+      <div class="table-responsive">
+        <table class="table table-dark table-striped analytics-table">
+          <thead><tr><th data-i18n="admin.country">国家</th><th data-i18n="admin.visits">访问次数</th><th data-i18n="admin.share">占比</th></tr></thead>
+          <tbody id="countryTable"><tr><td colspan="3" class="text-center text-muted" data-i18n="admin.loading">加载中...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- 左侧：每日流量表 -->
+    <div class="col-lg-4 daily-column">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h5 class="text-white m-0" data-i18n="admin.dailyTraffic">每日流量</h5>
+        <button class="btn btn-outline-secondary btn-sm" onclick="loadStats()" data-i18n="admin.refresh">刷新</button>
+      </div>
+      <div class="table-responsive" style="max-height:500px;overflow-y:auto;">
+        <table class="table table-dark table-striped analytics-table">
+          <thead><tr><th data-i18n="admin.time">日期</th><th>PV</th></tr></thead>
+          <tbody id="dailyTable"><tr><td colspan="2" class="text-center text-muted" data-i18n="admin.loading">加载中...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 页面结构说明 -->
+    <div class="col-lg-8 visitor-column">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h5 class="text-white m-0" data-i18n="admin.visitorDetails">访客明细</h5>
+        <div class="d-flex gap-2 align-items-center">
+          <select class="form-select form-select-sm" id="dateFilter" onchange="loadVisits(1)" style="width:auto;">
+            <option value="" data-i18n="admin.allDates">全部日期</option>
+          </select>
+          <button class="btn btn-outline-secondary btn-sm" onclick="loadVisits(1)" data-i18n="admin.filter">筛选</button>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-dark table-striped visitor-table">
+          <thead><tr><th data-i18n="admin.id">ID</th><th data-i18n="admin.country">国家</th><th data-i18n="admin.ip">访客IP</th><th data-i18n="admin.page">访问页面</th><th data-i18n="admin.browser">浏览器</th><th data-i18n="admin.time">时间</th></tr></thead>
+          <tbody id="visitTable"><tr><td colspan="6" class="text-center text-muted" data-i18n="admin.loading">Loading...</td></tr></tbody>
+        </table>
+      </div>
+      <!-- 分页 -->
+      <nav><ul class="pagination pagination-sm justify-content-center" id="pagination"></ul></nav>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+let currentPage = 1;
+
+// 页面脚本逻辑说明：保留原有业务交互。
+async function checkAuth() {
+  const res = await fetch('/admin/check');
+  if (!(await res.json()).loggedIn) window.location.href = '/admin/login.html';
+}
+
+async function logout() {
+  await fetch('/admin/logout', { method: 'POST' });
+  window.location.href = '/admin/login.html';
+}
+
+// 页面脚本逻辑说明：保留原有业务交互。
+async function loadStats() {
+  try {
+    const res = await fetch('/api/visits/stats');
+    const data = await res.json();
+    document.getElementById('statToday').textContent = data.today;
+    document.getElementById('statTotal').textContent = data.total;
+    document.getElementById('statCountries').textContent = data.countries ? data.countries.length : 0;
+    document.getElementById('statDays').textContent = data.daily.length;
+    document.getElementById('statAvg').textContent = data.daily.length ? Math.round(data.total / data.daily.length) : 0;
+
+    // 页面脚本逻辑说明：保留原有业务交互。
+    try {
+      const todayRes = await fetch('/api/visits?limit=1000&date=' + new Date().toISOString().slice(0,10));
+      const todayData = await todayRes.json();
+      const todayCountries = new Set(todayData.rows.map(r => r.country).filter(Boolean));
+      document.getElementById('statTodayCountries').textContent = todayCountries.size;
+    } catch(e) { document.getElementById('statTodayCountries').textContent = '-'; }
+
+    // 页面脚本逻辑说明：保留原有业务交互。
+    const ctb = document.getElementById('countryTable');
+    if (data.countries && data.countries.length) {
+      ctb.innerHTML = data.countries.map(c => `
+        <tr><td>${flagEmoji(c.country)} ${esc(c.country)}</td><td><strong>${c.count}</strong></td><td>${(c.count/data.total*100).toFixed(1)}%</td></tr>
+      `).join('');
+    } else { ctb.innerHTML = `<tr><td colspan="3" class="text-center text-muted">${window.i18nText('admin.noNews')}</td></tr>`; }
+
+    const tbody = document.getElementById('dailyTable');
+    if (!data.daily.length) {
+      tbody.innerHTML = `<tr><td colspan="2" class="text-center text-muted">${window.i18nText('admin.noNews')}</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = data.daily.map(d => `<tr><td>${d.date}</td><td><strong>${d.pv}</strong></td></tr>`).join('');
+  } catch (err) {
+    document.getElementById('dailyTable').innerHTML = `<tr><td colspan="2" class="text-center text-danger">${window.i18nText('newsPage.loadError')}</td></tr>`;
+  }
+}
+
+// 页面脚本逻辑说明：保留原有业务交互。
+async function loadDates() {
+  try {
+    const res = await fetch('/api/visits/dates');
+    const dates = await res.json();
+    const sel = document.getElementById('dateFilter');
+    dates.forEach(d => { const o = document.createElement('option'); o.value = d; o.textContent = d; sel.appendChild(o); });
+  } catch (e) {}
+}
+
+// 页面脚本逻辑说明：保留原有业务交互。
+async function loadVisits(page) {
+  currentPage = page || 1;
+  const date = document.getElementById('dateFilter').value;
+  let url = `/api/visits?page=${currentPage}&limit=30`;
+  if (date) url += '&date=' + encodeURIComponent(date);
+
+  try {
+    const res = await fetch(url);
+    const data = await res.json();
+    const tbody = document.getElementById('visitTable');
+    if (!data.rows.length) {
+      tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted py-4">${window.i18nText('admin.noNews')}</td></tr>`;
+      document.getElementById('pagination').innerHTML = '';
+      return;
+    }
+    tbody.innerHTML = data.rows.map(r => `
+      <tr>
+        <td>${r.id}</td>
+        <td>${flagEmoji(r.country)} ${esc(r.country||'-')}</td>
+        <td><code style="color:#81C784;">${esc(r.ip)}</code></td>
+        <td class="visit-page-cell" title="${esc(r.page)}">${esc(r.page || '-')}</td>
+        <td class="visit-ua-cell" title="${esc(r.user_agent||'')}">${esc(shortUA(r.user_agent))}</td>
+        <td style="white-space:nowrap;font-size:11px;">${(r.created_at||'').slice(0,16)}</td>
+      </tr>`).join('');
+
+    // 分页
+    const totalPages = Math.ceil(data.total / data.limit);
+    const pag = document.getElementById('pagination');
+    if (totalPages <= 1) { pag.innerHTML = ''; return; }
+    let html = '';
+    for (let i = 1; i <= totalPages; i++) {
+      html += `<li class="page-item ${i === currentPage ? 'active' : ''}"><a class="page-link" href="#" onclick="loadVisits(${i});return false">${i}</a></li>`;
+    }
+    pag.innerHTML = html;
+  } catch (err) {
+    document.getElementById('visitTable').innerHTML = `<tr><td colspan="6" class="text-center text-danger py-4">${window.i18nText('newsPage.loadError')}</td></tr>`;
+  }
+}
+
+// 页面脚本逻辑说明：保留原有业务交互。
+function esc(s) { const d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
+
+// 国家名→国旗Emoji
+function flagEmoji(country) {
+  const map = {
+    'China':'🇨🇳','United States':'🇺🇸','Japan':'🇯🇵','South Korea':'🇰🇷','Germany':'🇩🇪',
+    'United Kingdom':'🇬🇧','France':'🇫🇷','Australia':'🇦🇺','Canada':'🇨🇦','India':'🇮🇳',
+    'Brazil':'🇧🇷','Russia':'🇷🇺','Italy':'🇮🇹','Spain':'🇪🇸','Netherlands':'🇳🇱',
+    'Singapore':'🇸🇬','Malaysia':'🇲🇾','Thailand':'🇹🇭','Vietnam':'🇻🇳','Indonesia':'🇮🇩',
+    'Philippines':'🇵🇭','UAE':'🇦🇪','Saudi Arabia':'🇸🇦','Turkey':'🇹🇷','Mexico':'🇲🇽',
+    'South Africa':'🇿🇦','Nigeria':'🇳🇬','Kenya':'🇰🇪','Egypt':'🇪🇬','New Zealand':'🇳🇿',
+    'Sweden':'🇸🇪','Norway':'🇳🇴','Denmark':'🇩🇰','Finland':'🇫🇮','Switzerland':'🇨🇭',
+    'Poland':'🇵🇱','Ukraine':'🇺🇦','Portugal':'🇵🇹','Greece':'🇬🇷','Czechia':'🇨🇿',
+    'Local / LAN':'🏠','Unknown':'🌐'
+  };
+  return map[country] || '🌐';
+}
+
+function shortUA(ua) {
+  if (!ua) return '-';
+  if (ua.includes('Chrome') && ua.includes('Edg')) return 'Edge ' + (ua.match(/Edg\/(\d+)/)||[])[1];
+  if (ua.includes('Chrome')) return 'Chrome ' + (ua.match(/Chrome\/(\d+)/)||[])[1];
+  if (ua.includes('Firefox')) return 'Firefox ' + (ua.match(/Firefox\/(\d+)/)||[])[1];
+  if (ua.includes('Safari') && !ua.includes('Chrome')) return 'Safari ' + (ua.match(/Version\/(\d+)/)||[])[1];
+  return ua.slice(0, 40);
+}
+
+// 页面脚本逻辑说明：保留原有业务交互。
+checkAuth().then(() => { loadStats(); loadDates(); loadVisits(1); });
+window.addEventListener('vlegi:lang-change', () => { loadStats(); loadVisits(currentPage || 1); });
+</script>
+</body>
+</html>

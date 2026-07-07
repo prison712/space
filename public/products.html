@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details - VLEGI Space Capsule</title>
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111;
+    --border: rgba(255,255,255,0.06);
+    --border-hover: rgba(255,255,255,0.15);
+    --text-primary: #fff;
+    --text-secondary: rgba(255,255,255,0.6);
+    --text-muted: rgba(255,255,255,0.35);
+    --accent: #2196F3;
+    --accent-glow: rgba(33,150,243,0.15);
+    --radius: 8px;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { background: var(--bg); scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 { font-family: 'Poppins', sans-serif; font-weight: 600; line-height: 1.2; }
+  h2 { font-size: clamp(28px, 4vw, 42px); margin-bottom: 12px; }
+
+  /* 页面样式说明：保留原有结构，仅用于视觉样式。 */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 60px; transition: all 0.4s;
+    font-family: 'Inter', sans-serif;
+  }
+  .nav.scrolled { background: rgba(10,10,10,0.92); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-size: 18px; font-weight: 600; letter-spacing: 3px; color: #fff; text-decoration: none; }
+  .nav-logo span { font-weight: 300; color: var(--accent); }
+  .nav-back {
+    color: var(--text-secondary); text-decoration: none;
+    font-size: 13px; font-weight: 500; letter-spacing: 1px;
+    text-transform: uppercase; transition: color 0.3s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .nav-back:hover { color: #fff; }
+  .nav-back .arrow { font-size: 18px; transition: transform 0.3s; }
+  .nav-back:hover .arrow { transform: translateX(-4px); }
+
+  @media (max-width: 768px) {
+    .nav { padding: 16px 24px; }
+  }
+
+  /* 页面样式说明：保留原有结构，仅用于视觉样式。 */
+  .product-hero {
+    position: relative; width: 100%; height: 65vh; min-height: 420px;
+    overflow: hidden; background: #020810;
+    display: flex; align-items: flex-end;
+  }
+  .product-hero-img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover;
+  }
+  .product-hero-overlay {
+    position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.05) 40%, rgba(0,0,0,0.8) 100%);
+  }
+  .product-hero-info {
+    position: relative; z-index: 2; max-width: 1280px; width: 100%;
+    margin: 0 auto; padding: 0 60px 60px;
+  }
+  .product-series-tag {
+    display: inline-block; background: var(--accent); color: #fff;
+    padding: 5px 14px; border-radius: 3px; font-size: 11px; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px;
+    font-family: 'Inter', sans-serif;
+  }
+  .product-hero-info h1 {
+    font-size: clamp(36px, 5vw, 56px); font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .product-hero-info .model { color: var(--text-secondary); font-size: 16px; font-weight: 300; }
+  .product-tagline {
+    margin-top: 12px; color: rgba(255,255,255,0.55); font-size: 14px;
+    font-style: italic; font-weight: 300;
+  }
+
+  @media (max-width: 768px) {
+    .product-hero { height: 50vh; min-height: 340px; }
+    .product-hero-info { padding: 0 20px 40px; }
+  }
+
+  /* 页面样式说明：保留原有结构，仅用于视觉样式。 */
+  section { padding: 80px 60px; position: relative; }
+  @media (max-width: 768px) { section { padding: 50px 20px; } }
+  .container { max-width: 1280px; margin: 0 auto; }
+
+  /* 页面样式说明：保留原有结构，仅用于视觉样式。 */
+  .specs-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+  }
+  .spec-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px 24px; text-align: center;
+  }
+  .spec-card .spec-icon { font-size: 24px; margin-bottom: 10px; }
+  .spec-card .spec-value { font-size: 24px; font-weight: 700; color: var(--accent); }
+  .spec-card .spec-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+  @media (max-width: 768px) { .specs-grid { grid-template-columns: repeat(2, 1fr); } }
+
+  /* 页面样式说明：保留原有结构，仅用于视觉样式。 */
+  .interior-section { background: #060606; }
+  .interior-section.hidden { display: none; }
+  .interior-wrapper {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+    align-items: center;
+  }
+  .interior-image-container {
+    position: relative; border-radius: var(--radius); overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: #0c0c14;
+    box-shadow: 0 4px 40px rgba(0,0,0,0.5);
+    min-height: 300px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .interior-image-container img {
+    width: 100%; height: auto; display: block;
+    transition: transform 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+  .interior-image-container:hover img { transform: scale(1.03); }
+  .interior-image-container::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(135deg, rgba(33,150,243,0.06) 0%, transparent 50%);
+    border-radius: var(--radius); z-index: 1;
+  }
+  .interior-placeholder {
+    position: absolute; inset: 0; display: flex;
+    flex-direction: column; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.15); font-family: 'Inter', sans-serif;
+    z-index: 0;
+  }
+  .interior-placeholder .ip-icon { font-size: 48px; margin-bottom: 12px; opacity: 0.5; }
+  .interior-placeholder .ip-text { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; }
+  .interior-image-container img.loaded { position: relative; z-index: 0; }
+  .interior-text h3 {
+    font-size: clamp(24px, 3vw, 34px); margin-bottom: 16px;
+  }
+  .interior-text p {
+    color: var(--text-secondary); font-size: 15px; font-weight: 300;
+    line-height: 1.8; margin-bottom: 20px;
+  }
+  .interior-features {
+    list-style: none; display: flex; flex-direction: column; gap: 10px;
+  }
+  .interior-features li {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; color: var(--text-secondary);
+    font-family: 'Inter', sans-serif; font-weight: 400;
+  }
+  .interior-features li::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); flex-shrink: 0;
+  }
+  @media (max-width: 768px) {
+    .interior-wrapper { grid-template-columns: 1fr; gap: 32px; }
+    .interior-text { order: -1; }
+  }
+
+  /* 页面样式说明：保留原有结构，仅用于视觉样式。 */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  @media (max-width: 768px) { .two-col { grid-template-columns: 1fr; gap: 32px; } }
+
+  .desc-section h2 { margin-bottom: 20px; }
+  .desc-section p { color: var(--text-secondary); font-size: 15px; font-weight: 300; margin-bottom: 16px; line-height: 1.8; }
+  .desc-section .en-desc {
+    padding: 24px; background: var(--surface); border-left: 2px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    color: var(--text-muted); font-size: 13px; font-style: italic; line-height: 1.8;
+  }
+
+  /* 页面样式说明：保留原有结构，仅用于视觉样式。 */
+  .section-header { margin-bottom: 48px; }
+  .section-header .section-subtitle { color: var(--accent); font-size: 13px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; font-family: 'Inter', sans-serif; }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .feature-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 20px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); transition: all 0.3s;
+  }
+  .feature-item:hover { border-color: var(--border-hover); transform: translateX(4px); }
+  .feature-item .fi-icon {
+    width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+    background: var(--accent-glow); color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .feature-item .fi-text h4 { font-size: 14px; margin-bottom: 4px; }
+  .feature-item .fi-text p { font-size: 12px; color: var(--text-muted); font-weight: 300; }
+
+  @media (max-width: 768px) { .features-grid { grid-template-columns: 1fr; } }
+
+  /* 页面样式说明：保留原有结构，仅用于视觉样式。 */
+  .info-rows { display: flex; flex-direction: column; gap: 12px; }
+  .info-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 0; border-bottom: 1px solid var(--border);
+  }
+  .info-row .ir-label { font-size: 13px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; font-family: 'Inter', sans-serif; font-weight: 500; }
+  .info-row .ir-value { font-size: 14px; color: var(--text-primary); text-align: right; }
+
+  /* 页面样式说明：保留原有结构，仅用于视觉样式。 */
+  .scenario-tags { display: flex; gap: 12px; flex-wrap: wrap; }
+  .scenario-tag {
+    padding: 10px 22px; border-radius: 20px; border: 1px solid var(--border);
+    color: var(--text-secondary); font-size: 13px; font-family: 'Inter', sans-serif;
+    font-weight: 500; transition: all 0.3s;
+  }
+  .scenario-tag:hover { border-color: var(--accent); color: #fff; background: var(--accent-glow); }
+
+  /* 页面样式说明：保留原有结构，仅用于视觉样式。 */
+  .cta-section {
+    background: var(--surface); border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border); padding: 60px 0;
+    text-align: center;
+  }
+  .cta-section h2 { margin-bottom: 16px; }
+  .cta-section p { color: var(--text-secondary); margin-bottom: 28px; font-weight: 300; }
+  .btn {
+    display: inline-block; padding: 14px 32px; border-radius: 4px;
+    font-size: 14px; font-weight: 600; letter-spacing: 1px;
+    text-decoration: none; transition: all 0.3s; cursor: pointer;
+    font-family: 'Inter', sans-serif; text-transform: uppercase;
+  }
+  .btn-primary { background: var(--accent); color: #fff; border: none; }
+  .btn-primary:hover { background: #1976D2; box-shadow: 0 8px 32px var(--accent-glow); transform: translateY(-2px); }
+  .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.3); margin-left: 12px; }
+  .btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.05); }
+
+  /* 页面样式说明：保留原有结构，仅用于视觉样式。 */
+  footer {
+    background: #050505; border-top: 1px solid var(--border);
+    padding: 60px 60px 30px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; max-width: 1280px; margin: 0 auto; }
+  @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+  .footer-col h4 { font-size: 14px; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 2px; font-family: 'Inter', sans-serif; }
+  .footer-col p, .footer-col a { font-size: 13px; color: var(--text-muted); text-decoration: none; display: block; margin-bottom: 8px; font-weight: 300; transition: color 0.3s; }
+  .footer-col a:hover { color: #fff; }
+  .footer-bottom {
+    max-width: 1280px; margin: 40px auto 0; padding-top: 24px;
+    border-top: 1px solid var(--border); text-align: center;
+    font-size: 12px; color: var(--text-muted);
+  }
+
+  /* 页面样式说明：保留原有结构，仅用于视觉样式。 */
+  [data-aos] {
+    opacity: 0; transition-property: opacity, transform;
+    transition-duration: 0.8s; transition-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+  [data-aos].aos-animate { opacity: 1; transform: none; }
+  [data-aos=fade-up] { transform: translateY(40px); }
+  [data-aos=fade-left] { transform: translateX(-40px); }
+  [data-aos=fade-right] { transform: translateX(40px); }
+  [data-aos-delay="100"] { transition-delay: 0.1s; }
+  [data-aos-delay="200"] { transition-delay: 0.2s; }
+  [data-aos-delay="300"] { transition-delay: 0.3s; }
+  [data-aos-delay="400"] { transition-delay: 0.4s; }
+  [data-aos-delay="500"] { transition-delay: 0.5s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-aos] { transition: none !important; opacity: 1 !important; transform: none !important; }
+  }
+
+  /* 页面样式说明：保留原有结构，仅用于视觉样式。 */
+  .side-contact {
+    position: fixed; right: 0; top: 50%; transform: translateY(-50%);
+    z-index: 998; display: flex; flex-direction: column;
+    gap: 1px;
+  }
+  .sc-item {
+    position: relative; display: flex; align-items: center;
+    justify-content: flex-end;
+  }
+  .sc-btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px;
+    background: rgba(20,20,25,0.92);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-right: none;
+    color: rgba(255,255,255,0.75);
+    cursor: pointer; transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+    position: relative; z-index: 2; text-decoration: none;
+  }
+  .sc-btn:hover {
+    background: var(--surface);
+    color: var(--accent);
+    border-color: rgba(33,150,243,0.25);
+    box-shadow: -4px 0 20px rgba(0,0,0,0.3);
+  }
+  .sc-btn svg { width: 18px; height: 18px; fill: currentColor; transition: transform 0.3s; }
+  .sc-btn:hover svg { transform: scale(1.1); }
+  .sc-panel {
+    position: absolute; right: 54px; top: 50%; transform: translateY(-50%);
+    background: var(--surface); color: var(--text-primary);
+    padding: 10px 16px; border-radius: 4px;
+    font-size: 13px; white-space: nowrap; font-family: 'Inter', sans-serif;
+    font-weight: 500; letter-spacing: 0.5px;
+    border: 1px solid var(--border);
+    opacity: 0; visibility: hidden;
+    pointer-events: none;
+    transition: all 0.25s cubic-bezier(0.25, 0.1, 0.25, 1);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+  .sc-panel::after {
+    content: '';
+    position: absolute; right: -5px; top: 50%; transform: translateY(-50%);
+    width: 0; height: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 5px solid var(--surface);
+  }
+  .sc-item:hover .sc-panel { opacity: 1; visibility: visible; }
+  .sc-panel a { color: var(--accent); text-decoration: none; }
+  .sc-panel a:hover { text-decoration: underline; }
+  .sc-qr-popup {
+    position: absolute; right: 54px; top: 50%; transform: translateY(-50%);
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 8px; padding: 14px;
+    text-align: center;
+    opacity: 0; visibility: hidden;
+    pointer-events: none;
+    transition: all 0.25s cubic-bezier(0.25, 0.1, 0.25, 1);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    z-index: 10;
+  }
+  .sc-qr-popup::after {
+    content: '';
+    position: absolute; right: -5px; top: 50%; transform: translateY(-50%);
+    width: 0; height: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 5px solid var(--surface);
+  }
+  .sc-item.qr-open .sc-qr-popup { opacity: 1; visibility: visible; pointer-events: auto; }
+  .sc-qr-popup img {
+    width: 140px; height: 140px; display: block;
+    border-radius: 4px; background: #fff;
+    object-fit: contain;
+  }
+  .sc-qr-popup span {
+    display: block; margin-top: 8px;
+    font-size: 11px; color: var(--text-muted);
+    font-family: 'Inter', sans-serif; letter-spacing: 0.5px;
+  }
+  @media (max-width: 768px) {
+    .side-contact { right: 0; top: auto; bottom: 0; transform: none; flex-direction: row; gap: 1px; }
+    .sc-btn { width: 38px; height: 38px; border-right: 1px solid rgba(255,255,255,0.08); }
+    .sc-btn svg { width: 16px; height: 16px; }
+    .sc-panel { right: auto; top: auto; bottom: 48px; left: 50%; transform: translateX(-50%); }
+    .sc-panel::after { right: auto; top: auto; bottom: -5px; left: 50%; transform: translateX(-50%); border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid var(--surface); border-bottom: none; }
+    .sc-qr-popup { right: auto; top: auto; bottom: 48px; left: 50%; transform: translateX(-50%); }
+    .sc-qr-popup::after { right: auto; top: auto; bottom: -5px; left: 50%; transform: translateX(-50%); border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid var(--surface); border-bottom: none; }
+  }
+
+  /* 页面样式说明：保留原有结构，仅用于视觉样式。 */
+  .page-transition {
+    position: fixed; inset: 0; z-index: 9999;
+    background: var(--bg); pointer-events: none;
+    transform: scaleY(0); transform-origin: bottom;
+    transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .page-transition.active { transform: scaleY(1); transform-origin: top; }
+</style>
+<script src="/js/lang.js"></script>
+</head>
+<body data-i18n-title="meta.productTitle">
+
+<div class="page-transition" id="pageTransition"></div>
+
+<!-- Side Contact Bar -->
+<div class="side-contact" id="sideContact">
+  <div class="sc-item">
+    <a class="sc-btn" href="mailto:lebronyi@ganqiglobal.com" title="Email" aria-label="Email">
+      <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+    </a>
+    <div class="sc-panel"><a href="mailto:lebronyi@ganqiglobal.com">lebronyi@ganqiglobal.com</a></div>
+  </div>
+  <div class="sc-item">
+    <a class="sc-btn" href="tel:+86-18827911331" title="Phone" aria-label="Phone">
+      <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+    </a>
+    <div class="sc-panel"><a href="tel:+86-18827911331">+86-18827911331</a></div>
+  </div>
+  <div class="sc-item" data-qr="wechat">
+    <div class="sc-btn" title="WeChat" aria-label="WeChat">
+      <svg viewBox="0 0 24 24"><path d="M8.69 12.06c0-.5.4-.9.9-.9h.01c.5 0 .9.4.9.9 0 .5-.4.9-.9.9h-.01a.9.9 0 01-.9-.9zm4.67-.9c-.5 0-.9.4-.9.9 0 .5.4.9.9.9h.01c.5 0 .9-.4.9-.9 0-.5-.4-.9-.9-.9h-.01zm-3.84-1.29c-2.78 0-5.13 2.03-5.13 4.64 0 1.39.68 2.65 1.77 3.5l-.62 1.86 2.04-1.13c.62.27 1.29.41 1.98.41.22 0 .43-.01.64-.04-.06-.26-.1-.54-.1-.82 0-2.76 2.36-5 5.27-5 .29 0 .57.02.85.07A4.84 4.84 0 009.52 9.87zm6.24.56c-2.47 0-4.47 1.91-4.47 4.26 0 2.36 2 4.26 4.47 4.26.78 0 1.53-.19 2.19-.54l1.77.98-.53-1.63a4.11 4.11 0 001.49-3.07c0-2.35-2-4.26-4.47-4.26h-.45zm2.17 2.26c.25 0 .45.2.45.45s-.2.45-.45.45h-.01a.45.45 0 01-.45-.45c0-.25.2-.45.45-.45h.01zm-3.33 0c.25 0 .45.2.45.45s-.2.45-.45.45h-.01a.45.45 0 01-.45-.45c0-.25.2-.45.45-.45h.01z"/></svg>
+    </div>
+    <div class="sc-qr-popup">
+      <img src="images/contact/wechat.png" alt="WeChat QR Code" onerror="this.style.background='#f5f5f5'; this.style.width='140px'; this.style.height='140px';">
+      <span>扫码添加微信</span>
+    </div>
+  </div>
+  <div class="sc-item" data-qr="whatsapp">
+    <div class="sc-btn" title="WhatsApp" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24"><path d="M17.47 14.41c-.29-.14-1.69-.83-1.95-.93-.26-.09-.45-.14-.64.15-.19.28-.74.92-.91 1.11-.16.19-.33.21-.62.07-.29-.14-1.22-.45-2.32-1.43-.86-.77-1.44-1.71-1.61-2-.16-.29-.02-.44.13-.59.13-.13.29-.34.43-.5.14-.17.2-.29.29-.49.1-.19.05-.37-.02-.51-.07-.15-.64-1.55-.88-2.12-.23-.56-.47-.48-.64-.5-.16-.01-.35-.01-.54-.01-.19 0-.49.07-.74.34-.26.27-.98.96-.98 2.33 0 1.38 1 2.71 1.14 2.9.14.18 1.97 3.01 4.78 4.22.66.29 1.18.46 1.59.59.67.21 1.28.18 1.76.11.53-.08 1.65-.67 1.88-1.32.23-.65.23-1.21.16-1.33-.07-.11-.25-.18-.54-.32zM12 2C6.48 2 2 6.48 2 12c0 1.85.49 3.66 1.42 5.23L2 22l4.96-1.31A10.01 10.01 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18.38c-1.58 0-3.13-.41-4.49-1.17l-.32-.19-2.93.77.78-2.85-.21-.33A8.25 8.25 0 013.62 12c0-4.62 3.76-8.38 8.38-8.38s8.38 3.76 8.38 8.38-3.76 8.38-8.38 8.38z"/></svg>
+    </div>
+    <div class="sc-qr-popup">
+      <img src="images/contact/WhatsApp.png" alt="WhatsApp QR Code" onerror="this.style.background='#f5f5f5'; this.style.width='140px'; this.style.height='140px';">
+      <span>WhatsApp 扫码联系</span>
+      <a href="https://wa.me/8618827911331" target="_blank" rel="noopener" style="display:block;margin-top:6px;color:var(--accent);font-size:12px;text-decoration:none;font-family:'Inter',sans-serif;">或点击直接聊天 →</a>
+    </div>
+  </div>
+</div>
+
+<!-- Navigation -->
+<nav class="nav" id="nav">
+  <a href="index.html" class="nav-back"><span aria-hidden="true">&larr;</span> <span data-i18n="nav.backHome">Back to Home</span></a>
+  <a href="news.html" class="nav-back" style="margin-left:auto;margin-right:24px;" data-i18n="nav.news">News</a>
+  <a href="index.html" class="nav-logo">VLEGI<span>.</span></a>
+</nav>
+
+<!-- Product Hero -->
+<section class="product-hero" id="productHero">
+  <img class="product-hero-img" id="heroImg" src="" alt="">
+  <div class="product-hero-overlay"></div>
+  <div class="product-hero-info">
+    <span class="product-series-tag" id="heroSeries"></span>
+    <h1 id="heroModel"></h1>
+    <div class="model" id="heroLayout"></div>
+    <div class="product-tagline" id="heroTagline"></div>
+  </div>
+</section>
+
+<!-- Quick Specs -->
+<section>
+  <div class="container">
+    <div class="specs-grid" id="specsGrid" data-aos="fade-up">
+      <!-- JS populated -->
+    </div>
+  </div>
+</section>
+
+<!-- Interior View -->
+<section class="interior-section" id="interiorSection">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <p class="section-subtitle" data-i18n="productPage.inside">Inside View</p>
+      <h2 data-i18n="productPage.interiorLayout">Interior Layout</h2>
+      <p class="section-desc" style="margin:0 auto;" id="interiorDesc" data-i18n="productPage.interiorDesc">Experience the refined interior design - where smart layouts meet panoramic views.</p>
+    </div>
+    <div class="interior-wrapper">
+      <div class="interior-image-container" data-aos="fade-right">
+        <div class="interior-placeholder" id="interiorPlaceholder">
+          <span class="ip-icon">▦</span>
+          <span class="ip-text" data-i18n="productPage.loadingInterior">Interior View Loading...</span>
+        </div>
+        <img id="interiorImg" alt="Interior View" style="position:relative;z-index:0;"
+             onload="document.getElementById('interiorPlaceholder').style.display='none'; this.classList.add('loaded');"
+             onerror="document.getElementById('interiorSection').classList.add('hidden');">
+      </div>
+      <div class="interior-text" data-aos="fade-left">
+        <h3 data-i18n="productPage.modernLiving" data-i18n-html="true">Thoughtfully Designed<br>for Modern Living</h3>
+        <p id="interiorSummary" data-i18n="productPage.summary">Every VLEGI capsule interior is meticulously planned to maximize space, light, and comfort. Premium materials, intelligent zoning, and panoramic windows create an unparalleled living experience.</p>
+        <ul class="interior-features">
+          <li>Smart home integration with one-touch control</li>
+          <li>Floor-to-ceiling panoramic windows</li>
+          <li>Premium insulation for all-climate comfort</li>
+          <li>Modular furniture for flexible layouts</li>
+          <li>Wet-dry separation bathroom design</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Description -->
+<section style="background:#080808;">
+  <div class="container">
+    <div class="two-col">
+      <div class="desc-section" data-aos="fade-right">
+        <h2 id="descTitle" data-i18n="productPage.description">Product Description</h2>
+        <p id="descCN"></p>
+        <div class="en-desc" id="descEN"></div>
+      </div>
+      <div data-aos="fade-left">
+        <div class="section-header">
+          <p class="section-subtitle" data-i18n="productPage.specifications">Specifications</p>
+          <h2 data-i18n="productPage.techDetails">Technical Details</h2>
+        </div>
+        <div class="info-rows" id="infoRows">
+          <!-- JS populated -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section>
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <p class="section-subtitle" data-i18n="productPage.highlights">Highlights</p>
+      <h2 id="featuresTitle" data-i18n="productPage.keyFeatures">Key Features</h2>
+    </div>
+    <div class="features-grid" id="featuresGrid">
+      <!-- JS populated -->
+    </div>
+  </div>
+</section>
+
+<!-- Application Scenarios -->
+<section style="background:#080808;" id="scenariosSection">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <p class="section-subtitle" data-i18n="productPage.applications">Applications</p>
+      <h2 data-i18n="productPage.idealScenarios">Ideal Scenarios</h2>
+    </div>
+    <div class="scenario-tags" id="scenarioTags" data-aos="fade-up" data-aos-delay="100">
+      <!-- JS populated -->
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <div class="container" data-aos="fade-up">
+    <h2 id="ctaTitle" data-i18n="productPage.interested">Interested in This Model?</h2>
+    <p data-i18n="productPage.ctaDesc">Contact our team for pricing, customization options, and delivery timelines.</p>
+    <a href="index.html#contact" class="btn btn-primary" data-i18n="btn.requestQuote">Request Quote</a>
+    <a href="index.html#products" class="btn btn-outline" data-i18n="btn.viewAllModels">View All Models</a>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>VLEGI Space Capsule</h4>
+      <p>Ganqi Overseas International - A global provider of modular mobile housing solutions.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <a href="index.html#products">VLEGI Standard</a>
+      <a href="index.html#products">Modular Series</a>
+      <a href="index.html#products">Office Series</a>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <a href="index.html#cooperation">Cooperation Process</a>
+      <a href="index.html#advantages">Specifications</a>
+      <a href="index.html#contact">After Sales</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="mailto:info@vlegi-capsule.com">info@vlegi-capsule.com</a>
+      <a href="#">Jiangxi, China</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 VLEGI Space Capsule · Ganqi Overseas International. All rights reserved.
+  </div>
+</footer>
+
+<script>
+// 页面脚本逻辑说明：保留原有业务交互。
+const products = {
+  // ===== Modular Series =====
+  V3: {
+    model: 'V3',
+    series: 'Modular Series',
+    seriesZH: '模块化太空舱系列',
+    img: 'images/products/V3展.png',
+    tag: 'Entry',
+    layout: '一室一卫 (One Bedroom, One Bathroom)',
+    capacity: '2人',
+    area: '19.8㎡',
+    dimensions: '5.5×3.6×3.2m',
+    descCN: '太空舱V3是一款紧凑型模块化移动房屋，外观采用简约现代的灰色设计，搭配黄色装饰线条，科技感十足。舱体采用高强度铝合金框架和聚氨酯保温层，具备良好的隔音隔热性能。内部布局合理，卧室与卫浴分区明确，270°全景落地窗带来充足自然光线。整体体积小巧，运输便捷，适合单人或双人居住，可快速部署于景区、营地等多种场景。',
+    descEN: 'Space Capsule V3 is a compact modular mobile home with a minimalist modern gray exterior accented by yellow decorative lines, exuding a strong sense of technology. The cabin features a high-strength aluminum alloy frame and polyurethane insulation layer, providing excellent sound and thermal insulation. The interior layout is well-organized with distinct bedroom and bathroom zones, while 270° panoramic floor-to-ceiling windows bring in abundant natural light. Compact and easy to transport, it is ideal for single or double occupancy and can be rapidly deployed in scenic areas, campsites, and various settings.',
+    features: ['高强度铝合金框架', '聚氨酯保温隔音层', '270°全景落地窗', '紧凑便捷运输', '卧室卫浴分区明确'],
+    featuresEN: ['Aluminum Alloy Frame', 'Polyurethane Insulation', '270° Panoramic Windows', 'Compact & Portable', 'Distinct Zoning'],
+    scenarios: ['景区营地', '单人旅居', '短租民宿', '户外露营'],
+    temperature: '-40℃ 至 +55℃'
+  },
+  V3b: {
+    model: 'V3b',
+    series: 'Modular Series',
+    seriesZH: '模块化太空舱系列',
+    img: 'images/products/V3b展.png',
+    tag: 'Balcony',
+    layout: '一室一卫一阳台 (One Bedroom, One Balcony, One Bathroom)',
+    capacity: '2人',
+    area: '23.76㎡',
+    dimensions: '6.6×3.6×3.2m',
+    tagline: '露天阳台，把森林搬进卧室',
+    taglineEN: 'Outdoor balcony, bring the forest into the bedroom',
+    descCN: '太空舱V3b在V3基础上增加了露天阳台设计，将自然景观与居住空间完美融合。阳台采用玻璃护栏，既安全又不遮挡视野，让住户可以足不出户就能享受户外美景。舱体外观延续了模块化系列的科技感设计，灰色主体搭配黄色装饰线条。内部空间布局紧凑而合理，卧室、卫浴功能齐全，适合追求生活品质的双人居住。',
+    descEN: 'Space Capsule V3b adds an open balcony design to the V3 foundation, seamlessly integrating natural scenery with living space. The balcony features glass railings that ensure safety without obstructing views, allowing residents to enjoy the outdoors without leaving home. The exterior continues the tech-inspired design of the modular series, with a gray body accented by yellow lines. The interior is compact yet well-organized, with complete bedroom and bathroom functions, ideal for couples who value quality living.',
+    features: ['露天阳台设计', '玻璃护栏不挡视野', '高强度铝合金框架', '紧凑合理布局', '户外美景触手可及'],
+    featuresEN: ['Open Balcony', 'Glass Railing Views', 'Aluminum Alloy Frame', 'Compact Layout', 'Nature At Doorstep'],
+    scenarios: ['景区民宿', '情侣度假', '森林营地', '湖畔旅居'],
+    temperature: '-40℃ 至 +55℃'
+  },
+  V5: {
+    model: 'V5',
+    series: 'Modular Series',
+    seriesZH: '模块化太空舱系列',
+    img: 'images/products/V5展.png',
+    tag: 'Popular',
+    layout: '一室一厨一卫 (One Bedroom, One Kitchen, One Bathroom)',
+    capacity: '2人',
+    area: '27.72㎡',
+    dimensions: '7.7×3.6×3.2m',
+    descCN: '太空舱V5增加了独立厨房空间，满足长期居住的烹饪需求。舱体采用模块化设计，工厂预制生产，现场快速组装。外观设计简约大气，灰色主体搭配黄色线条装饰，科技感与现代感兼具。内部功能齐全，卧室、厨房、卫浴分区明确，大面积落地窗保证充足采光。配备智能家居系统，支持一键控制灯光、空调等设备。适合中长期旅居使用，可应用于民宿、营地、度假屋等场景。',
+    descEN: 'Space Capsule V5 adds an independent kitchen for cooking during extended stays. The modular design enables factory prefabrication and rapid on-site assembly. The sleek exterior combines a gray body with yellow accent lines, blending technology with modern aesthetics. The interior is fully functional with distinct zones for bedroom, kitchen, and bathroom, while large floor-to-ceiling windows ensure ample daylight. A smart home system enables one-touch control of lighting, air conditioning, and more.',
+    features: ['独立厨房空间', '模块化快速组装', '智能家居系统', '大面积落地窗', '中长期旅居优选'],
+    featuresEN: ['Independent Kitchen', 'Rapid Assembly', 'Smart Home System', 'Floor-to-Ceiling Windows', 'Extended Stay Ready'],
+    scenarios: ['民宿经营', '度假营地', '旅居长租', '特色酒店'],
+    temperature: '-40℃ 至 +55℃'
+  },
+  V5b: {
+    model: 'V5b',
+    series: 'Modular Series',
+    seriesZH: '模块化太空舱系列',
+    img: 'images/products/V5b展.png',
+    tag: 'Balcony',
+    layout: '一室一厨一卫一阳台 (One Bedroom, One Kitchen, One Bathroom, One Balcony)',
+    capacity: '2人',
+    area: '31.68㎡',
+    dimensions: '8.8×3.6×3.2m',
+    tagline: '露天阳台，把森林搬进卧室',
+    taglineEN: 'Outdoor balcony, bring the forest into the bedroom',
+    descCN: '太空舱V5b是V5的升级版本，在一室一厨一卫的基础上增加了露天阳台，打造更舒适的居住体验。阳台空间宽敞，可放置休闲桌椅，是观景、休憩的绝佳场所。舱体外观延续了模块化系列的经典设计，灰色主体搭配黄色装饰线条，科技感十足。内部空间布局合理，厨房设施齐全，卧室宽敞舒适，卫浴功能完善。大面积落地窗与阳台门形成通透视野，让室内外空间无缝衔接。',
+    descEN: 'Space Capsule V5b upgrades the V5 with an open balcony addition, creating a more comfortable living experience. The spacious balcony accommodates leisure furniture, making it a perfect spot for relaxation and scenic views. The exterior follows the modular series design language with gray body and yellow accents. Inside, the kitchen is fully equipped, the bedroom is spacious and cozy, and the bathroom is complete. Large windows and balcony doors create a seamless indoor-outdoor connection.',
+    features: ['露天阳台升级', '宽敞休闲空间', '智能家居系统', '室内外无缝衔接', '厨房设施齐全'],
+    featuresEN: ['Balcony Upgrade', 'Spacious Leisure Area', 'Smart Home System', 'Indoor-Outdoor Flow', 'Full Kitchen'],
+    scenarios: ['高端民宿', '度假别墅', '情侣旅居', '景观酒店'],
+    temperature: '-40℃ 至 +55℃'
+  },
+  V7: {
+    model: 'V7',
+    series: 'Modular Series',
+    seriesZH: '模块化太空舱系列',
+    img: 'images/products/V7展.png',
+    tag: 'Flagship',
+    layout: '一室一厅一厨一卫 (One Bedroom, One Living Room, One Kitchen, One Bathroom)',
+    capacity: '2-4人',
+    area: '35.64㎡',
+    dimensions: '9.9×3.6×3.2m',
+    tagline: '全球节能环保贡献者',
+    taglineEN: 'Global contributors to energy conservation and environmental protection',
+    descCN: '太空舱V7是模块化系列中的旗舰型号，配备一室一厅一厨一卫完整功能布局，满足家庭或多人居住需求。舱体外观采用深蓝色主体搭配金色装饰线条，高端大气，辨识度高。配备太阳能板供电系统，支持离网使用，节能环保。内部空间宽敞明亮，客厅、卧室、厨房、卫浴功能分区明确，大面积落地窗带来绝佳采光和视野。智能家居系统一应俱全，居住体验堪比星级酒店。适合高端民宿、度假别墅、特色酒店等场景使用。',
+    descEN: 'Space Capsule V7 is the flagship of the modular series, featuring a complete layout with bedroom, living room, kitchen, and bathroom to meet family or multi-person needs. The deep blue exterior with gold accent lines projects luxury and distinction. Equipped with solar panel power system for off-grid use — energy-efficient and eco-friendly. The interior is spacious and bright with well-defined zones, while large floor-to-ceiling windows provide outstanding light and views. A comprehensive smart home system delivers a star-hotel living experience.',
+    features: ['一室一厅完整布局', '太阳能离网供电', '深蓝金色高端外观', '智能家居全配', '星级酒店居住体验'],
+    featuresEN: ['Full Living Layout', 'Solar Off-Grid Power', 'Premium Navy & Gold', 'Smart Home Complete', 'Hotel-Grade Living'],
+    scenarios: ['高端民宿', '度假别墅', '特色酒店', '离网生态项目'],
+    temperature: '-40℃ 至 +55℃',
+    specialConfig: '太阳能板、离网供电系统'
+  },
+  'V7+': {
+    model: 'V7+',
+    series: 'Modular Series',
+    seriesZH: '模块化太空舱系列',
+    img: 'images/products/V7+展.png',
+    tag: 'L-Shape',
+    layout: '两室一厨一卫 (Two Bedrooms, One Kitchen, One Bathroom)',
+    capacity: '4人',
+    area: '52㎡',
+    dimensions: '9.9×3.6×3.2m + 4.4×3.6×3.2m',
+    tagline: '预制房屋满足多样需求',
+    taglineEN: 'Prefabricated houses meet diverse needs',
+    descCN: '太空舱V7+采用L型模块化组合设计，由两个舱体拼接而成，形成两室一厨一卫的宽敞布局。外观采用深蓝色主体搭配金色装饰，高端大气，视觉冲击力强。配备太阳能供电系统，支持离网独立运行。内部空间宽敞，两个独立卧室保证居住私密性，公共区域包含厨房和卫浴，功能齐全。大面积落地窗让每个房间都能享受充足采光和户外美景。适合家庭度假、朋友聚会、多人团建等场景，是高端民宿和度假酒店的理想选择。',
+    descEN: 'Space Capsule V7+ features an L-shaped modular combination of two cabins, forming a spacious two-bedroom layout. The deep blue exterior with gold accents delivers strong visual impact. Solar power enables independent off-grid operation. The interior provides two private bedrooms plus shared kitchen and bathroom areas, all fully equipped. Large windows ensure every room enjoys ample light and outdoor views. Ideal for family vacations, friend gatherings, and team retreats — a perfect choice for upscale lodges and resorts.',
+    features: ['L型双舱拼接', '两间独立卧室', '太阳能离网系统', '超大面积落地窗', '家庭聚会首选'],
+    featuresEN: ['L-Shape Dual Cabin', 'Two Private Bedrooms', 'Solar Off-Grid', 'Panoramic Windows', 'Family Gathering Ready'],
+    scenarios: ['家庭度假', '朋友聚会', '团队建设', '高端度假酒店'],
+    temperature: '-40℃ 至 +55℃',
+    specialConfig: 'L型组合布局、太阳能板、离网供电系统'
+  },
+  O2: {
+    model: 'O2',
+    series: 'Office Series',
+    seriesZH: '办公舱系列',
+    img: 'images/products/O2展.png',
+    tag: 'Office',
+    layout: '商务办公会议室 (Business Office Meeting Room)',
+    capacity: '约24人',
+    area: '105㎡',
+    dimensions: '20.9×5×3.6m',
+    descCN: '太空舱O2是专为商务办公场景设计的大型模块化办公舱，可容纳约24人同时办公或会议。舱体外观采用现代简约设计，灰色主体搭配蓝色装饰线条，专业大气。内部空间宽敞明亮，配备完整的会议区和办公区，支持多种布局调整。大面积落地窗保证充足自然采光，营造舒适的办公环境。配备完善的电气系统和网络接口，可快速搭建临时办公点、项目指挥部、移动会议室等。安装便捷，可快速部署，适用于工地办公、临时会议、活动指挥中心等多种场景。',
+    descEN: 'Space Capsule O2 is a large modular office cabin designed for business use, accommodating approximately 24 people for work or meetings. The exterior features a modern minimalist design in gray with blue accents, projecting professionalism. Inside, the spacious and bright space includes complete meeting and work areas with flexible layouts. Large floor-to-ceiling windows provide abundant natural light for a comfortable office environment. Fully equipped with electrical systems and network interfaces, it can be rapidly deployed as a temporary office, project command center, mobile meeting room, and more.',
+    features: ['容纳24人办公', '完整会议+办公区', '现代简约专业设计', '灵活布局调整', '快速部署搭建'],
+    featuresEN: ['24-Person Capacity', 'Meeting + Work Areas', 'Professional Design', 'Flexible Layouts', 'Rapid Deployment'],
+    scenarios: ['工地办公', '临时会议', '活动指挥中心', '移动办公室'],
+    temperature: '-40℃ 至 +55℃'
+  },
+  D7: {
+    model: 'D7',
+    series: 'Modular Series',
+    seriesZH: '模块化太空舱系列',
+    img: 'images/products/D7展.png',
+    tag: 'Duplex',
+    layout: '双层舱 (Double Decker Cabin)',
+    capacity: '4人',
+    area: '72㎡ (36+20+16)',
+    dimensions: '9.9×3.6×5.7m',
+    descCN: '太空舱D7是双层结构的模块化太空舱，在有限占地面积内实现双倍使用空间。外观采用灰色主体搭配白色装饰线条，现代简约，层次感强。一层包含客厅、卧室、厨房、卫浴等完整功能区，二层为独立卧室和观景露台。露台配备玻璃护栏，是观景、休闲的绝佳场所。内部空间布局合理，上下层通过室内楼梯连接，居住私密性好。大面积落地窗保证每层都有充足采光和良好视野。适合用地紧张但需要较大居住空间的场景，如景区民宿、度假别墅等。',
+    descEN: 'Space Capsule D7 is a double-decker modular capsule that maximizes space within a compact footprint. The gray exterior with white accent lines creates a modern, layered look. The first floor includes living room, bedroom, kitchen, and bathroom, while the second floor features an independent bedroom and a scenic viewing terrace with glass railings. The two levels are connected by an interior staircase, ensuring privacy. Large floor-to-ceiling windows on both levels provide ample light and views. Ideal for sites with limited space but a need for generous living areas.',
+    features: ['双层结构设计', '观景露台+玻璃护栏', '室内楼梯连接', '双倍使用空间', '每层充足采光'],
+    featuresEN: ['Double-Decker Design', 'Viewing Terrace', 'Interior Staircase', 'Double Usable Space', 'Dual-Level Daylight'],
+    scenarios: ['景区民宿', '度假别墅', '家庭旅居', '景观酒店'],
+    temperature: '-40℃ 至 +55℃'
+  },
+  'B7+': {
+    model: 'B7+',
+    series: 'Modular Series',
+    seriesZH: '模块化太空舱系列',
+    img: 'images/products/B7+展.png',
+    tag: 'Premium',
+    layout: '两室一厨一卫 (Two Bedrooms, One Kitchen, One Bathroom)',
+    capacity: '4人',
+    area: '52㎡',
+    dimensions: '9.9×3.6×3.2m + 4.4×3.6×3.2m',
+    descCN: '太空舱B7+采用L型模块化组合设计，白色简约外观，干净明亮，与自然环境完美融合。由两个舱体拼接形成两室一厨一卫的宽敞布局，适合4人居住。内部空间宽敞舒适，两个独立卧室保证私密性，公共区域包含开放式厨房和卫浴，功能齐全。大面积落地窗让室内充满自然光线，视野开阔。模块化设计支持快速组装和搬迁，可灵活应用于各种场地。适合民宿、度假屋、员工宿舍等多种场景，尤其适合追求简约自然风格的客户。',
+    descEN: 'Space Capsule B7+ features an L-shaped modular combination with a clean white minimalist exterior that harmonizes with natural surroundings. Two cabins join to create a spacious two-bedroom layout for four. The interior is roomy and comfortable, with two private bedrooms and shared open kitchen and bathroom areas. Large floor-to-ceiling windows flood the interior with natural light and open views. Modular design enables quick assembly and relocation, adaptable to various sites. Perfect for lodges, vacation homes, staff quarters, and clients who appreciate clean, natural aesthetics.',
+    features: ['L型双舱组合', '白色简约外观', '两间独立卧室', '开放厨房设计', '快速组装搬迁'],
+    featuresEN: ['L-Shape Dual Cabin', 'White Minimalist', 'Two Private Bedrooms', 'Open Kitchen', 'Quick Assembly'],
+    scenarios: ['民宿', '度假屋', '员工宿舍', '自然风格项目'],
+    temperature: '-40℃ 至 +55℃'
+  },
+  B7d: {
+    model: 'B7d',
+    series: 'Modular Series',
+    seriesZH: '模块化太空舱系列',
+    img: 'images/products/B7d展.png',
+    tag: 'Duplex',
+    layout: '两室一厨一卫 (Two Bedrooms, One Kitchen, One Bathroom)',
+    capacity: '4-6人',
+    area: '72㎡ (36+24+12)',
+    dimensions: '9.9×3.6×5.3m',
+    descCN: '太空舱B7d是双层结构的模块化太空舱，白色简约外观，清新自然。总建筑面积72㎡，包含两室一厨一卫，可容纳4-6人居住。一层设有客厅、厨房、卫浴和一个卧室，二层为独立卧室和观景露台。室内楼梯连接上下层，居住私密性好。大面积落地窗和露台门保证充足采光和良好视野。模块化设计，工厂预制生产，现场快速组装。适合景区民宿、度假别墅、家庭旅居等场景，尤其适合需要较大空间但占地面积受限的项目。',
+    descEN: 'Space Capsule B7d is a double-decker modular capsule in clean white, fresh and natural. With 72㎡ of total floor area across two levels, it includes two bedrooms, one kitchen, and one bathroom for 4-6 people. The first floor has a living room, kitchen, bathroom, and one bedroom; the second floor has an independent bedroom and viewing terrace. An interior staircase connects both levels with good privacy. Large windows and terrace doors ensure ample light and views. Factory-prefabricated for quick on-site assembly. Ideal for scenic lodges, vacation villas, and family stays — especially where space footprint is limited.',
+    features: ['双层结构白色外观', '两室一厨一卫', '观景露台', '室内楼梯连接', '工厂预制快速组装'],
+    featuresEN: ['Two-Story White Design', '2BR+Kitchen+Bath', 'Viewing Terrace', 'Interior Staircase', 'Prefab Fast Assembly'],
+    scenarios: ['景区民宿', '度假别墅', '家庭旅居', '空间受限项目'],
+    temperature: '-40℃ 至 +55℃'
+  },
+  R5: {
+    model: 'R5',
+    series: 'Modular Series',
+    seriesZH: '模块化太空舱系列',
+    img: 'images/products/R5展.png',
+    tag: 'Compact',
+    layout: '一室一厨一卫 (One Bedroom, One Kitchen, One Bathroom)',
+    capacity: '2人',
+    area: '31.68㎡',
+    dimensions: '8.8×3.6×3.2m',
+    descCN: '太空舱R5采用人字形屋顶设计，外观清新自然，宛如林间小屋，与周边环境完美融合。白色简约外观，搭配大面积玻璃窗，通透感十足。内部布局为一室一厨一卫，功能齐全，适合2人居住。厨房设施完善，可满足日常烹饪需求。卧室宽敞舒适，卫浴干湿分离。人字形屋顶设计不仅美观，还具备良好的排水和保温性能。适合田园民宿、生态营地、湖畔度假等场景，尤其适合追求自然简约风格的客户。',
+    descEN: 'Space Capsule R5 features a charming gable roof design that blends naturally with its surroundings like a woodland cottage. The white minimalist exterior with large glass windows creates a bright, airy feel. The interior offers a complete one-bedroom, one-kitchen, one-bathroom layout for two. The kitchen is well-equipped for daily cooking, the bedroom is spacious and comfortable, and the bathroom features wet-dry separation. The gable roof is both aesthetically pleasing and functionally excellent for drainage and insulation.',
+    features: ['人字形屋顶设计', '自然林间风格', '白色简约外观', '干湿分离卫浴', '优良排水保温'],
+    featuresEN: ['Gable Roof Design', 'Woodland Natural Style', 'White Minimalist', 'Wet-Dry Bathroom', 'Superior Insulation'],
+    scenarios: ['田园民宿', '生态营地', '湖畔度假', '自然风格项目'],
+    temperature: '-40℃ 至 +55℃'
+  },
+
+  // ===== Standard Series (VLEGI) =====
+  A5: {
+    model: 'A5',
+    series: 'VLEGI Standard',
+    seriesZH: '标准太空舱系列 (VLEGI)',
+    img: 'images/products/A5.png',
+    tag: 'Standard',
+    layout: '一室一卫 (One Bedroom, One Bathroom)',
+    capacity: '2人',
+    area: '28㎡',
+    dimensions: '8.5×3.3×3.2m',
+    descCN: '太空舱A5是一款集智能科技与舒适居住体验于一体的高端产品。它以坚固耐用的镀锌钢结构为框架，搭配质感出众的氟碳喷涂铝合金外壳，兼具颜值与实力。舱内布局合理，全屋智能家居系统一键掌控，各类家电配备齐全，轻松实现拎包入住。270°全景观落地窗引入入室，让居者尽览四季风光。',
+    descEN: 'Space Capsule A5 is a high-end product that integrates intelligent technology with comfortable living experience. It is framed by a sturdy and durable galvanized steel structure, paired with a high-quality fluorocarbon-coated aluminum alloy shell, combining both appearance and functionality. The interior layout is reasonable, with a smart home system that can be controlled with one button, and various household appliances are fully equipped, making it easy to move in with just a suitcase. The 270° panoramic floor-to-ceiling glass brings the scenery of the four seasons into the room.',
+    features: ['镀锌钢结构框架', '氟碳喷涂铝合金外壳', '全屋智能家居系统', '270°全景落地窗', '拎包入住'],
+    featuresEN: ['Galvanized Steel Frame', 'Fluorocarbon Alloy Shell', 'Smart Home System', '270° Panoramic Windows', 'Move-In Ready'],
+    scenarios: ['高端民宿', '精品酒店', '私人度假屋', '景观别墅'],
+    temperature: '-40℃ 至 +55℃'
+  },
+  A6: {
+    model: 'A6',
+    series: 'VLEGI Standard',
+    seriesZH: '标准太空舱系列 (VLEGI)',
+    img: 'images/products/A6.png',
+    tag: 'Flagship',
+    layout: '一室一厅 (One Bedroom, One Living Room)',
+    capacity: '2-4人',
+    area: '33㎡',
+    dimensions: '9.9×3.3×3.2m',
+    descCN: '太空舱A6是一款专为韩国市场研发的旗舰级太空舱民宿。超大舒享空间，通透不压抑，舒适媲美星级套房。外观流线科技感，内饰精致简约，符合韩国高端旅居审美。智能系统，全景视野，干湿分离卫浴，舒适休憩区一应俱全。以匠心工艺与前沿设计，重新定义韩国轻奢旅居新体验。',
+    descEN: 'Space Capsule A6 is a flagship space living capsule specifically developed for the Korean market. It boasts an expansive living space that is airy and unrestrained, offering a level of comfort comparable to that of a star-rated suite. With its sleek and technological exterior and refined yet minimalistic interior, it aligns with the high-end living aesthetic in Korea. Featuring an intelligent system, panoramic views, a wet and dry bathroom, and a comfortable resting area, it redefines the new experience of light luxury living in Korea.',
+    features: ['旗舰级超大空间', '流线科技感外观', '韩式轻奢风格', '干湿分离卫浴', '智能系统全配'],
+    featuresEN: ['Flagship Spaciousness', 'Sleek Tech Exterior', 'Korean Luxury Style', 'Wet-Dry Bathroom', 'Full Smart System'],
+    scenarios: ['韩国市场民宿', '高端旅居', '精品度假', '轻奢酒店'],
+    temperature: '-40℃ 至 +55℃'
+  },
+  A7: {
+    model: 'A7',
+    series: 'VLEGI Standard',
+    seriesZH: '标准太空舱系列 (VLEGI)',
+    img: 'images/products/A7.png',
+    tag: 'Flagship',
+    layout: '一室一厅一阳台 (One Bedroom, One Living Room, One Balcony)',
+    capacity: '2-4人',
+    area: '38㎡',
+    dimensions: '11.5×3.3×3.2m',
+    descCN: '太空舱A7，以简约高级的灰白撞色，勾勒出通透开阔的空间质感。氟碳漆涂层加持外壳，防腐、防锈、抗氧化，无惧户外风雨侵蚀。舱内格局匠心独具，一室一厅一阳台的精妙规划，搭配一应俱全的卫浴设施，阔绰空间让行动自在无局促之感。',
+    descEN: 'Space Capsule A7, with its simple and elegant gray and white color contrast, evokes a sense of transparent and spacious interior. The shell is coated with fluorocarbon paint, providing corrosion resistance, rust prevention, and oxidation resistance, making it resistant to outdoor wind and rain erosion. The interior layout is ingeniously designed, with a clever planning of one bedroom, one living room, and one balcony, complemented by fully equipped bathroom facilities. The spacious interior allows for a comfortable and unrestricted living experience.',
+    features: ['灰白撞色高级设计', '氟碳漆涂层防护', '一室一厅一阳台', '齐全卫浴设施', '阔绰舒适空间'],
+    featuresEN: ['Gray-White Contrast', 'Fluorocarbon Protection', '1BR+1LR+Balcony', 'Full Bath Facilities', 'Spacious Comfort'],
+    scenarios: ['高端民宿', '精品度假', '景观住宿', '私人别墅'],
+    temperature: '-40℃ 至 +55℃'
+  },
+  C5: {
+    model: 'C5',
+    series: 'VLEGI Standard',
+    seriesZH: '标准太空舱系列 (VLEGI)',
+    img: 'images/products/C5.png',
+    tag: 'Best Value',
+    layout: '一室 (One Bedroom)',
+    capacity: '2-4人',
+    area: '26.25㎡',
+    dimensions: '7.5×3.5×3.2m',
+    descCN: '太空舱C5，是一款高性价比的旅居优选之作。其设计灵感源自苹果标志性的转角曲线，流畅线条勾勒出时尚简约的外观，辨识度拉满。舱内空间规划精妙，可轻松容纳两张双人床，满足多人旅居需求。对称式结构设计让荷载分布均匀合理，稳固性与耐用性兼备。',
+    descEN: 'Space Capsule C5 is a cost-effective and excellent choice for travel and living. Its design inspiration comes from Apple\'s iconic corner curve, with smooth lines outlining a stylish and minimalist appearance, making it highly recognizable. The interior space planning is ingenious, easily accommodating two double beds to meet the needs of multiple travelers. The symmetrical structural design ensures even and reasonable load distribution, providing both stability and durability.',
+    features: ['苹果风转角曲线', '高性价比之选', '容纳两张双人床', '对称式结构', '稳固耐用'],
+    featuresEN: ['Apple-Inspired Curves', 'High Cost-Effectiveness', 'Two Double Beds', 'Symmetrical Structure', 'Sturdy & Durable'],
+    scenarios: ['旅居优选', '经济民宿', '双人/多人住宿', '露营地'],
+    temperature: '-40℃ 至 +55℃'
+  },
+  Q5: {
+    model: 'Q5',
+    series: 'VLEGI Standard',
+    seriesZH: '标准太空舱系列 (VLEGI)',
+    img: 'images/products/Q5.png',
+    tag: 'Skylight',
+    layout: '一室一卫 (One Bedroom, One Bathroom)',
+    capacity: '2人',
+    area: '27㎡',
+    dimensions: '7.5×3.6×3.2m',
+    descCN: '太空舱Q5，凭借与自然相融的独特魅力圈粉海外市场。超大全天窗是它的点睛之笔，夜幕降临，躺卧舱内即可仰望璀璨星河，沉浸式的体验仿佛将浩瀚太空拥入怀中。一室一卫的精巧格局，却拓展出超乎想象的阔绰空间，无论是山野露营还是湖畔群居，都能完美适配。',
+    descEN: 'Space Capsule Q5, with its unique charm of blending with nature, has attracted fans in overseas markets. The oversized panoramic skylight is its finishing touch. As night falls, one can lie in the capsule and gaze up at the dazzling starry sky, experiencing an immersive sensation as if embracing the vastness of space. The compact layout of one bedroom and one bathroom expands into an unexpectedly spacious living area, perfectly suited for both wilderness camping and lakeside living.',
+    features: ['超大全景天窗', '自然融合风格', '一室一卫精巧格局', '阔绰空间感', '海外市场热销'],
+    featuresEN: ['Oversized Skylight', 'Nature-Blended Style', 'Compact 1BR+1Bath', 'Unexpectedly Spacious', 'Global Bestseller'],
+    scenarios: ['山野露营', '湖畔住宿', '星空观测', '海外市场'],
+    temperature: '-40℃ 至 +55℃'
+  },
+
+  // ===== MOBILE HOME Series (流动家) =====
+  L7plus: {
+    model: 'L7plus', series: 'MOBILE HOME', seriesZH: '流动家 MOBILE HOME',
+    img: 'images/new product/L7plus-展.png', interiorImg: 'images/new product/L7plus-内.png',
+    tag: 'Flagship', layout: '三面环绕玻璃墙 + 机甲风格',
+    capacity: '2-4人', area: '38㎡', dimensions: '11.63×3.8×3.3m',
+    descCN: 'L7PLUS作为流动家的第一款产品，风格上选择了更为激进的机甲风格，鱼鳍设计破形了太空舱四方的造型限制，搭配灯光照明，整体更加动感，如同穿立于太空的空间站，同时做了三面环绕的玻璃墙面，自然美景尽收眼底。',
+    descEN: 'L7PLUS as the first product of mobile home, chooses a more radical mech style. The fin design breaks the four-sided shape limitation of the space capsule, and is combined with lighting, making the whole more dynamic, like a space station standing in space. At the same time, the glass wall surrounded on three sides provides a panoramic view of natural beauty.',
+    features: ['机甲风格外观', '鱼鳍破形设计', '三面环绕玻璃墙面', '灯光照明系统', '38㎡超大空间', '3.3米超高层高'],
+    featuresEN: ['Mech Style Exterior', 'Fin Design', '3-Sided Glass Wall', 'Lighting System', '38㎡ Space', '3.3m Ceiling'],
+    scenarios: ['高端民宿', '度假别墅', '星空观测站', '景区地标住宿'],
+    temperature: '-30℃ 至 +50℃'
+  },
+  L7: {
+    model: 'L7', series: 'MOBILE HOME', seriesZH: '流动家 MOBILE HOME',
+    img: 'images/new product/L7-展.png', interiorImg: 'images/new product/L7-内.png',
+    tag: 'Premium', layout: '3.3m超高层高 + 超大阳台',
+    capacity: '2-4人', area: '38㎡', dimensions: '11.63×3.8×3.3m',
+    descCN: 'L7 保留3.3米超高层高和超大阳台外，继续创新大胆的外观设计风格，新颖独特之余，38平方米的巨大空间，让居住感如家般舒适自在。支持定制款，可随时移动，位置根据客户需求自行调整。',
+    descEN: 'L7 retains 3.3 meters of super high-rise height and large balcony, continues innovative bold appearance design, novel and unique, 38 square meters of huge space, make living feel like home comfortable. Supports customization and flexible relocation.',
+    features: ['3.3米超高层高', '超大阳台', '创新外观设计', '38㎡舒适空间', '可移动性强', '支持定制'],
+    featuresEN: ['3.3m High Ceiling', 'Large Balcony', 'Innovative Design', '38㎡ Space', 'Highly Mobile', 'Customizable'],
+    scenarios: ['旅居生活', '度假酒店', '私人别墅', '定制项目'],
+    temperature: '-30℃ 至 +50℃'
+  },
+  L5plus: {
+    model: 'L5plus', series: 'MOBILE HOME', seriesZH: '流动家 MOBILE HOME',
+    img: 'images/new product/L5plus-展.png', interiorImg: 'images/new product/L5plus-内.png',
+    tag: 'Best Value', layout: '旗舰外观 + 亲民价格',
+    capacity: '2-3人', area: '28㎡', dimensions: '8.5×3.8×3.3m',
+    descCN: 'L5PLUS是性价比超高的产品，它既有L7PLUS高大上的外观，又有价格实惠的优势，可以说是一举两得的优选。3.3米层高，28㎡空间，功能齐全。',
+    descEN: 'L5PLUS is a cost-effective product, which has both the appearance of L7PLUS and the advantage of affordable prices — the best of both worlds. 3.3m ceiling, 28m² space, fully functional.',
+    features: ['高性价比', 'L7PLUS同款外观', '28㎡空间', '3.3米层高', '价格实惠'],
+    featuresEN: ['High Cost-Effectiveness', 'Flagship Look', '28㎡ Space', '3.3m Ceiling', 'Affordable'],
+    scenarios: ['经济型民宿', '露营地', '个人度假屋'],
+    temperature: '-30℃ 至 +50℃'
+  },
+  L5: {
+    model: 'L5', series: 'MOBILE HOME', seriesZH: '流动家 MOBILE HOME',
+    img: 'images/new product/L5-展.png', interiorImg: 'images/new product/L5-内.png',
+    tag: 'Popular', layout: '时尚简约 + 科技感',
+    capacity: '2-3人', area: '28㎡', dimensions: '8.5×3.8×3.3m',
+    descCN: 'L5时尚大方之余精练简约，个性十足，外表符合科技感，内里一应俱全，整体大气典雅，实属精良制作的典范。',
+    descEN: 'L5 fashion is elegant, concise and simple, full of personality, the appearance contains a sense of science and technology, the interior is complete, the overall elegant atmosphere, is a model of seiko production.',
+    features: ['时尚简约外观', '科技感设计', '功能齐全', '大气典雅', '精良制作'],
+    featuresEN: ['Fashion Minimalist', 'Tech Design', 'Fully Equipped', 'Elegant Style', 'Quality Craftsmanship'],
+    scenarios: ['民宿', '露营地', '度假村'],
+    temperature: '-30℃ 至 +50℃'
+  },
+  L1: {
+    model: 'L1', series: 'MOBILE HOME', seriesZH: '流动家 MOBILE HOME',
+    img: 'images/new product/L1.png', interiorImg: 'images/new product/L1-内.png',
+    tag: 'Expandable', layout: '可伸缩拓展 + 360°落地窗',
+    capacity: '2人', area: '15-24㎡', dimensions: '5.8×2.58-4.2×2.5m',
+    descCN: '主体采用热镀锌钢+三维板+铝锥心板，360°落地玻璃窗，空间可以自由伸缩调整，具有超大空间舒适度，超强空间延展性的特点。拓展后24㎡，不拓展15㎡。',
+    descEN: 'The main body is made of hot-dip galvanized steel, three-dimensional panels, and aluminum cone core panels, with 360° floor-to-ceiling glass windows. The space can be freely expanded and adjusted, with super large space comfort and super strong space extensibility.',
+    features: ['可伸缩拓展设计', '热镀锌钢结构', '360°落地玻璃窗', '空间延展性强', '两种使用模式'],
+    featuresEN: ['Expandable Design', 'Galvanized Steel', '360° Glass Windows', 'Space Extensibility', 'Dual Mode'],
+    scenarios: ['房车营地', '临时住所', '移动办公室', '应急安置'],
+    temperature: '-30℃ 至 +50℃'
+  },
+  L2: {
+    model: 'L2', series: 'MOBILE HOME', seriesZH: '流动家 MOBILE HOME',
+    img: 'images/new product/L2.png', interiorImg: 'images/new product/L2-内.png',
+    tag: 'Commercial', layout: '移动商业空间 + 可伸缩',
+    capacity: '商业用途', area: '16-23㎡', dimensions: '5.8×2.7-4.7×3.8m',
+    descCN: '移动商业空间可作为移动便利店、移动咖啡厅，广泛应用于景区商业配套、各类街景的场景营造，以智能化、科技化、创新的产品特点、及自身的网红特质创造更高的商业价值。',
+    descEN: 'Mobile commercial spaces can serve as mobile convenience stores, mobile cafes, widely used in scenic commercial facilities, and scene creation for various street scenes. With intelligent, technological, innovative product features and their own internet celebrity characteristics, they can create higher commercial value.',
+    features: ['移动商业空间', '可伸缩设计', '智能化、科技化', '网红特质', '高商业价值'],
+    featuresEN: ['Mobile Commercial', 'Expandable', 'Smart & Tech', 'Social Media Appeal', 'High Business Value'],
+    scenarios: ['移动便利店', '移动咖啡厅', '景区商业', '街景营造'],
+    temperature: '-30℃ 至 +50℃'
+  },
+  L3: {
+    model: 'L3', series: 'MOBILE HOME', seriesZH: '流动家 MOBILE HOME',
+    img: 'images/new product/L3-展.png', interiorImg: 'images/new product/L3-内.png',
+    tag: 'Design', layout: '黑豹灵感 + 生态护线',
+    capacity: '2人', area: '19㎡', dimensions: '5.8×3.3×3.25m',
+    descCN: '灵感来源于自然界的黑豹，外观色彩与大自然能很好地融为一体。系列在转角处采用生态护线设计手法，整体框架流线简单明了，布局传统高效，适应场景广泛。',
+    descEN: 'The inspiration comes from the black panther in nature, and its appearance color blends well with nature. The series adopts ecological protection line design techniques at the corners, with a simple and clear overall framework flow, traditional and efficient layout, and wide adaptability to various scenarios.',
+    features: ['黑豹灵感设计', '自然融合外观', '生态护线转角', '流线型框架', '布局高效', '场景适应性广'],
+    featuresEN: ['Panther-Inspired Design', 'Nature-Blended Look', 'Eco Corner Design', 'Streamlined Frame', 'Efficient Layout', 'Wide Adaptability'],
+    scenarios: ['山林民宿', '生态营地', '自然度假'],
+    temperature: '-30℃ 至 +50℃'
+  },
+  Z5: {
+    model: 'Z5', series: 'MOBILE HOME', seriesZH: '流动家 MOBILE HOME',
+    img: 'images/new product/Z5-展.png', interiorImg: 'images/new product/Z5-内.png',
+    tag: 'Sci-Fi', layout: '极简科幻 + 全景天窗',
+    capacity: '2人', area: '27㎡', dimensions: '8.5×3.2×3.2m',
+    descCN: 'MOBILE HOME Z5型号，整体极简科幻造型，内部人性化空间设计，配置超大型落地窗及天窗，增强与户外空间的密切感。',
+    descEN: 'MOBILE HOME Z5, the overall minimalist sci-fi modeling, the interior humanized space design, equipped with super large floor-to-ceiling windows and skylights, enhances the sense of closeness with outdoor space.',
+    features: ['极简科幻造型', '人性化空间设计', '超大型落地窗', '天窗设计', '与自然融合'],
+    featuresEN: ['Minimalist Sci-Fi', 'Humanized Design', 'Super Large Windows', 'Skylight', 'Nature Integration'],
+    scenarios: ['科幻主题民宿', '景观住宿', '露营地'],
+    temperature: '-30℃ 至 +50℃'
+  },
+  Z7: {
+    model: 'Z7', series: 'MOBILE HOME', seriesZH: '流动家 MOBILE HOME',
+    img: 'images/new product/Z7-展.png', interiorImg: 'images/new product/Z7-内.png',
+    tag: 'Panoramic', layout: '多方巨幕落地窗',
+    capacity: '2-3人', area: '30㎡', dimensions: '9.5×3.2×3.2m',
+    descCN: 'MOBILE HOME Z7型号，拥有通透开阔的室内空间，多方位巨型景观落地窗，给带体验者广阔的观景视野，让最美的风景都收尽眼底。',
+    descEN: 'MOBILE HOME Z7, with transparent and open indoor space and multi-directional giant landscape floor-to-ceiling windows, gives the experiencer a wide viewing field, so that all the most beautiful scenery can be seen.',
+    features: ['通透开阔空间', '多方位巨型落地窗', '广阔观景视野', '极简设计风格'],
+    featuresEN: ['Open Transparent Space', 'Multi-Directional Windows', 'Wide Viewing Field', 'Minimalist Design'],
+    scenarios: ['景观民宿', '观景台', '度假村'],
+    temperature: '-30℃ 至 +50℃'
+  },
+  Z9: {
+    model: 'Z9', series: 'MOBILE HOME', seriesZH: '流动家 MOBILE HOME',
+    img: 'images/new product/Z9-展.png', interiorImg: 'images/new product/Z9-内.png',
+    tag: 'Smart', layout: '全屋语音智能 + 隐藏窗帘',
+    capacity: '2-4人', area: '38㎡', dimensions: '11.5×3.2×3.2m',
+    descCN: 'MOBILE HOME Z9型号，拥有更加开阔的居住空间，全屋语音智能系统，一键切换场景，室内全窗配置了隐藏式遮光窗帘，极具未来感。精心打造新型居住美学体验感。',
+    descEN: 'MOBILE HOME Z9, with a wider living space, whole house voice intelligent system, one-button switching scene, and hidden blackout curtains in all indoor windows, is very futuristic. Carefully creates a new aesthetic experience of living.',
+    features: ['开阔居住空间', '全屋语音智能系统', '一键场景切换', '隐藏式遮光窗帘', '未来感设计', '居住美学体验'],
+    featuresEN: ['Wide Living Space', 'Voice Smart System', 'One-Key Scene Switch', 'Hidden Curtains', 'Futuristic Design', 'Living Aesthetics'],
+    scenarios: ['高端智能民宿', '科技体验馆', '精品度假'],
+    temperature: '-30℃ 至 +50℃'
+  },
+  D8: {
+    model: 'D8', series: 'MOBILE HOME', seriesZH: '流动家 MOBILE HOME',
+    img: 'images/new product/D8-展.png', interiorImg: 'images/new product/D8-内.png',
+    tag: 'Value', layout: '极致性价比 + 全景天窗',
+    capacity: '2-3人', area: '29㎡', dimensions: '8.0×3.6×3.2m',
+    descCN: 'D8款极致性价比产品，主体采用热镀锌钢+氟碳烤漆航空铝，几何语言清晰利落，平面布局功能合理，具有超大空间舒适度，超大视野全景天窗，超强空间延展性的特点。',
+    descEN: 'D8 ultimate cost-effective product, the main body is hot-dip galvanized steel + fluorocarbon baking paint aviation aluminum. The geometric language is clear and neat, the plane layout function is reasonable, large space comfort, wide view panoramic skylight and super space extensibility.',
+    features: ['极致性价比', '热镀锌钢结构', '氟碳烤漆航空铝', '几何语言设计', '全景天窗', '空间延展性强'],
+    featuresEN: ['Ultimate Value', 'Galvanized Steel', 'Fluorocarbon Aviation Al', 'Geometric Design', 'Panoramic Skylight', 'Space Extensibility'],
+    scenarios: ['经济型民宿', '露营地', '个人度假'],
+    temperature: '-30℃ 至 +50℃'
+  },
+  G5: {
+    model: 'G5', series: 'MOBILE HOME', seriesZH: '流动家 MOBILE HOME',
+    img: 'images/new product/G5-展.png', interiorImg: 'images/new product/G5-内.png',
+    tag: 'Eco', layout: '生态护线转角设计',
+    capacity: '2人', area: '26㎡', dimensions: '7.5×3.5×3.2m',
+    descCN: 'MOBILE HOME G5型号，在转角处采用生态护线设计手法，整体框架流线简单明了，布局传统高效，适应场景广泛。外观自然融合风格，与环境和谐共生。',
+    descEN: 'MOBILE HOME G5 model, using ecological wire protection design methods at the corners. The overall frame streamline is simple and clear, the layout is traditional and efficient, and the adaptation to the scene is extensive.',
+    features: ['生态护线转角设计', '流线型框架', '布局高效', '场景适应性广', '自然融合风格'],
+    featuresEN: ['Eco Corner Design', 'Streamlined Frame', 'Efficient Layout', 'Wide Adaptability', 'Nature-Blended Style'],
+    scenarios: ['生态民宿', '自然营地', '田园度假'],
+    temperature: '-30℃ 至 +50℃'
+  },
+  G7: {
+    model: 'G7', series: 'MOBILE HOME', seriesZH: '流动家 MOBILE HOME',
+    img: 'images/new product/G7-展.png', interiorImg: 'images/new product/G7-内.png',
+    tag: 'Eco', layout: '生态护线 + 32㎡空间',
+    capacity: '2-4人', area: '32㎡', dimensions: '10×3.5×3.2m',
+    descCN: 'MOBILE HOME G7型号，在转角处采用生态护线设计手法，整体框架流线简单明了，布局传统高效，适应场景广泛。32㎡宽敞空间，兼具自然美学与实用功能。',
+    descEN: 'MOBILE HOME G7 model, using ecological wire protection design methods at the corners. The overall frame streamline is simple and clear, the layout is traditional and efficient, and the adaptation to the scene is extensive. 32m² spacious interior combining natural aesthetics with practical function.',
+    features: ['生态护线转角设计', '流线型框架', '32㎡空间', '布局高效', '场景适应性广'],
+    featuresEN: ['Eco Corner Design', 'Streamlined Frame', '32㎡ Space', 'Efficient Layout', 'Wide Adaptability'],
+    scenarios: ['生态民宿', '家庭度假', '自然营地'],
+    temperature: '-30℃ 至 +50℃'
+  },
+  Q1: {
+    model: 'Q1', series: 'MOBILE HOME', seriesZH: '流动家 MOBILE HOME',
+    img: 'images/new product/Q1.png', interiorImg: 'images/new product/Q1-内.png',
+    tag: 'Commercial', layout: '移动保安厅 / 商业空间',
+    capacity: '1-2人', area: '20㎡', dimensions: '5.9×3.4×3.2m',
+    descCN: 'Q1可移动保安厅，重新定义传统保安厅，缩小版酒店房型，设施一应俱全，私密性更高，给予工作者有家的感觉。也可作为移动商业亭、信息咨询点等多功能空间使用。',
+    descEN: 'Q1 Mobile security hall, redefining traditional security hall, with a reduced size hotel room type, fully equipped facilities, higher privacy, giving workers a sense of home. Also usable as mobile commercial kiosk, information point and other multi-functional spaces.',
+    features: ['移动保安厅', '酒店式房型', '设施齐全', '私密性高', '居家感体验', '多功能用途'],
+    featuresEN: ['Mobile Security Hall', 'Hotel-Style Room', 'Fully Equipped', 'High Privacy', 'Home-Like Feel', 'Multi-Purpose'],
+    scenarios: ['保安亭', '门卫室', '移动商业亭', '信息咨询点'],
+    temperature: '-30℃ 至 +50℃'
+  }
+};
+
+// ─── Page rendering ───
+function getModelFromURL() {
+  const params = new URLSearchParams(window.location.search);
+  return params.get('model') || 'V3';
+}
+
+function renderProduct(model) {
+  const p = products[model];
+  if (!p) {
+    document.title = 'Product Not Found - VLEGI';
+    document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;color:#fff;text-align:center;"><div><h1 style="font-size:48px;margin-bottom:16px;">404</h1><p style="color:rgba(255,255,255,0.6);margin-bottom:24px;">Product model not found</p><a href="index.html" style="color:var(--accent);">Back to Home</a></div></div>';
+    return;
+  }
+
+  document.title = `${p.model} Space Capsule - ${p.seriesZH} | VLEGI`;
+
+  // Hero
+  document.getElementById('heroImg').src = p.img;
+  document.getElementById('heroImg').alt = `VLEGI ${p.model} Space Capsule`;
+  document.getElementById('heroSeries').textContent = p.seriesZH;
+  document.getElementById('heroModel').textContent = `Space Capsule ${p.model}`;
+  document.getElementById('heroLayout').textContent = p.layout;
+  const taglineEl = document.getElementById('heroTagline');
+  if (p.tagline) {
+    taglineEl.textContent = '"' + p.tagline + '"' + (p.taglineEN ? ' - ' + p.taglineEN : '');
+    taglineEl.style.display = 'block';
+  } else {
+    taglineEl.style.display = 'none';
+  }
+
+  // Interior image - use custom path if provided, else derive from model
+  var interiorSrc = p.interiorImg || ('images/interior/' + p.model + '内.png');
+  document.getElementById('interiorImg').src = interiorSrc;
+
+  // Specs grid
+  document.getElementById('specsGrid').innerHTML = [
+    { icon: '📐', value: p.area, label: window.i18nText('products.area') },
+    { icon: '📏', value: p.dimensions, label: window.i18nText('productPage.dimensions') },
+    { icon: '👥', value: p.capacity, label: window.i18nText('productPage.capacity') },
+    { icon: 'T', value: p.temperature, label: window.i18nText('productPage.temperature') },
+  ].map(s => `
+    <div class="spec-card" data-aos="fade-up" data-aos-delay="${100}">
+      <div class="spec-icon">${s.icon}</div>
+      <div class="spec-value">${s.value}</div>
+      <div class="spec-label">${s.label}</div>
+    </div>
+  `).join('');
+
+  // Set spec card delays
+  setTimeout(() => {
+    document.querySelectorAll('#specsGrid .spec-card').forEach((el, i) => {
+      el.setAttribute('data-aos-delay', String((i + 1) * 100));
+    });
+  }, 0);
+
+  // Description
+  document.getElementById('descCN').textContent = p.descCN;
+  document.getElementById('descEN').textContent = p.descEN;
+
+  // Info rows
+  document.getElementById('infoRows').innerHTML = [
+    { label: 'Model', value: p.model },
+    { label: window.i18nText('admin.series'), value: p.seriesZH },
+    { label: window.i18nText('productPage.layout'), value: p.layout },
+    { label: window.i18nText('productPage.capacity'), value: p.capacity },
+    { label: window.i18nText('products.area'), value: p.area },
+    { label: window.i18nText('productPage.dimensions'), value: p.dimensions },
+    { label: window.i18nText('productPage.temperature'), value: p.temperature },
+    p.specialConfig ? { label: 'Special Config', value: p.specialConfig } : null,
+  ].filter(Boolean).map(r => `
+    <div class="info-row">
+      <span class="ir-label">${r.label}</span>
+      <span class="ir-value">${r.value}</span>
+    </div>
+  `).join('');
+
+  // Features
+  document.getElementById('featuresGrid').innerHTML = p.features.map((f, i) => `
+    <div class="feature-item" data-aos="fade-up" data-aos-delay="${(i + 1) * 100}">
+      <div class="fi-icon">*</div>
+      <div class="fi-text">
+        <h4>${f}</h4>
+        <p>${p.featuresEN[i] || ''}</p>
+      </div>
+    </div>
+  `).join('');
+
+  // Scenarios
+  document.getElementById('scenarioTags').innerHTML = p.scenarios.map(s => `
+    <span class="scenario-tag">${s}</span>
+  `).join('');
+
+  // CTA
+  document.getElementById('ctaTitle').textContent = `Interested in ${p.model}?`;
+}
+
+// 页面脚本逻辑说明：保留原有业务交互。
+const aosObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('aos-animate');
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+// 页面脚本逻辑说明：保留原有业务交互。
+const model = getModelFromURL();
+renderProduct(model);
+window.addEventListener('vlegi:lang-change', () => renderProduct(model));
+
+// Observe all [data-aos] elements (including interior section ones)
+document.querySelectorAll('[data-aos]').forEach(el => aosObserver.observe(el));
+
+// 页面脚本逻辑说明：保留原有业务交互。
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 80);
+});
+
+// 页面脚本逻辑说明：保留原有业务交互。
+const transition = document.getElementById('pageTransition');
+window.addEventListener('pageshow', () => {
+  transition.classList.remove('active');
+});
+
+document.querySelectorAll('a[href^="index.html"]').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    const href = this.getAttribute('href');
+    transition.classList.add('active');
+    setTimeout(() => {
+      // If came from index.html, use history.back() to preserve scroll position
+      if (document.referrer && document.referrer.indexOf('index.html') !== -1) {
+        history.back();
+      } else {
+        window.location.href = href;
+      }
+    }, 450);
+  });
+});
+
+// 页面脚本逻辑说明：保留原有业务交互。
+document.getElementById('heroImg').addEventListener('error', function() {
+  this.style.display = 'none';
+  document.getElementById('productHero').style.background = 'linear-gradient(135deg, #020810 0%, #0a1628 40%, #061020 100%)';
+});
+
+// 页面脚本逻辑说明：保留原有业务交互。
+(function() {
+  document.querySelectorAll('.sc-item[data-qr]').forEach(item => {
+    const btn = item.querySelector('.sc-btn');
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      const wasOpen = item.classList.contains('qr-open');
+      document.querySelectorAll('.sc-item.qr-open').forEach(el => el.classList.remove('qr-open'));
+      if (!wasOpen) item.classList.add('qr-open');
+    });
+  });
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.sc-item[data-qr]')) {
+      document.querySelectorAll('.sc-item.qr-open').forEach(el => el.classList.remove('qr-open'));
+    }
+  });
+  let scrollTimer;
+  window.addEventListener('scroll', function() {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+      document.querySelectorAll('.sc-item.qr-open').forEach(el => el.classList.remove('qr-open'));
+    }, 150);
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>

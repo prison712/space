@@ -1,0 +1,14 @@
+.git
+.claude
+.superpowers
+.asset-originals
+.agents
+.codex
+node_modules
+contacts.db
+server.err
+server.out
+tools
+/video/
+public/ref
+public/3d/

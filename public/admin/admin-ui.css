@@ -1,0 +1,395 @@
+/* 后台UI优化：低饱和商务深色主题，统一侧边栏、内容卡片、表格、表单和按钮样式 */
+:root {
+  --admin-bg: #0b1018;
+  --admin-panel: #111822;
+  --admin-panel-soft: #151d28;
+  --admin-border: rgba(190, 205, 220, 0.12);
+  --admin-border-strong: rgba(112, 163, 206, 0.28);
+  --admin-text: #e5ebf2;
+  --admin-muted: #8d9aaa;
+  --admin-blue: #5aa6dc;
+  --admin-blue-soft: rgba(90, 166, 220, 0.16);
+  --admin-danger: #c96b6b;
+  --admin-danger-soft: rgba(201, 107, 107, 0.14);
+  --admin-success: #6fac8a;
+  --admin-radius: 8px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--admin-bg);
+  color: var(--admin-text);
+  font-family: Inter, "Microsoft YaHei", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 后台UI优化：把原顶部导航重构为固定侧边栏，管理员切换模块更直接 */
+.navbar-admin {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 1000;
+  width: 236px;
+  display: block;
+  padding: 24px 14px;
+  background: #0f1620 !important;
+  border-right: 1px solid var(--admin-border);
+  border-bottom: 0 !important;
+  overflow-y: auto;
+}
+
+.navbar-admin .container {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 22px;
+}
+
+.navbar-admin .navbar-brand {
+  color: var(--admin-text) !important;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 0 10px 18px;
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.navbar-admin .navbar-brand::after {
+  content: "Admin Console";
+  display: block;
+  margin-top: 6px;
+  color: var(--admin-muted);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.navbar-admin .navbar-nav {
+  flex-direction: column !important;
+  align-items: stretch;
+  gap: 6px;
+  width: 100%;
+}
+
+.navbar-admin .ms-auto { margin-left: 0 !important; }
+
+.navbar-admin .nav-link,
+.navbar-admin .btn-link {
+  width: 100%;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  border-radius: 6px;
+  padding: 10px 12px !important;
+  color: var(--admin-muted) !important;
+  text-align: left;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.navbar-admin .nav-link:hover,
+.navbar-admin .nav-link.active,
+.navbar-admin .btn-link:hover {
+  background: var(--admin-blue-soft);
+  color: var(--admin-text) !important;
+}
+
+/* 后台UI优化：主内容区给侧边栏让位，并增加充足留白 */
+body > .container.py-4 {
+  max-width: none;
+  width: auto;
+  margin-left: 236px;
+  padding: 32px 34px !important;
+}
+
+body > .container.py-4 > .d-flex:first-child,
+body > .container.py-4 > h4:first-child {
+  min-height: 68px;
+  padding: 22px 24px;
+  margin-bottom: 22px !important;
+  background: var(--admin-panel);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius);
+}
+
+h4, h5, .text-white { color: var(--admin-text) !important; }
+.text-muted { color: var(--admin-muted) !important; }
+
+/* 后台UI优化：表格外层统一为信息分区卡片，移动端保留横向滚动 */
+.table-responsive {
+  background: var(--admin-panel);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius);
+  padding: 12px;
+  overflow-x: auto;
+}
+
+.table {
+  margin-bottom: 0;
+  color: var(--admin-text) !important;
+  font-size: 13px;
+  min-width: 760px;
+}
+
+.visit-page .analytics-table {
+  min-width: 0;
+}
+
+.table th {
+  color: var(--admin-muted) !important;
+  background: #0f1620 !important;
+  border-color: var(--admin-border) !important;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.table td {
+  border-color: rgba(190, 205, 220, 0.08) !important;
+  vertical-align: middle;
+}
+
+/* 后台UI优化：留言、产品、访客表格隔行浅灰底色，hover 高亮当前行 */
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+  --bs-table-accent-bg: rgba(255,255,255,0.025);
+  color: var(--admin-text);
+}
+
+.table-hover > tbody > tr:hover > *,
+.table tbody tr:hover > * {
+  background: rgba(90, 166, 220, 0.1) !important;
+  color: #fff;
+}
+
+/* 后台UI优化：输入框、下拉框、上传URL框统一样式 */
+.form-control,
+.form-select {
+  min-height: 42px;
+  background: #0d141d !important;
+  border: 1px solid var(--admin-border) !important;
+  color: var(--admin-text) !important;
+  border-radius: 6px !important;
+  font-size: 13px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background: #101923 !important;
+  border-color: var(--admin-border-strong) !important;
+  color: #fff !important;
+  box-shadow: 0 0 0 3px rgba(90, 166, 220, 0.12) !important;
+}
+
+textarea.form-control { line-height: 1.6; }
+
+.form-label {
+  color: var(--admin-muted) !important;
+  font-weight: 600;
+}
+
+/* 后台UI优化：必填项红色星标，不改表单字段和校验逻辑 */
+.form-label:has(+ .form-control[required])::after,
+.form-label:has(+ .form-select[required])::after {
+  content: " *";
+  color: var(--admin-danger);
+}
+
+.input-group {
+  border-radius: 6px;
+}
+
+.input-group .btn {
+  border-color: var(--admin-border) !important;
+}
+
+/* 后台UI优化：图片区缩略图统一尺寸，便于列表扫读 */
+.thumb {
+  border-radius: 6px !important;
+  border: 1px solid var(--admin-border);
+  background: #0d141d !important;
+}
+
+/* 后台UI优化：按钮低饱和商务色，新增/保存/删除区分明显但不刺眼 */
+.btn {
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.btn-primary {
+  background: var(--admin-blue) !important;
+  border-color: var(--admin-blue) !important;
+  color: #07111b !important;
+}
+
+.btn-outline-info {
+  color: #8ec2e9 !important;
+  border-color: rgba(142, 194, 233, 0.42) !important;
+}
+
+.btn-outline-info:hover {
+  background: rgba(90, 166, 220, 0.16) !important;
+  color: #fff !important;
+}
+
+.btn-outline-danger {
+  color: #e0a0a0 !important;
+  border-color: rgba(201, 107, 107, 0.48) !important;
+}
+
+.btn-outline-danger:hover {
+  background: var(--admin-danger-soft) !important;
+  color: #fff !important;
+}
+
+.btn-secondary,
+.btn-outline-secondary {
+  background: #17202b !important;
+  border-color: var(--admin-border) !important;
+  color: var(--admin-text) !important;
+}
+
+.badge {
+  font-weight: 600;
+  background: #263241 !important;
+  color: #d6e0ea;
+}
+
+/* 后台UI优化：弹窗改为沉稳深色卡片，适合长时间编辑 */
+.modal-content {
+  background: var(--admin-panel) !important;
+  border: 1px solid var(--admin-border) !important;
+  border-radius: 10px;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.45);
+}
+
+.modal-header,
+.modal-footer {
+  border-color: var(--admin-border) !important;
+}
+
+.modal-body {
+  background: var(--admin-panel-soft);
+}
+
+/* 后台UI优化：统计卡片统一为信息面板 */
+.stat-card {
+  background: var(--admin-panel) !important;
+  border: 1px solid var(--admin-border) !important;
+  border-radius: var(--admin-radius) !important;
+  padding: 22px 18px !important;
+}
+
+.stat-card .stat-num {
+  color: var(--admin-blue) !important;
+}
+
+.pagination .page-link {
+  background: var(--admin-panel) !important;
+  border-color: var(--admin-border) !important;
+  color: var(--admin-blue) !important;
+}
+
+.pagination .active .page-link {
+  background: var(--admin-blue) !important;
+  border-color: var(--admin-blue) !important;
+  color: #07111b !important;
+}
+
+/* 后台UI优化：轻量 toast，用于上传成功等无阻塞反馈 */
+.admin-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 2000;
+  min-width: 220px;
+  max-width: min(360px, calc(100vw - 32px));
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #111b25;
+  border: 1px solid var(--admin-border-strong);
+  color: var(--admin-text);
+  box-shadow: 0 16px 44px rgba(0,0,0,0.36);
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.admin-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.admin-toast.success { border-color: rgba(111,172,138,0.5); }
+.admin-toast.danger { border-color: rgba(201,107,107,0.55); }
+
+/* 后台UI优化：登录页使用居中卡片，不受侧边栏布局影响 */
+.admin-login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.admin-login-card {
+  width: min(380px, 100%);
+  background: var(--admin-panel);
+  border: 1px solid var(--admin-border);
+  border-radius: 10px;
+  padding: 28px;
+  box-shadow: 0 24px 70px rgba(0,0,0,0.36);
+}
+
+@media (max-width: 900px) {
+  /* 后台UI优化：窄屏侧边栏降级为顶部横向导航，表格保留横向滚动 */
+  .navbar-admin {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    padding: 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--admin-border) !important;
+  }
+
+  .navbar-admin .container {
+    gap: 12px;
+  }
+
+  .navbar-admin .navbar-brand {
+    padding: 0 4px 10px;
+  }
+
+  .navbar-admin .navbar-nav {
+    flex-direction: row !important;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .navbar-admin .nav-item {
+    flex: 0 0 auto;
+  }
+
+  .navbar-admin .nav-link,
+  .navbar-admin .btn-link {
+    white-space: nowrap;
+  }
+
+  body > .container.py-4 {
+    margin-left: 0;
+    padding: 20px 14px 28px !important;
+  }
+
+  body > .container.py-4 > .d-flex:first-child,
+  body > .container.py-4 > h4:first-child {
+    padding: 18px;
+  }
+}

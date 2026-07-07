@@ -1,0 +1,12 @@
+node_modules/
+contacts.db
+.asset-originals/
+.vercel/
+.claude/
+.superpowers/
+.agents/
+.codex/
+server.err
+server.out
+/video/
+public/ref/
