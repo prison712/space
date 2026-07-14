@@ -45,7 +45,7 @@
     background:
       radial-gradient(circle at 18% 8%, rgba(58,167,255,0.12), transparent 32%),
       radial-gradient(circle at 82% 18%, rgba(201,213,223,0.08), transparent 28%),
-      linear-gradient(180deg, #02060d 0%, var(--bg) 46%, #050911 100%);
+      linear-gradient(30deg, #02060d 0%, var(--bg) 46%, #050911 100%);
     color: var(--text-primary);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
@@ -318,10 +318,12 @@
   }
   .product-card {
     /* 页面样式说明：保留原有结构，仅用于视觉样式。 */
-    background: #070809; border-radius: 8px;
-    border: 1px solid rgba(255,255,255,0.18); overflow: hidden;
+    background: rgba(6,12,22,0.58); border-radius: 8px;
+    border: 1px solid rgba(180,210,235,0.16); overflow: hidden;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
     transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s; cursor: pointer; position: relative;
-    box-shadow: none;
+    box-shadow: 0 18px 44px rgba(0,0,0,0.22), inset 0 1px 0 rgba(255,255,255,0.035);
   }
   .product-card:hover { border-color: rgba(124,199,255,0.56); transform: translateY(-4px); box-shadow: 0 18px 42px rgba(0,0,0,0.36); }
   .product-card:hover .product-img img { transform: scale(1.04); }
@@ -333,7 +335,15 @@
     font-size: 12px; font-weight: 700; letter-spacing: 0.2px; font-family: 'Inter', sans-serif;
     border: none; box-shadow: 0 8px 22px rgba(33,150,243,0.22);
   }
-  .product-info { padding: 22px 20px 24px; }
+  .product-info {
+    /* 产品列表优化：文字区域改为半透明磨砂深色面板，接近项目案例模块质感，降低纯黑割裂感。 */
+    padding: 22px 20px 24px;
+    background: linear-gradient(180deg, rgba(10,20,34,0.58) 0%, rgba(5,10,18,0.68) 40%);
+    border-top: 1px solid rgba(124,199,255,0.10);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.035), 0 -18px 34px rgba(3,7,14,0.22);
+  }
   .product-info h3 { font-size: 20px; font-weight: 700; margin-bottom: 4px; color: #fff; letter-spacing: 0; }
   .product-info .model { color: rgba(210,220,230,0.62); font-size: 14px; margin-bottom: 18px; font-family: 'Inter', sans-serif; line-height: 1.45; }
   .product-info .specs { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; font-family: 'Inter', sans-serif; }
@@ -345,6 +355,10 @@
     .products-filter { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; padding: 10px; scrollbar-width: none; }
     .products-filter::-webkit-scrollbar { display: none; }
     .filter-btn { flex: 0 0 auto; }
+    .product-info {
+      /* 移动端优化：略微提高底板不透明度，保证小屏文字清晰。 */
+      background: linear-gradient(180deg, rgba(9,18,31,0.72) 0%, rgba(5,10,18,0.80) 100%);
+    }
   }
 
   /* 页面样式说明：保留原有结构，仅用于视觉样式。 */
@@ -981,9 +995,11 @@
     backdrop-filter: none !important;
   }
   .product-card {
-    background: #070809 !important;
-    border-color: rgba(255,255,255,0.18) !important;
-    backdrop-filter: none !important;
+    /* 产品列表优化：保留磨砂卡片底，不再强制纯黑背景。 */
+    background: rgba(6,12,22,0.58) !important;
+    border-color: rgba(180,210,235,0.16) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    backdrop-filter: blur(14px) !important;
   }
 
   /* 修复：侧边联系方式桌面端强制垂直居中 */
@@ -1971,6 +1987,34 @@ const products = [
     img: "images/new product/Q1.png",
     tag: "Commercial",
     layout: "移动保安厅 / 商业空间"
+  },
+  // 新增产品数据：T 系列素材统一放在 public/images/yonghao，后缀“展”作为产品列表卡片封面，可直接替换同名图片资源。
+  {
+    series: "mobile",
+    name: "T5",
+    area: "28.0㎡",
+    size: "8.5×3.3×3.3m",
+    img: "images/yonghao/T5-展.png",
+    tag: "Capsule",
+    layout: "Compact Space Capsule Suite"
+  },
+  {
+    series: "mobile",
+    name: "T6",
+    area: "19.95㎡",
+    size: "5.7×3.5×3.3m",
+    img: "images/yonghao/T6-展.png",
+    tag: "Compact",
+    layout: "Efficient Modular Living Unit"
+  },
+  {
+    series: "mobile",
+    name: "T9",
+    area: "38.0㎡",
+    size: "11.5×3.3×3.3m",
+    img: "images/yonghao/T9-展.png",
+    tag: "Premium",
+    layout: "Large Premium Capsule Cabin"
   }
 ];
 
@@ -1986,6 +2030,11 @@ function escapeAttr(value) {
 
 function escapeJsString(value) {
   return String(value || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\n/g, '\\n').replace(/\r/g, '');
+}
+
+function getI18nText(key, fallback) {
+  // 修复：产品列表渲染不能强依赖多语言脚本初始化顺序；未就绪时先用英文兜底，避免整组卡片不显示。
+  return typeof window.i18nText === 'function' ? window.i18nText(key) : fallback;
 }
 
 function formatProductCardSubtitle(product) {
@@ -2013,7 +2062,7 @@ function renderCards(list) {
         <h3>${escapeHtml(p.name)}</h3>
         <div class="model">${escapeHtml(formatProductCardSubtitle(p))}</div>
         <div class="specs">
-          <span class="spec"><strong>${escapeHtml(p.area)}</strong> Area</span>
+          <span class="spec"><strong>${escapeHtml(p.area)}</strong> ${escapeHtml(getI18nText('products.area', 'Area'))}</span>
           <span class="spec">${escapeHtml(p.size)}</span>
         </div>
       </div>
@@ -2050,6 +2099,12 @@ async function loadProducts(filter = 'all') {
 }
 
 loadProducts();
+
+// 新增产品多语言支持：语言切换后复用当前筛选条件重新渲染卡片参数标签，不改变原有卡片结构和样式。
+window.addEventListener('vlegi:lang-change', () => {
+  const activeFilter = document.querySelector('.filter-btn.active');
+  loadProducts(activeFilter ? activeFilter.dataset.series : 'all');
+});
 
 // Product filter buttons
 document.querySelectorAll('.filter-btn').forEach(btn => {

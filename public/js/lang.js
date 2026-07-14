@@ -225,6 +225,7 @@
     'productPage.dimensions': 'Dimensions',
     'productPage.temperature': 'Temperature',
     'productPage.layout': 'Layout',
+    'productPage.view3dHero': 'Click to view 3D Model',
 
     'newsPage.subtitle': 'News & Insights',
     'newsPage.title': 'Prefab Living Insights',
@@ -342,7 +343,7 @@
       'contact.subtitle': '联系我们', 'contact.title': '获取即时报价', 'contact.desc': '我们专注高端现代预制房屋设计与制造，采用先进工艺和优质材料，为全球项目提供可定制布局、稳定品质与工厂直供服务。', 'contact.location': '中国江西 · 全球发货',
       'form.name': '您的姓名 *', 'form.namePlaceholder': '请输入您的姓名', 'form.email': '邮箱地址 *', 'form.emailPlaceholder': '请输入邮箱', 'form.projectType': '项目类型 *', 'form.projectPlaceholder': '请选择项目类型', 'form.type.resort': '酒店 / 度假村', 'form.type.glamping': '露营 / 营地', 'form.type.government': '政府 / 应急住房', 'form.type.realestate': '地产开发', 'form.type.other': '其他', 'form.message': '留言', 'form.messagePlaceholder': '请说明项目需求、数量、地点等信息...', 'form.send': '发送询盘 →', 'form.sending': '发送中…', 'form.success': '感谢咨询！我们将在24小时内回复您。', 'form.failed': '提交失败', 'form.networkError': '网络异常，请稍后重试。',
       'footer.company': '赣企海外国际进出口贸易（江西省）有限公司 — 全球模块化移动旅居解决方案供应商。', 'footer.companyShort': '赣企海外国际 — 全球模块化移动旅居解决方案供应商。', 'footer.product': '产品', 'footer.support': '支持', 'footer.contact': '联系', 'footer.cooperation': '合作流程', 'footer.specs': '规格参数', 'footer.afterSales': '售后服务', 'footer.location': '中国江西', 'footer.copy': '© 2026 VLEGI Space Capsule · 赣企海外国际。保留所有权利。',
-      'productPage.inside': '内部空间', 'productPage.interiorLayout': '室内布局', 'productPage.interiorDesc': '体验精致室内设计，让智能布局与全景视野融合。', 'productPage.loadingInterior': '内部图片加载中…', 'productPage.modernLiving': '为现代旅居<br>精心设计', 'productPage.summary': '每一款 VLEGI 太空舱都通过精细规划提升空间、采光与舒适度，优质材料、智能分区和全景窗共同营造高端居住体验。', 'productPage.description': '产品介绍', 'productPage.specifications': '规格参数', 'productPage.techDetails': '技术详情', 'productPage.highlights': '产品亮点', 'productPage.keyFeatures': '核心特点', 'productPage.applications': '应用场景', 'productPage.idealScenarios': '理想场景', 'productPage.interested': '对该型号感兴趣？', 'productPage.ctaDesc': '联系我们获取价格、定制方案与交付周期。',
+      'productPage.inside': '内部空间', 'productPage.interiorLayout': '室内布局', 'productPage.interiorDesc': '体验精致室内设计，让智能布局与全景视野融合。', 'productPage.loadingInterior': '内部图片加载中…', 'productPage.modernLiving': '为现代旅居<br>精心设计', 'productPage.summary': '每一款 VLEGI 太空舱都通过精细规划提升空间、采光与舒适度，优质材料、智能分区和全景窗共同营造高端居住体验。', 'productPage.description': '产品介绍', 'productPage.specifications': '规格参数', 'productPage.techDetails': '技术详情', 'productPage.highlights': '产品亮点', 'productPage.keyFeatures': '核心特点', 'productPage.applications': '应用场景', 'productPage.idealScenarios': '理想场景', 'productPage.interested': '对该型号感兴趣？', 'productPage.ctaDesc': '联系我们获取价格、定制方案与交付周期。', 'productPage.view3dHero': '点击查看3D效果',
       'newsPage.subtitle': '新闻资讯', 'newsPage.title': '预制旅居行业洞察', 'newsPage.desc': '了解 VLEGI 项目案例、模块化建筑趋势，以及度假村、营地、景区和商业空间产品资讯。', 'newsPage.chip1': '太空旅居舱', 'newsPage.chip2': '全球项目', 'newsPage.chip3': '工厂直供', 'newsPage.loading': '新闻加载中…', 'newsPage.empty': '暂无新闻，请稍后查看 VLEGI 最新动态。', 'newsPage.loadError': '新闻加载失败，请稍后重试。', 'newsPage.readMore': '阅读全文 →', 'newsPage.noContent': '暂无正文内容。',
       'admin.loginHeading': 'VLEGI 后台管理', 'admin.username': '用户名', 'admin.password': '密码', 'admin.login': '登 录', 'admin.backSite': '返回官网首页', 'admin.loginFailed': '登录失败', 'admin.dashboard': '控制台', 'admin.productMgmt': '产品管理', 'admin.newsMgmt': '新闻管理', 'admin.visitStats': '流量统计', 'admin.returnSite': '返回官网', 'admin.logout': '退出', 'admin.messages': '访客留言', 'admin.loading': '加载中…', 'admin.noMessages': '暂无留言', 'admin.noProducts': '暂无产品，点击右上角新增', 'admin.noNews': '暂无新闻', 'admin.addProduct': '+ 新增产品', 'admin.editProduct': '编辑产品', 'admin.addNews': '+ 新增新闻', 'admin.editNews': '编辑新闻', 'admin.save': '保存', 'admin.cancel': '取消', 'admin.upload': '上传', 'admin.edit': '编辑', 'admin.delete': '删除', 'admin.refresh': '刷新', 'admin.filter': '筛选', 'admin.allDates': '全部日期', 'admin.id': 'ID', 'admin.image': '图片', 'admin.cover': '封面', 'admin.name': '姓名', 'admin.email': '邮箱', 'admin.projectType': '项目类型', 'admin.message': '留言', 'admin.time': '时间', 'admin.series': '系列', 'admin.area': '面积', 'admin.tag': '标签', 'admin.actions': '操作', 'admin.title': '标题', 'admin.summary': '摘要', 'admin.country': '国家', 'admin.ip': '访客IP', 'admin.page': '访问页面', 'admin.browser': '浏览器', 'admin.todayVisits': '今日访问', 'admin.totalVisits': '累计访问', 'admin.countriesRegions': '国家/地区', 'admin.statDays': '统计天数', 'admin.avgDaily': '日均访问', 'admin.todayCountries': '今日国家数', 'admin.countryDistribution': '国家 / 地区分布', 'admin.visits': '访问次数', 'admin.share': '占比', 'admin.dailyTraffic': '每日流量', 'admin.visitorDetails': '访客明细', 'admin.productName': '产品名称 *', 'admin.productRequired': '产品名称不能为空', 'admin.newsTitleRequired': '新闻标题不能为空', 'admin.saveFailed': '保存失败: ', 'admin.deleteProductConfirm': '请再次确认：删除后该产品将从官网产品列表移除，是否继续？', 'admin.deleteNewsConfirm': '请再次确认：删除后该新闻将从官网新闻列表移除，是否继续？', 'admin.productDeleted': '产品已删除', 'admin.newsDeleted': '新闻已删除', 'admin.uploadSuccess': '图片上传成功，已写入URL', 'admin.coverUploadSuccess': '封面上传成功，已写入URL', 'admin.uploadFailed': '上传失败'
     }
@@ -415,6 +416,26 @@
       'admin.addProduct': `+ ${q.products}`, 'admin.addNews': `+ ${q.news}`,
       'admin.edit': BASE_TEXT['admin.edit'], 'admin.delete': BASE_TEXT['admin.delete']
     };
+  });
+
+  // 3D海报提示多语言补充：复用现有语言包，不重写语言切换逻辑。
+  const VIEW_3D_TEXT = {
+    'zh-TW': '點擊查看3D效果',
+    es: 'Haz clic para ver el modelo 3D',
+    fr: 'Cliquez pour voir le modèle 3D',
+    de: 'Klicken, um das 3D-Modell anzusehen',
+    ru: 'Нажмите, чтобы посмотреть 3D-модель',
+    pt: 'Clique para ver o modelo 3D',
+    ja: 'クリックして3Dモデルを見る',
+    ko: '3D 모델 보기 클릭',
+    vi: 'Nhấp để xem mô hình 3D',
+    th: 'คลิกเพื่อดูโมเดล 3D',
+    ar: 'انقر لعرض النموذج ثلاثي الأبعاد',
+    id: 'Klik untuk melihat model 3D',
+    tr: '3D modeli görüntülemek için tıklayın'
+  };
+  Object.keys(VIEW_3D_TEXT).forEach((code) => {
+    PACKS[code]['productPage.view3dHero'] = VIEW_3D_TEXT[code];
   });
 
   function getStoredLanguage() {
@@ -528,7 +549,7 @@
     style.id = 'vlegiLangStyles';
     style.textContent = `
       .lang-switcher{display:flex;align-items:center;gap:8px;font-family:Inter,Arial,sans-serif}
-      .lang-label{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:rgba(226,235,244,.58);white-space:nowrap}
+      .lang-label{font-size:13px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.6);white-space:nowrap}
       .lang-switcher select{height:34px;min-width:116px;border:1px solid rgba(124,199,255,.28);border-radius:4px;background:rgba(5,10,18,.72);color:#eaf6ff;padding:0 8px;font-size:12px;outline:none}
       .lang-switcher select:focus{border-color:rgba(124,199,255,.72);box-shadow:0 0 0 2px rgba(124,199,255,.12)}
       .navbar-admin .lang-switcher{margin-left:10px}.navbar-admin .lang-label{display:none}.navbar-admin .lang-switcher select{height:32px;background:#151b24}

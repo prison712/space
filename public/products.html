@@ -64,9 +64,9 @@
 
   /* 页面样式说明：保留原有结构，仅用于视觉样式。 */
   .product-hero {
-    position: relative; width: 100%; height: 65vh; min-height: 420px;
+    position: relative; width: 100%; height: 260px; min-height: 220px;
     overflow: hidden; background: #020810;
-    display: flex; align-items: flex-end;
+    display: flex; align-items: center;
   }
   .product-hero-img {
     position: absolute; inset: 0; width: 100%; height: 100%;
@@ -78,7 +78,8 @@
   }
   .product-hero-info {
     position: relative; z-index: 2; max-width: 1280px; width: 100%;
-    margin: 0 auto; padding: 0 60px 60px;
+    margin: 0 auto; padding: 64px 60px 32px;
+    text-align: center;
   }
   .product-series-tag {
     display: inline-block; background: var(--accent); color: #fff;
@@ -87,7 +88,7 @@
     font-family: 'Inter', sans-serif;
   }
   .product-hero-info h1 {
-    font-size: clamp(36px, 5vw, 56px); font-weight: 600;
+    font-size: clamp(32px, 4vw, 48px); font-weight: 600;
     margin-bottom: 8px;
   }
   .product-hero-info .model { color: var(--text-secondary); font-size: 16px; font-weight: 300; }
@@ -95,15 +96,71 @@
     margin-top: 12px; color: rgba(255,255,255,0.55); font-size: 14px;
     font-style: italic; font-weight: 300;
   }
+  /* T5/T6/T9 3D底部悬浮窗：独立命名空间，仅由脚本在指定型号详情页追加，不影响其它产品。 */
+  .vlegi-3d-float {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    z-index: 2600;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: min(420px, calc(100vw - 40px));
+    padding: 14px 28px;
+    border-radius: 999px;
+    border: 1px solid rgba(190,230,255,0.42);
+    background: linear-gradient(135deg, rgba(14,125,238,0.82), rgba(6,28,58,0.86));
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(15px, 1.45vw, 20px);
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.15;
+    text-align: center;
+    text-decoration: none;
+    text-shadow: 0 0 8px rgba(255,255,255,0.48), 0 0 16px rgba(33,150,243,0.34);
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.10) inset, 0 10px 30px rgba(33,150,243,0.22);
+    animation: vlegi3dFloatPulse 2.8s ease-in-out infinite;
+    transition: transform 0.28s ease, filter 0.28s ease, box-shadow 0.28s ease, background 0.28s ease;
+  }
+  .vlegi-3d-float:hover {
+    transform: translateX(-50%) scale(1.025);
+    filter: brightness(1.08);
+    background: linear-gradient(135deg, rgba(30,155,255,0.92), rgba(7,38,76,0.92));
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.16) inset, 0 14px 38px rgba(33,150,243,0.30);
+    animation-play-state: paused;
+  }
+  .vlegi-has-3d-float {
+    /* 3D悬浮窗底部避让：仅在上一版基础上增加约55px页面长度，避免页面被拉得过长。 */
+    padding-bottom: 55px;
+  }
+  .vlegi-has-3d-float footer {
+    margin-bottom: 0;
+  }
+  @keyframes vlegi3dFloatPulse {
+    0%, 100% { box-shadow: 0 0 0 1px rgba(255,255,255,0.10) inset, 0 10px 30px rgba(33,150,243,0.20); }
+    50% { box-shadow: 0 0 0 1px rgba(255,255,255,0.16) inset, 0 14px 38px rgba(33,150,243,0.30); }
+  }
 
   @media (max-width: 768px) {
-    .product-hero { height: 50vh; min-height: 340px; }
-    .product-hero-info { padding: 0 20px 40px; }
+    .product-hero { height: 260px; min-height: 240px; }
+    .product-hero-info { padding: 74px 20px 32px; text-align: left; }
+    .vlegi-3d-float {
+      bottom: 72px;
+      min-width: min(300px, calc(100vw - 28px));
+      padding: 12px 16px;
+      font-size: 14px;
+    }
+    .vlegi-has-3d-float { padding-bottom: 55px; }
+    .vlegi-has-3d-float footer { margin-bottom: 0; }
   }
 
   /* 页面样式说明：保留原有结构，仅用于视觉样式。 */
-  section { padding: 80px 60px; position: relative; }
-  @media (max-width: 768px) { section { padding: 50px 20px; } }
+  section { padding: 54px 60px; position: relative; }
+  @media (max-width: 768px) { section { padding: 42px 20px; } }
   .container { max-width: 1280px; margin: 0 auto; }
 
   /* 页面样式说明：保留原有结构，仅用于视觉样式。 */
@@ -139,6 +196,32 @@
     transition: transform 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
   }
   .interior-image-container:hover img { transform: scale(1.03); }
+  .interior-section.floor-plan-view {
+    /* T系列平面图修复：平面草图是白底工程图，使用浅色图纸面板展示，避免中间出现一大片黑底。 */
+    background: linear-gradient(180deg, rgba(5,12,22,0.96) 0%, rgba(3,8,15,0.98) 100%);
+  }
+  .interior-section.floor-plan-view .interior-image-container {
+    background: rgba(246,249,252,0.98);
+    border-color: rgba(124,199,255,0.20);
+    min-height: 320px;
+    max-height: 430px;
+    padding: 14px;
+  }
+  .interior-section.floor-plan-view .interior-image-container img {
+    width: auto;
+    max-width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+  }
+  @media (max-width: 768px) {
+    .interior-section.floor-plan-view .interior-image-container {
+      max-height: none;
+    }
+    .interior-section.floor-plan-view .interior-image-container img {
+      max-height: 520px;
+    }
+  }
+  .interior-section.floor-plan-view .interior-image-container:hover img { transform: none; }
   .interior-image-container::after {
     content: ''; position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(135deg, rgba(33,150,243,0.06) 0%, transparent 50%);
@@ -1032,6 +1115,48 @@ const products = {
     featuresEN: ['Mobile Security Hall', 'Hotel-Style Room', 'Fully Equipped', 'High Privacy', 'Home-Like Feel', 'Multi-Purpose'],
     scenarios: ['保安亭', '门卫室', '移动商业亭', '信息咨询点'],
     temperature: '-30℃ 至 +50℃'
+  },
+
+  // ===== Yonghao T Series =====
+  // 新增产品数据：素材位于 public/images/yonghao；“展”用于详情首图和列表封面，“内”用于 Interior Layout，可直接替换同名图片资源。
+  T5: {
+    model: 'T5', series: 'MOBILE HOME', seriesZH: '流动家 MOBILE HOME',
+    img: 'images/yonghao/T5-展.png', interiorImg: 'images/yonghao/T5-内.jpg',
+    interiorType: 'floorPlan',
+    tag: 'Capsule', layout: 'Compact Space Capsule Suite',
+    capacity: '2人', area: '28.0㎡', dimensions: '8.5×3.3×3.3m', weight: '8T',
+    descCN: 'T5太空舱是一款适合景区营地、精品民宿和户外度假项目的紧凑型旅居舱。产品采用模块化预制结构，便于运输、安装和后期维护，28.0㎡空间可满足舒适住宿与基础生活功能需求。大面积观景窗增强室内采光与景观连接，适合打造高辨识度的太空舱住宿体验。',
+    descEN: 'The T5 space capsule is a compact living unit designed for scenic campsites, boutique lodges, and outdoor resort projects. Its modular prefabricated structure supports efficient transportation, installation, and maintenance. With 28.0㎡ of usable space, it provides comfortable accommodation and essential living functions. Large view windows improve daylight and landscape connection, making it ideal for distinctive capsule hospitality experiences.',
+    features: ['28㎡紧凑旅居空间', '模块化预制结构', '适合营地与民宿', '大面积观景窗', '安装维护便捷'],
+    featuresEN: ['28㎡ Compact Space', 'Modular Prefab Structure', 'Campsite & Lodge Ready', 'Large View Windows', 'Easy Installation'],
+    scenarios: ['景区营地', '精品民宿', '户外度假', '短租住宿'],
+    temperature: '-30℃ 至 +50℃'
+  },
+  T6: {
+    model: 'T6', series: 'MOBILE HOME', seriesZH: '流动家 MOBILE HOME',
+    img: 'images/yonghao/T6-展.png', interiorImg: 'images/yonghao/T6-内.jpg',
+    interiorType: 'floorPlan',
+    tag: 'Compact', layout: 'Efficient Modular Living Unit',
+    capacity: '1-2人', area: '19.95㎡', dimensions: '5.7×3.5×3.3m', weight: '6.5T',
+    descCN: 'T6太空舱主打高效空间利用，19.95㎡建筑面积适合小型营地、单体住宿、接待房和灵活商业场景。整体尺寸紧凑，部署效率高，可在有限场地内快速形成标准化住宿单元。产品外观简洁现代，适合批量布局并保持统一的外贸项目视觉形象。',
+    descEN: 'The T6 space capsule focuses on efficient space utilization. With a 19.95㎡ footprint, it is suitable for small campsites, single guest units, reception rooms, and flexible commercial applications. Its compact size enables fast deployment on limited sites while forming standardized accommodation units. The clean modern exterior supports batch layouts with a consistent international project image.',
+    features: ['19.95㎡高效空间', '紧凑型部署', '适合批量营地', '现代简洁外观', '灵活商业用途'],
+    featuresEN: ['19.95㎡ Efficient Space', 'Compact Deployment', 'Batch Campsite Ready', 'Modern Exterior', 'Flexible Commercial Use'],
+    scenarios: ['小型营地', '单体住宿', '接待房', '商业配套'],
+    temperature: '-30℃ 至 +50℃'
+  },
+  T9: {
+    model: 'T9', series: 'MOBILE HOME', seriesZH: '流动家 MOBILE HOME',
+    img: 'images/yonghao/T9-展.png', interiorImg: 'images/yonghao/T9-内.jpg',
+    interiorType: 'floorPlan',
+    tag: 'Premium', layout: 'Large Premium Capsule Cabin',
+    capacity: '2-4人', area: '38.0㎡', dimensions: '11.5×3.3×3.3m', weight: '10T',
+    descCN: 'T9太空舱为大面积高端旅居舱，38.0㎡空间更适合精品度假、家庭旅居和高端景区住宿项目。11.5米长舱体提供更舒展的室内尺度，可配置更完整的居住功能和观景体验。适合外贸客户用于度假村、海滨营地、山地营地等需要高级住宿产品的项目。',
+    descEN: 'The T9 space capsule is a larger premium living cabin with 38.0㎡ of space, making it suitable for boutique resorts, family stays, and high-end scenic accommodation projects. The 11.5m-long cabin provides a more spacious interior scale for complete living functions and enhanced views. It is well suited for overseas resort, coastal campsite, and mountain destination projects that require premium accommodation units.',
+    features: ['38㎡大面积空间', '高端旅居定位', '适合家庭住宿', '完整生活功能', '度假项目优选'],
+    featuresEN: ['38㎡ Large Space', 'Premium Living Cabin', 'Family Stay Ready', 'Complete Living Functions', 'Resort Project Fit'],
+    scenarios: ['高端度假村', '家庭旅居', '海滨营地', '山地景区'],
+    temperature: '-30℃ 至 +50℃'
   }
 };
 
@@ -1039,6 +1164,44 @@ const products = {
 function getModelFromURL() {
   const params = new URLSearchParams(window.location.search);
   return params.get('model') || 'V3';
+}
+
+function getI18nText(key, fallback) {
+  // 详情页兜底：多语言脚本未及时初始化时，仍先渲染产品图片、参数、平面图，避免整页内容丢失。
+  return typeof window.i18nText === 'function' ? window.i18nText(key) : fallback;
+}
+
+const VLEGI_T_SERIES_3D_LINKS = {
+  // T5 跳转判断逻辑：仅 T5 产品详情页底部悬浮窗打开对应 3D 预览。
+  T5: 'https://vr.justeasy.cn/view/81l758o61d5i9716-1758616270.html?usertoken=36ff85821f792b9e4bc1f0dfc5238cf9',
+  // T6 跳转判断逻辑：仅 T6 产品详情页底部悬浮窗打开对应 3D 预览。
+  T6: 'https://vr.justeasy.cn/view/1kq7u09323549f83-1709438143.html?usertoken=36ff85821f792b9e4bc1f0dfc5238cf9',
+  // T9 跳转判断逻辑：仅 T9 产品详情页底部悬浮窗打开对应 3D 预览。
+  T9: 'https://vr.justeasy.cn/view/1715ox1336p635n0-1711336941.html?usertoken=36ff85821f792b9e4bc1f0dfc5238cf9'
+};
+
+function update3DFloatText() {
+  // 多语言文字切换逻辑：复用站点 window.i18nText，并由 vlegi:lang-change 实时刷新。
+  const prompt = document.querySelector('.vlegi-3d-float');
+  if (prompt) prompt.textContent = getI18nText('productPage.view3dHero', 'Click to view 3D Model');
+}
+
+function setup3DFloatingPreview(model) {
+  const url = VLEGI_T_SERIES_3D_LINKS[model];
+  document.querySelectorAll('.vlegi-3d-float').forEach((el) => el.remove());
+  document.body.classList.remove('vlegi-has-3d-float');
+  if (!url) return;
+
+  // 底部全局悬浮窗：仅追加一个链接元素，不改变详情页原有海报、布局、背景和面板结构。
+  document.body.classList.add('vlegi-has-3d-float');
+  const link = document.createElement('a');
+  link.className = 'vlegi-3d-float';
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.setAttribute('aria-label', getI18nText('productPage.view3dHero', 'Click to view 3D Model'));
+  document.body.appendChild(link);
+  update3DFloatText();
 }
 
 function renderProduct(model) {
@@ -1064,17 +1227,21 @@ function renderProduct(model) {
   } else {
     taglineEl.style.display = 'none';
   }
+  setup3DFloatingPreview(p.model);
 
   // Interior image - use custom path if provided, else derive from model
   var interiorSrc = p.interiorImg || ('images/interior/' + p.model + '内.png');
+  document.getElementById('interiorPlaceholder').style.display = 'flex';
+  document.getElementById('interiorImg').style.display = 'block';
   document.getElementById('interiorImg').src = interiorSrc;
+  document.getElementById('interiorSection').classList.toggle('floor-plan-view', p.interiorType === 'floorPlan');
 
   // Specs grid
   document.getElementById('specsGrid').innerHTML = [
-    { icon: '📐', value: p.area, label: window.i18nText('products.area') },
-    { icon: '📏', value: p.dimensions, label: window.i18nText('productPage.dimensions') },
-    { icon: '👥', value: p.capacity, label: window.i18nText('productPage.capacity') },
-    { icon: 'T', value: p.temperature, label: window.i18nText('productPage.temperature') },
+    { icon: '📐', value: p.area, label: getI18nText('products.area', 'Area') },
+    { icon: '📏', value: p.dimensions, label: getI18nText('productPage.dimensions', 'Dimensions') },
+    { icon: '👥', value: p.capacity, label: getI18nText('productPage.capacity', 'Capacity') },
+    { icon: 'T', value: p.temperature, label: getI18nText('productPage.temperature', 'Temperature') },
   ].map(s => `
     <div class="spec-card" data-aos="fade-up" data-aos-delay="${100}">
       <div class="spec-icon">${s.icon}</div>
@@ -1097,12 +1264,13 @@ function renderProduct(model) {
   // Info rows
   document.getElementById('infoRows').innerHTML = [
     { label: 'Model', value: p.model },
-    { label: window.i18nText('admin.series'), value: p.seriesZH },
-    { label: window.i18nText('productPage.layout'), value: p.layout },
-    { label: window.i18nText('productPage.capacity'), value: p.capacity },
-    { label: window.i18nText('products.area'), value: p.area },
-    { label: window.i18nText('productPage.dimensions'), value: p.dimensions },
-    { label: window.i18nText('productPage.temperature'), value: p.temperature },
+    { label: getI18nText('admin.series', 'Series'), value: p.seriesZH },
+    { label: getI18nText('productPage.layout', 'Layout'), value: p.layout },
+    { label: getI18nText('productPage.capacity', 'Capacity'), value: p.capacity },
+    { label: getI18nText('products.area', 'Area'), value: p.area },
+    { label: getI18nText('productPage.dimensions', 'Dimensions'), value: p.dimensions },
+    p.weight ? { label: 'Weight', value: p.weight } : null,
+    { label: getI18nText('productPage.temperature', 'Temperature'), value: p.temperature },
     p.specialConfig ? { label: 'Special Config', value: p.specialConfig } : null,
   ].filter(Boolean).map(r => `
     <div class="info-row">
