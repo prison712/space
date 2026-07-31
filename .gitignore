@@ -6,6 +6,7 @@ contacts.db
 .superpowers/
 .agents/
 .codex/
+.worktrees/
 server.err
 server.out
 /video/
