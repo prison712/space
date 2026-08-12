@@ -3,7 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VLEGI - Modular Space Capsule Homes | Prefab Housing Solutions</title>
+<title>Nova_capsule - Modular Space Capsule Homes | Prefab Housing Solutions</title>
+<meta name="description" content="Nova_capsule - Global provider of premium modular space capsule homes. Innovative prefab housing for resorts, glamping, and emergency relief. All-climate certified, rapid deployment.">
+<meta name="keywords" content="Space Capsule House, Prefab Tiny Home, Modular Housing, Glamping Capsule, Mobile Home Manufacturer">
+<meta property="og:title" content="Nova_capsule | Futuristic Modular Prefab Homes">
+<meta property="og:description" content="Earthly comfort in a space-age shell. Deployable anywhere.">
+<meta property="og:image" content="images/scenes/海边太空舱.png">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,7 +37,38 @@
     --glass-blur: 18px;
     --radius: 8px;
 
-     
+    /* 注入 Phoenix 技术美学变量 */
+    --accent-glow: rgba(124, 199, 255, 0.25);
+    --glass-blur: blur(12px) saturate(180%);
+  }
+
+  /* 视觉与动效原地升级 */
+  .product-card, .advantage-card, .step, .contact-form, .contact-info, .cert-item {
+    background: rgba(11, 18, 31, 0.72) !important;
+    backdrop-filter: var(--glass-blur) !important;
+    -webkit-backdrop-filter: var(--glass-blur) !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    transition: all 0.45s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+
+  .product-card:hover, .advantage-card:hover, .step:hover {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 25px var(--accent-glow) !important;
+    transform: translateY(-8px) !important;
+  }
+
+  .section-header, .about-text {
+    animation: phoenixFadeUp 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+
+  @keyframes phoenixFadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 移除外部字体依赖，确保秒开 */
+  body {
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif !important;
   }
 
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -1038,6 +1074,13 @@
   }
 </style>
 <script src="/js/lang.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  // 注入云端授权凭证
+  window._supabaseUrl = 'https://niifwrdpxurireneesiu.supabase.co';
+  window._supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5paWZ3cmRweHVyaXJlbmVlc2l1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU0NzI3OTMsImV4cCI6MjEwMTA0ODc5M30.5Jh0twdThVJxLjx2eU5Id9bc3b3bjaG7nSmQj1VrHzU';
+  window.supabase = window.supabase.createClient(window._supabaseUrl, window._supabaseKey);
+</script>
 </head>
 <body data-i18n-title="meta.homeTitle">
 
@@ -1087,7 +1130,7 @@
 
 <!-- Navigation -->
 <nav class="nav" id="nav">
-  <div class="nav-logo">VLEGI<span>.</span></div>
+  <div class="nav-logo">Nova_capsule<span>.</span></div>
   <ul class="nav-links" id="navLinks">
     <li><a href="#home" data-i18n="nav.home">Home</a></li>
     <li><a href="#about" data-i18n="nav.about">About</a></li>
@@ -1174,10 +1217,10 @@
   <div class="container">
     <div class="about-grid">
       <div class="about-img" data-aos="fade-right">
-        <img src="images/products/A7.png" alt="VLEGI A7 Capsule" onerror="this.style.display='none'">
+        <img src="images/products/A7.png" alt="Nova_capsule A7 Capsule" onerror="this.style.display='none'">
       </div>
       <div class="about-text" data-aos="fade-left">
-        <p class="section-subtitle" data-i18n="about.subtitle">About VLEGI</p>
+        <p class="section-subtitle" data-i18n="about.subtitle">About Nova_capsule</p>
         <h2 data-i18n="about.title">Global Provider of Modular Mobile Housing Solutions</h2>
         <p data-i18n="about.p1">Ganqi Overseas International is a high-tech enterprise specializing in R&D, production, and design of mobile space capsules. We deliver fully integrated, factory-prefabricated housing solutions to clients across 30+ countries.</p>
         <p data-i18n="about.p2">From luxury eco-resorts to government emergency housing - our patented modular system adapts to any need, any climate, any terrain.</p>
@@ -1202,9 +1245,6 @@
     </div>
     <div class="products-filter" data-aos="fade-up" data-aos-delay="100" id="productFilter">
       <button class="filter-btn active" data-series="all" data-i18n="products.all">All Models</button>
-      <button class="filter-btn" data-series="vlegi" data-i18n="products.vlegi">VLEGI Standard</button>
-      <button class="filter-btn" data-series="modular" data-i18n="products.modular">Modular Series</button>
-      <button class="filter-btn" data-series="office" data-i18n="products.office">Office Series</button>
       <button class="filter-btn" data-series="mobile" data-i18n="products.mobile">MOBILE HOME Series</button>
     </div>
     <div class="products-grid" id="productsGrid">
@@ -1335,7 +1375,7 @@
           <p class="pi-location"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg> Sanya, Hainan, China</p>
           <p class="pi-desc">32-unit beachfront capsule resort deployed in 45 days. 270° ocean-view windows, solar-powered, zero-carbon operation.</p>
           <div class="project-detail">
-            <p>This coastal hospitality project uses VLEGI capsule homes as beachfront guest rooms for a seaside resort destination. The layout focuses on fast deployment, ocean-view positioning, and a consistent guest experience across multiple units.</p>
+            <p>This coastal hospitality project uses Nova_capsule capsule homes as beachfront guest rooms for a seaside resort destination. The layout focuses on fast deployment, ocean-view positioning, and a consistent guest experience across multiple units.</p>
             <p>The cabins were planned for scenic accommodation with panoramic glazing, insulated wall systems, smart electrical configuration, and optional solar support. Factory prefabrication reduced on-site construction work and helped the operator open the new accommodation zone quickly.</p>
           </div>
         </div>
@@ -1355,7 +1395,7 @@
           <p class="pi-desc">18 capsule eco-lodges nestled in forest terrain. Minimal site impact, rainwater harvesting, panoramic skylight roofs.</p>
           <div class="project-detail">
             <p>The forest eco-lodge case shows how modular cabins can be arranged in sensitive natural terrain while keeping the building footprint controlled. Units are positioned to preserve views, walking routes, and vegetation as much as possible.</p>
-            <p>VLEGI supplied capsule-style guest rooms with panoramic windows, weather-resistant exterior panels, and customizable interiors. The project is suitable for eco-resorts, forest parks, boutique camps, and nature-focused hospitality operators.</p>
+            <p>Nova_capsule supplied capsule-style guest rooms with panoramic windows, weather-resistant exterior panels, and customizable interiors. The project is suitable for eco-resorts, forest parks, boutique camps, and nature-focused hospitality operators.</p>
           </div>
         </div>
       </div>
@@ -1393,7 +1433,7 @@
           <p class="pi-desc">200+ rapid-deployment units delivered in 14 days. Container-shipped, 72hr assembly, all-climate certified, government-approved.</p>
           <div class="project-detail">
             <p>This emergency relief housing solution is designed for rapid post-disaster settlement after floods, storms, or infrastructure interruption. The project prioritizes safe shelter, fast delivery, repeatable installation, and basic comfort for temporary living.</p>
-            <p>VLEGI modular units can be shipped in batches and assembled on prepared ground with predictable installation steps. Compared with tents or temporary sheds, insulated prefab cabins provide stronger weather protection, better privacy, and a more stable living environment for recovery operations.</p>
+            <p>Nova_capsule modular units can be shipped in batches and assembled on prepared ground with predictable installation steps. Compared with tents or temporary sheds, insulated prefab cabins provide stronger weather protection, better privacy, and a more stable living environment for recovery operations.</p>
           </div>
         </div>
       </div>
@@ -1492,7 +1532,7 @@
       <div class="contact-info" data-aos="fade-right">
         <p class="section-subtitle" data-i18n="contact.subtitle">Get In Touch</p>
         <h2 data-i18n="contact.title">Request An Instant Quote</h2>
-        <p data-i18n="contact.desc">Volferda specializes in the design and manufacturing of modern, high-end prefab homes. Our prefabricated tiny houses are crafted using state-of-the-art technology and premium materials to ensure lasting performance. We serve global projects with customizable layouts, consistent quality, and direct factory supply.</p>
+        <p data-i18n="contact.desc">Nova_capsule specializes in the design and manufacturing of modern, high-end prefab homes. Our prefabricated tiny houses are crafted using state-of-the-art technology and premium materials to ensure lasting performance. We serve global projects with customizable layouts, consistent quality, and direct factory supply.</p>
         <div class="contact-detail">
           <span class="icon">✉</span>
           <span>lebronyi@ganqiglobal.com</span>
@@ -1543,12 +1583,12 @@
 <footer>
   <div class="footer-grid">
     <div class="footer-col">
-      <h4>VLEGI Space Capsule</h4>
+      <h4>Nova_capsule Space Capsule</h4>
       <p data-i18n="footer.company">Ganqi Overseas International Import and Export Trade (Jiangxi Province) Co., Ltd. - A global provider of modular mobile housing solutions.</p>
     </div>
     <div class="footer-col">
       <h4 data-i18n="footer.product">Product</h4>
-      <a href="#products">VLEGI Standard</a>
+      <a href="#products">Nova_capsule Standard</a>
       <a href="#products">Modular Series</a>
       <a href="#products">Office Series</a>
     </div>
@@ -1565,7 +1605,7 @@
     </div>
   </div>
   <div class="footer-bottom">
-    <span data-i18n="footer.copy">© 2026 VLEGI Space Capsule · Ganqi Overseas International. All rights reserved.</span>
+    <span data-i18n="footer.copy">© 2026 Nova_capsule Space Capsule · Ganqi Overseas International. All rights reserved.</span>
   </div>
 </footer>
 
@@ -2018,6 +2058,26 @@ const products = [
   }
 ];
 
+// 下架系列控制：前台隐藏流动家系列，不删除原始数据，便于后续恢复或后台继续维护。
+// Delisted public product series.
+// Public website removal list: these product models are hidden from the catalog and API-merged products.
+const REMOVED_PRODUCT_MODELS = new Set([
+  'A5', 'A6', 'A7', 'B7+', 'B7D', 'C5', 'D7', 'O2',
+  'Q5', 'R5', 'V3B', 'V3', 'V5B', 'V5', 'V7+', 'V7'
+]);
+
+function productModelKey(product) {
+  return String(product.name || product.model || '').trim().toUpperCase().replace(/[^A-Z0-9+]/g, '');
+}
+
+function isRemovedProduct(product) {
+  return REMOVED_PRODUCT_MODELS.has(productModelKey(product));
+}
+
+for (let i = products.length - 1; i >= 0; i--) {
+  if (isRemovedProduct(products[i])) products.splice(i, 1);
+}
+
 function escapeHtml(value) {
   const d = document.createElement('div');
   d.textContent = value || '';
@@ -2076,17 +2136,17 @@ function renderCards(list) {
 }
 
 async function loadProducts(filter = 'all') {
-  // 页面脚本逻辑说明：保留原有业务交互。
+  // Render the local catalog first so the page works even when the API is unavailable.
   const baseList = filter === 'all' ? products : products.filter(p => p.series === filter);
   renderCards(baseList);
 
-  // 页面脚本逻辑说明：保留原有业务交互。
+  // Keep the existing backend product extension.
   try {
     const res = await fetch('/api/front/products');
     const apiProducts = await res.json();
     const existingNames = new Set(products.map(p => p.name));
     const extraProducts = apiProducts
-      .filter(p => !existingNames.has(p.name))
+      .filter(p => !existingNames.has(p.name) && !isRemovedProduct(p))
       .map(p => ({ series: p.series, name: p.name, area: p.area, size: p.size, img: p.img, tag: p.tag, layout: p.layout, capacity: p.capacity }));
     if (extraProducts.length) {
       products.push(...extraProducts);
@@ -2095,7 +2155,7 @@ async function loadProducts(filter = 'all') {
         renderCards(merged);
       }
     }
-  } catch (e) { /* API不可用时静默降级，硬编码数据已渲?*/ }
+  } catch (e) { /* API unavailable: keep rendering the local catalog. */ }
 }
 
 loadProducts();
@@ -2198,12 +2258,23 @@ window.addEventListener('pageshow', function(e) {
     status.style.display = 'none';
 
     try {
+      // 1. 同步到本地后台 (保留原逻辑)
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, projectType, message })
       });
       const data = await res.json();
+
+      // 2. 同步到 Supabase 云端 (功能补全)
+      try {
+        await window.supabase.from('leads').insert([{
+          name: name,
+          email: email,
+          interest_model: projectType,
+          message: message
+        }]);
+      } catch (cloudErr) { console.warn('[cloud-sync] Secondary fail:', cloudErr); }
 
       if (data.success) {
         status.style.display = 'block';

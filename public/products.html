@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Product Details - VLEGI Space Capsule</title>
+<title>Product Details - Nova_capsule Space Capsule</title>
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -513,7 +513,7 @@
 <nav class="nav" id="nav">
   <a href="index.html" class="nav-back"><span aria-hidden="true">&larr;</span> <span data-i18n="nav.backHome">Back to Home</span></a>
   <a href="news.html" class="nav-back" style="margin-left:auto;margin-right:24px;" data-i18n="nav.news">News</a>
-  <a href="index.html" class="nav-logo">VLEGI<span>.</span></a>
+  <a href="index.html" class="nav-logo">Nova_capsule<span>.</span></a>
 </nav>
 
 <!-- Product Hero -->
@@ -557,7 +557,7 @@
       </div>
       <div class="interior-text" data-aos="fade-left">
         <h3 data-i18n="productPage.modernLiving" data-i18n-html="true">Thoughtfully Designed<br>for Modern Living</h3>
-        <p id="interiorSummary" data-i18n="productPage.summary">Every VLEGI capsule interior is meticulously planned to maximize space, light, and comfort. Premium materials, intelligent zoning, and panoramic windows create an unparalleled living experience.</p>
+        <p id="interiorSummary" data-i18n="productPage.summary">Every Nova_capsule capsule interior is meticulously planned to maximize space, light, and comfort. Premium materials, intelligent zoning, and panoramic windows create an unparalleled living experience.</p>
         <ul class="interior-features">
           <li>Smart home integration with one-touch control</li>
           <li>Floor-to-ceiling panoramic windows</li>
@@ -632,12 +632,12 @@
 <footer>
   <div class="footer-grid">
     <div class="footer-col">
-      <h4>VLEGI Space Capsule</h4>
+      <h4>Nova_capsule Space Capsule</h4>
       <p>Ganqi Overseas International - A global provider of modular mobile housing solutions.</p>
     </div>
     <div class="footer-col">
       <h4>Product</h4>
-      <a href="index.html#products">VLEGI Standard</a>
+      <a href="index.html#products">Nova_capsule Standard</a>
       <a href="index.html#products">Modular Series</a>
       <a href="index.html#products">Office Series</a>
     </div>
@@ -649,12 +649,12 @@
     </div>
     <div class="footer-col">
       <h4>Contact</h4>
-      <a href="mailto:info@vlegi-capsule.com">info@vlegi-capsule.com</a>
+      <a href="mailto:info@nova-capsule.com">info@nova-capsule.com</a>
       <a href="#">Jiangxi, China</a>
     </div>
   </div>
   <div class="footer-bottom">
-    © 2026 VLEGI Space Capsule · Ganqi Overseas International. All rights reserved.
+    © 2026 Nova_capsule Space Capsule · Ganqi Overseas International. All rights reserved.
   </div>
 </footer>
 
@@ -860,11 +860,11 @@ const products = {
     temperature: '-40℃ 至 +55℃'
   },
 
-  // ===== Standard Series (VLEGI) =====
+  // ===== Standard Series (Nova_capsule) =====
   A5: {
     model: 'A5',
-    series: 'VLEGI Standard',
-    seriesZH: '标准太空舱系列 (VLEGI)',
+    series: 'Nova_capsule Standard',
+    seriesZH: '标准太空舱系列 (Nova_capsule)',
     img: 'images/products/A5.png',
     tag: 'Standard',
     layout: '一室一卫 (One Bedroom, One Bathroom)',
@@ -880,8 +880,8 @@ const products = {
   },
   A6: {
     model: 'A6',
-    series: 'VLEGI Standard',
-    seriesZH: '标准太空舱系列 (VLEGI)',
+    series: 'Nova_capsule Standard',
+    seriesZH: '标准太空舱系列 (Nova_capsule)',
     img: 'images/products/A6.png',
     tag: 'Flagship',
     layout: '一室一厅 (One Bedroom, One Living Room)',
@@ -897,8 +897,8 @@ const products = {
   },
   A7: {
     model: 'A7',
-    series: 'VLEGI Standard',
-    seriesZH: '标准太空舱系列 (VLEGI)',
+    series: 'Nova_capsule Standard',
+    seriesZH: '标准太空舱系列 (Nova_capsule)',
     img: 'images/products/A7.png',
     tag: 'Flagship',
     layout: '一室一厅一阳台 (One Bedroom, One Living Room, One Balcony)',
@@ -914,8 +914,8 @@ const products = {
   },
   C5: {
     model: 'C5',
-    series: 'VLEGI Standard',
-    seriesZH: '标准太空舱系列 (VLEGI)',
+    series: 'Nova_capsule Standard',
+    seriesZH: '标准太空舱系列 (Nova_capsule)',
     img: 'images/products/C5.png',
     tag: 'Best Value',
     layout: '一室 (One Bedroom)',
@@ -931,8 +931,8 @@ const products = {
   },
   Q5: {
     model: 'Q5',
-    series: 'VLEGI Standard',
-    seriesZH: '标准太空舱系列 (VLEGI)',
+    series: 'Nova_capsule Standard',
+    seriesZH: '标准太空舱系列 (Nova_capsule)',
     img: 'images/products/Q5.png',
     tag: 'Skylight',
     layout: '一室一卫 (One Bedroom, One Bathroom)',
@@ -1163,7 +1163,7 @@ const products = {
 // ─── Page rendering ───
 function getModelFromURL() {
   const params = new URLSearchParams(window.location.search);
-  return params.get('model') || 'V3';
+  return params.get('model') || 'L7plus';
 }
 
 function getI18nText(key, fallback) {
@@ -1171,23 +1171,37 @@ function getI18nText(key, fallback) {
   return typeof window.i18nText === 'function' ? window.i18nText(key) : fallback;
 }
 
-const VLEGI_T_SERIES_3D_LINKS = {
-  // T5 跳转判断逻辑：仅 T5 产品详情页底部悬浮窗打开对应 3D 预览。
+const Nova_capsule_T_SERIES_3D_LINKS = {
+  // T5 3D preview link.
   T5: 'https://vr.justeasy.cn/view/81l758o61d5i9716-1758616270.html?usertoken=36ff85821f792b9e4bc1f0dfc5238cf9',
-  // T6 跳转判断逻辑：仅 T6 产品详情页底部悬浮窗打开对应 3D 预览。
+  // T6 3D preview link.
   T6: 'https://vr.justeasy.cn/view/1kq7u09323549f83-1709438143.html?usertoken=36ff85821f792b9e4bc1f0dfc5238cf9',
-  // T9 跳转判断逻辑：仅 T9 产品详情页底部悬浮窗打开对应 3D 预览。
+  // T9 3D preview link.
   T9: 'https://vr.justeasy.cn/view/1715ox1336p635n0-1711336941.html?usertoken=36ff85821f792b9e4bc1f0dfc5238cf9'
 };
 
+const REMOVED_PRODUCT_MODELS = new Set([
+  'A5', 'A6', 'A7', 'B7+', 'B7D', 'C5', 'D7', 'O2',
+  'Q5', 'R5', 'V3B', 'V3', 'V5B', 'V5', 'V7+', 'V7'
+]);
+
+function productModelKey(model) {
+  return String(model || '').trim().toUpperCase().replace(/[^A-Z0-9+]/g, '');
+}
+
+function isRemovedProductModel(model) {
+  return REMOVED_PRODUCT_MODELS.has(productModelKey(model));
+}
+
 function update3DFloatText() {
   // 多语言文字切换逻辑：复用站点 window.i18nText，并由 vlegi:lang-change 实时刷新。
+  // Reuse the existing i18n text helper for the floating 3D prompt.
   const prompt = document.querySelector('.vlegi-3d-float');
   if (prompt) prompt.textContent = getI18nText('productPage.view3dHero', 'Click to view 3D Model');
 }
 
 function setup3DFloatingPreview(model) {
-  const url = VLEGI_T_SERIES_3D_LINKS[model];
+  const url = Nova_capsule_T_SERIES_3D_LINKS[model];
   document.querySelectorAll('.vlegi-3d-float').forEach((el) => el.remove());
   document.body.classList.remove('vlegi-has-3d-float');
   if (!url) return;
@@ -1206,17 +1220,17 @@ function setup3DFloatingPreview(model) {
 
 function renderProduct(model) {
   const p = products[model];
-  if (!p) {
-    document.title = 'Product Not Found - VLEGI';
+  if (!p || isRemovedProductModel(model)) {
+    document.title = 'Product Not Found - Nova_capsule';
     document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;color:#fff;text-align:center;"><div><h1 style="font-size:48px;margin-bottom:16px;">404</h1><p style="color:rgba(255,255,255,0.6);margin-bottom:24px;">Product model not found</p><a href="index.html" style="color:var(--accent);">Back to Home</a></div></div>';
     return;
   }
 
-  document.title = `${p.model} Space Capsule - ${p.seriesZH} | VLEGI`;
+  document.title = `${p.model} Space Capsule - ${p.seriesZH} | Nova_capsule`;
 
   // Hero
   document.getElementById('heroImg').src = p.img;
-  document.getElementById('heroImg').alt = `VLEGI ${p.model} Space Capsule`;
+  document.getElementById('heroImg').alt = `Nova_capsule ${p.model} Space Capsule`;
   document.getElementById('heroSeries').textContent = p.seriesZH;
   document.getElementById('heroModel').textContent = `Space Capsule ${p.model}`;
   document.getElementById('heroLayout').textContent = p.layout;

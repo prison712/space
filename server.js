@@ -6,6 +6,10 @@ const crypto = require('crypto');
 const initSqlJs = require('sql.js');
 const multer = require('multer');
 
+// 注入全局 WebSocket 补丁，必须在加载 Supabase 之前执行
+global.WebSocket = require('ws');
+const { createClient } = require('@supabase/supabase-js');
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 const isVercel = process.env.VERCEL === '1';
@@ -13,8 +17,26 @@ const DB_PATH = process.env.DB_PATH || path.join(isVercel ? '/tmp' : __dirname, 
 const UPLOAD_DIR = process.env.UPLOAD_DIR || (isVercel ? path.join('/tmp', 'upload') : path.join(__dirname, 'public', 'upload'));
 const SQL_WASM_PATH = require.resolve('sql.js/dist/sql-wasm.wasm');
 const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
+
+// ─── Supabase 云端连接配置 ───
+const SUPABASE_URL = process.env.SUPABASE_URL || 'https://niifwrdpxurireneesiu.supabase.co';
+const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5paWZ3cmRweHVyaXJlbmVlc2l1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU0NzI3OTMsImV4cCI6MjEwMTA0ODc5M30.5Jh0twdThVJxLjx2eU5Id9bc3b3bjaG7nSmQj1VrHzU';
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const DEFAULT_ADMIN_PASSWORD = process.env.DEFAULT_ADMIN_PASSWORD || '123456';
 const isProduction = process.env.NODE_ENV === 'production';
+
+const REMOVED_PRODUCT_MODELS = new Set([
+  'A5', 'A6', 'A7', 'B7+', 'B7D', 'C5', 'D7', 'O2',
+  'Q5', 'R5', 'V3B', 'V3', 'V5B', 'V5', 'V7+', 'V7'
+]);
+
+function productModelKey(value) {
+  return String(value || '').trim().toUpperCase().replace(/[^A-Z0-9+]/g, '');
+}
+
+function isRemovedProduct(product) {
+  return REMOVED_PRODUCT_MODELS.has(productModelKey(product?.model || product?.name));
+}
 
 if (!process.env.SESSION_SECRET) {
   console.warn('[security] SESSION_SECRET is not set; generated a temporary secret for this process.');
@@ -474,7 +496,7 @@ app.post('/api/upload', upload.single('file'), (req, res) => {
 app.get('/api/products', async (req, res) => {
   try {
     const rows = await dbAll("SELECT * FROM product ORDER BY id DESC");
-    res.json(rows);
+    res.json(rows.filter(row => !isRemovedProduct(row)));
   } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
@@ -482,7 +504,7 @@ app.get('/api/products', async (req, res) => {
 app.get('/api/products/:id', async (req, res) => {
   try {
     const rows = await dbAll("SELECT * FROM product WHERE id = ?", [req.params.id]);
-    if (!rows.length) return res.status(404).json({ error: '产品不存在' });
+    if (!rows.length || isRemovedProduct(rows[0])) return res.status(404).json({ error: 'Product not found' });
     res.json(rows[0]);
   } catch (err) { res.status(500).json({ error: err.message }); }
 });
@@ -491,6 +513,7 @@ app.get('/api/products/:id', async (req, res) => {
 app.post('/api/products', async (req, res) => {
   try {
     const p = req.body;
+    if (isRemovedProduct(p)) return res.json({ success: false, error: 'This product model has been removed from the website' });
     if (!p.name) return res.json({ success: false, error: '产品名称不能为空' });
     await dbRun(`INSERT INTO product (series, name, area, size, tag, layout, capacity, temperature, desc_cn, desc_en, features, features_en, scenarios, img, interior_img)
       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
@@ -506,6 +529,7 @@ app.post('/api/products', async (req, res) => {
 app.put('/api/products/:id', async (req, res) => {
   try {
     const p = req.body;
+    if (isRemovedProduct(p)) return res.json({ success: false, error: 'This product model has been removed from the website' });
     await dbRun(`UPDATE product SET series=?, name=?, area=?, size=?, tag=?, layout=?,
       capacity=?, temperature=?, desc_cn=?, desc_en=?, features=?, features_en=?,
       scenarios=?, img=?, interior_img=? WHERE id=?`,
@@ -543,7 +567,7 @@ app.get('/api/news', async (req, res) => {
 app.get('/api/news/:id', async (req, res) => {
   try {
     const rows = await dbAll("SELECT * FROM news WHERE id = ?", [req.params.id]);
-    if (!rows.length) return res.status(404).json({ error: '新闻不存在' });
+    if (!rows.length) return res.status(404).json({ error: 'News not found' });
     res.json(rows[0]);
   } catch (err) { res.status(500).json({ error: err.message }); }
 });
@@ -584,15 +608,46 @@ app.delete('/api/news/:id', async (req, res) => {
 // ─── 留言查看（已有接口，保留） ───
 // ═══════════════════════════════════════════
 
-// GET /api/contacts — 留言列表
+// GET /api/contacts — 留言列表（融合本地与云端数据）
 app.get('/api/contacts', async (req, res) => {
   try {
-    const rows = await dbAll("SELECT * FROM contacts ORDER BY created_at DESC");
-    res.json(rows);
+    // 1. 获取本地旧数据
+    const localRows = await dbAll("SELECT * FROM contacts ORDER BY created_at DESC");
+    
+    // 2. 获取云端新数据
+    const { data: cloudLeads, error } = await supabase
+      .from('leads')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) console.error('[supabase] Fetch error:', error);
+
+    // 3. 数据融合与格式标准化
+    const normalizedCloud = (cloudLeads || []).map(item => ({
+      id: `cloud-${item.id}`,
+      name: item.name,
+      email: item.email,
+      project_type: item.interest_model,
+      message: item.message,
+      created_at: item.created_at,
+      source: 'Cloud / New Site'
+    }));
+
+    const normalizedLocal = localRows.map(item => ({
+      ...item,
+      source: 'Local / Old Site'
+    }));
+
+    // 4. 合并并按时间排序
+    const allContacts = [...normalizedCloud, ...normalizedLocal].sort((a, b) => 
+      new Date(b.created_at) - new Date(a.created_at)
+    );
+
+    res.json(allContacts);
   } catch (err) { res.status(500).json({ error: err.message }); }
 });
 
-// POST /api/contact — 前台提交留言（公开接口，不需要登录）
+// POST /api/contact — 前台提交留言（同步发送到云端）
 app.post('/api/contact', async (req, res) => {
   try {
     if (!rateLimit(contactAttempts, clientIP(req), 10, 60 * 60 * 1000)) {
@@ -609,9 +664,21 @@ app.post('/api/contact', async (req, res) => {
     if (!cleanEmail) return res.status(400).json({ success: false, error: '邮箱不能为空' });
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) return res.status(400).json({ success: false, error: '邮箱格式不正确' });
 
+    // 1. 保存到本地
     await dbRun('INSERT INTO contacts (name, email, project_type, message) VALUES (?,?,?,?)',
       [cleanName, cleanEmail, cleanProjectType, cleanMessage]);
     saveDB();
+
+    // 2. 同步到云端
+    try {
+      await supabase.from('leads').insert([{
+        name: cleanName,
+        email: cleanEmail,
+        interest_model: cleanProjectType,
+        message: cleanMessage
+      }]);
+    } catch (e) { console.error('[cloud-sync] Failed:', e); }
+
     res.json({ success: true });
   } catch (err) {
     res.status(500).json({ success: false, error: '服务器错误' });
@@ -684,7 +751,7 @@ app.get('/api/visits/dates', async (req, res) => {
 // GET /api/front/products — 前台产品列表
 app.get('/api/front/products', async (req, res) => {
   try {
-    const rows = await dbAll("SELECT * FROM product ORDER BY id ASC");
+    const rows = (await dbAll("SELECT * FROM product ORDER BY id ASC")).filter(row => !isRemovedProduct(row));
     // 解析 features/features_en JSON字符串为数组
     const products = rows.map(r => ({
       ...r,

@@ -1,0 +1,3 @@
+T5:产品尺寸(specifications)长(L):8.5 M 宽(W):3.3M 高(H):3.3 M;建筑面积(area):28.0m2重量(weight):8T
+T6:产品尺寸(specifications):长(L):5.7M 宽(W):3.5 M 高(H):3.3 M;建筑面积(area):19.95m2 重量(weight):6.5T
+T9：产品尺寸(specifications):长(L):11.5M 宽(W):3.3M 高(H):3.3M;建筑面积(area):38.0m2重量(weight):10T

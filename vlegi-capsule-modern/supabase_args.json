@@ -1,0 +1,5 @@
+{
+  "project_id": "niifwrdpxurireneesiu",
+  "name": "initial_schema_v2",
+  "query": "create table if not exists public.leads (id uuid default gen_random_uuid() primary key, name text not null, email text not null, interest_model text, message text, created_at timestamp with time zone default timezone('utc'::text, now()) not null); alter table public.leads enable row level security; do $$ begin if not exists (select 1 from pg_policies where policyname = 'Allow public inserts on leads') then create policy \"Allow public inserts on leads\" on public.leads for insert with check (true); end if; end $$; create table if not exists public.products (id uuid default gen_random_uuid() primary key, title_en text not null, title_cn text not null, model text, price text, specs_json jsonb, image_url text, category text, created_at timestamp with time zone default timezone('utc'::text, now()) not null); alter table public.products enable row level security; do $$ begin if not exists (select 1 from pg_policies where policyname = 'Allow public reads on products') then create policy \"Allow public reads on products\" on public.products for select using (true); end if; end $$;"
+}

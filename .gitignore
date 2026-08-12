@@ -11,3 +11,15 @@ server.err
 server.out
 /video/
 public/ref/
+# AI Agent缓存
+.agents/
+.claude/
+.superpowers/
+.vercel/
+tmp/
+curl/
+tools/
+video/
+*.log
+*.db
+*.err

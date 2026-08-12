@@ -1,5 +1,5 @@
 /*
- * VLEGI 轻量多语言系统
+ * Nova_capsule 轻量多语言系统
  * 维护说明：
  * 1. 新增/修改固定文案：先在 BASE_TEXT 增加语义化 key，再在 PACKS 各语种补充翻译。
  * 2. HTML 中使用 data-i18n="key" 标记文字，placeholder/title/aria-label 分别使用
@@ -32,14 +32,14 @@
   ];
 
   const BASE_TEXT = {
-    'meta.homeTitle': 'VLEGI — Modular Space Capsule Homes | Prefab Housing Solutions',
-    'meta.newsTitle': 'News — VLEGI Space Capsule',
-    'meta.productTitle': 'Product Details — VLEGI Space Capsule',
-    'meta.adminLoginTitle': 'Admin Login — VLEGI Admin',
-    'meta.adminHomeTitle': 'Admin Dashboard — VLEGI Admin',
-    'meta.adminProductTitle': 'Product Management — VLEGI Admin',
-    'meta.adminNewsTitle': 'News Management — VLEGI Admin',
-    'meta.adminVisitTitle': 'Traffic Analytics — VLEGI Admin',
+    'meta.homeTitle': 'Nova_capsule — Modular Space Capsule Homes | Prefab Housing Solutions',
+    'meta.newsTitle': 'News — Nova_capsule Space Capsule',
+    'meta.productTitle': 'Product Details — Nova_capsule Space Capsule',
+    'meta.adminLoginTitle': 'Admin Login — Nova_capsule Admin',
+    'meta.adminHomeTitle': 'Admin Dashboard — Nova_capsule Admin',
+    'meta.adminProductTitle': 'Product Management — Nova_capsule Admin',
+    'meta.adminNewsTitle': 'News Management — Nova_capsule Admin',
+    'meta.adminVisitTitle': 'Traffic Analytics — Nova_capsule Admin',
 
     'lang.label': 'Language',
     'nav.home': 'Home',
@@ -72,7 +72,7 @@
     'btn.inquireNow': 'Inquire Now',
     'btn.viewAllModels': 'View All Models',
 
-    'about.subtitle': 'About VLEGI',
+    'about.subtitle': 'About Nova_capsule',
     'about.title': 'Global Provider of Modular Mobile Housing Solutions',
     'about.p1': 'Ganqi Overseas International is a high-tech enterprise specializing in R&D, production, and design of mobile space capsules. We deliver fully integrated, factory-prefabricated housing solutions to clients across 30+ countries.',
     'about.p2': 'From luxury eco-resorts to government emergency housing — our patented modular system adapts to any need, any climate, any terrain.',
@@ -84,7 +84,7 @@
     'products.title': 'Prefab Home Series',
     'products.desc': 'Explore our complete range of modular space capsules — from compact glamping units to full-scale office complexes.',
     'products.all': 'All Models',
-    'products.vlegi': 'VLEGI Standard',
+    'products.vlegi': 'Nova_capsule Standard',
     'products.modular': 'Modular Series',
     'products.office': 'Office Series',
     'products.mobile': 'MOBILE HOME Series',
@@ -199,14 +199,14 @@
     'footer.specs': 'Specifications',
     'footer.afterSales': 'After Sales',
     'footer.location': 'Jiangxi, China',
-    'footer.copy': '© 2026 VLEGI Space Capsule · Ganqi Overseas International. All rights reserved.',
+    'footer.copy': '© 2026 Nova_capsule Space Capsule · Ganqi Overseas International. All rights reserved.',
 
     'productPage.inside': 'Inside View',
     'productPage.interiorLayout': 'Interior Layout',
     'productPage.interiorDesc': 'Experience the refined interior design — where smart layouts meet panoramic views.',
     'productPage.loadingInterior': 'Interior View Loading…',
     'productPage.modernLiving': 'Thoughtfully Designed<br>for Modern Living',
-    'productPage.summary': 'Every VLEGI capsule interior is meticulously planned to maximize space, light, and comfort. Premium materials, intelligent zoning, and panoramic windows create an unparalleled living experience.',
+    'productPage.summary': 'Every Nova_capsule capsule interior is meticulously planned to maximize space, light, and comfort. Premium materials, intelligent zoning, and panoramic windows create an unparalleled living experience.',
     'productPage.feature1': 'Smart home integration with one-touch control',
     'productPage.feature2': 'Floor-to-ceiling panoramic windows',
     'productPage.feature3': 'Premium insulation for all-climate comfort',
@@ -229,18 +229,18 @@
 
     'newsPage.subtitle': 'News & Insights',
     'newsPage.title': 'Prefab Living Insights',
-    'newsPage.desc': 'Explore VLEGI project stories, modular housing trends, and product insights for resorts, glamping camps, scenic destinations, and commercial spaces.',
+    'newsPage.desc': 'Explore Nova_capsule project stories, modular housing trends, and product insights for resorts, glamping camps, scenic destinations, and commercial spaces.',
     'newsPage.chip1': 'Space Capsule Homes',
     'newsPage.chip2': 'Global Projects',
     'newsPage.chip3': 'Factory Direct',
     'newsPage.loading': 'Loading news…',
-    'newsPage.empty': 'No news yet. Check back soon for updates from VLEGI.',
+    'newsPage.empty': 'No news yet. Check back soon for updates from Nova_capsule.',
     'newsPage.loadError': 'Unable to load news. Please try again later.',
     'newsPage.readMore': 'Read More →',
     'newsPage.noContent': 'No content available.',
 
-    'admin.brand': 'VLEGI Admin',
-    'admin.loginHeading': 'VLEGI Admin Panel',
+    'admin.brand': 'Nova_capsule Admin',
+    'admin.loginHeading': 'Nova_capsule Admin Panel',
     'admin.username': 'Username',
     'admin.password': 'Password',
     'admin.login': 'Log In',
@@ -333,8 +333,8 @@
       'nav.home': '首页', 'nav.about': '关于我们', 'nav.products': '产品中心', 'nav.advantages': '核心优势', 'nav.certifications': '资质认证', 'nav.projects': '项目案例', 'nav.cooperation': '合作流程', 'nav.news': '新闻资讯', 'nav.getQuote': '获取报价', 'nav.backHome': '返回首页',
       'hero.tag1': '高端预制旅居舱', 'hero.title1': '模块化太空旅居舱<br>定义高端旅居生活', 'hero.tag2': '滨海度假场景', 'hero.title2': '奢华居住<br>融入自然', 'hero.desc2': '270°全景观景窗，让海岸线快速升级为高端度假住宿目的地。', 'hero.tag3': '全气候认证', 'hero.title3': '−40°C 至 +55°C<br>适配多地形多气候', 'hero.desc3': '从高山到沙漠，我们的太空舱可在传统建筑难以落地的区域稳定运行。', 'hero.tag4': '全球交付', 'hero.title4': '全球运输<br>到场即可组装', 'hero.desc4': '标准集装箱运输，无需重型设备，3-4人2-3天可完成安装，显著降低物流成本。',
       'btn.exploreProducts': '查看产品', 'btn.requestQuote': '获取报价', 'btn.seeSpecs': '查看参数', 'btn.getStarted': '开始咨询', 'btn.howWeWork': '合作流程', 'btn.inquireNow': '立即询盘', 'btn.viewAllModels': '查看全部型号',
-      'about.subtitle': '关于 VLEGI', 'about.title': '全球模块化移动旅居解决方案供应商', 'about.p1': '赣企海外国际专注移动太空舱研发、生产与设计，为30多个国家客户交付高度集成的工厂预制旅居解决方案。', 'about.p2': '从高端生态度假村到政府应急住房，我们的专利模块化系统可适配不同需求、气候与地形。', 'about.countries': '出口国家', 'about.patents': '专利', 'about.projects': '+ 项目',
-      'products.subtitle': '产品中心', 'products.title': '预制旅居舱系列', 'products.desc': '覆盖轻奢营地舱、模块化旅居舱、办公舱与移动商业空间等完整产品线。', 'products.all': '全部型号', 'products.vlegi': 'VLEGI 标准系列', 'products.modular': '模块化系列', 'products.office': '办公系列', 'products.mobile': 'MOBILE HOME 系列', 'products.area': '面积', 'products.empty': '暂无产品。',
+      'about.subtitle': '关于 Nova_capsule', 'about.title': '全球模块化移动旅居解决方案供应商', 'about.p1': '赣企海外国际专注移动太空舱研发、生产与设计，为30多个国家客户交付高度集成的工厂预制旅居解决方案。', 'about.p2': '从高端生态度假村到政府应急住房，我们的专利模块化系统可适配不同需求、气候与地形。', 'about.countries': '出口国家', 'about.patents': '专利', 'about.projects': '+ 项目',
+      'products.subtitle': '产品中心', 'products.title': '预制旅居舱系列', 'products.desc': '覆盖轻奢营地舱、模块化旅居舱、办公舱与移动商业空间等完整产品线。', 'products.all': '全部型号', 'products.vlegi': 'Nova_capsule 标准系列', 'products.modular': '模块化系列', 'products.office': '办公系列', 'products.mobile': 'MOBILE HOME 系列', 'products.area': '面积', 'products.empty': '暂无产品。',
       'advantages.subtitle': '为什么选择我们', 'advantages.title': '为高品质项目而生', 'advantages.rapid.title': '快速部署', 'advantages.rapid.desc': '工厂预制，到场72小时内可完成组装，模块化锁定结构降低施工复杂度。', 'advantages.climate.title': '全气候适配', 'advantages.climate.desc': '15cm聚氨酯保温层，适配−40°C至+55°C，适用于沙漠、雪地等多种环境。', 'advantages.shipping.title': '节省运输成本', 'advantages.shipping.desc': '紧凑模块设计适配标准集装箱，相比传统预制建筑可节省50%+物流成本。', 'advantages.views.title': '全景视野', 'advantages.views.desc': '270°落地观景窗，铝合金框架搭配钢化玻璃，兼顾隐私与自然景观。', 'advantages.energy.title': '节能系统', 'advantages.energy.desc': '智能家居语音控制，可选光伏与雨水回收系统，支持低碳运营。', 'advantages.carbon.title': '低碳建造', 'advantages.carbon.desc': '可再生材料与无醛涂层，相比传统建筑减少约60%碳排放。',
       'cert.subtitle': '资质认证', 'cert.title': '品质实力认证', 'cert.iso': 'ISO 认证', 'cert.patent': '专利', 'cert.quality': '质量管理', 'cert.environment': '环境管理', 'cert.safety': '健康与安全', 'cert.utility': '实用新型', 'cert.design': '外观设计专利', 'cert.invention': '发明专利',
       'projects.subtitle': '项目案例', 'projects.title': '精选项目', 'projects.desc': '了解我们的模块化太空舱如何应用于海滨度假、生态营地、应急住房与商业办公等全球场景。', 'projects.details': '项目详情',
@@ -342,22 +342,22 @@
       'stats.countries': '出口国家', 'stats.projects': '完成项目', 'stats.patents': '拥有专利', 'stats.quality': '认证品质',
       'contact.subtitle': '联系我们', 'contact.title': '获取即时报价', 'contact.desc': '我们专注高端现代预制房屋设计与制造，采用先进工艺和优质材料，为全球项目提供可定制布局、稳定品质与工厂直供服务。', 'contact.location': '中国江西 · 全球发货',
       'form.name': '您的姓名 *', 'form.namePlaceholder': '请输入您的姓名', 'form.email': '邮箱地址 *', 'form.emailPlaceholder': '请输入邮箱', 'form.projectType': '项目类型 *', 'form.projectPlaceholder': '请选择项目类型', 'form.type.resort': '酒店 / 度假村', 'form.type.glamping': '露营 / 营地', 'form.type.government': '政府 / 应急住房', 'form.type.realestate': '地产开发', 'form.type.other': '其他', 'form.message': '留言', 'form.messagePlaceholder': '请说明项目需求、数量、地点等信息...', 'form.send': '发送询盘 →', 'form.sending': '发送中…', 'form.success': '感谢咨询！我们将在24小时内回复您。', 'form.failed': '提交失败', 'form.networkError': '网络异常，请稍后重试。',
-      'footer.company': '赣企海外国际进出口贸易（江西省）有限公司 — 全球模块化移动旅居解决方案供应商。', 'footer.companyShort': '赣企海外国际 — 全球模块化移动旅居解决方案供应商。', 'footer.product': '产品', 'footer.support': '支持', 'footer.contact': '联系', 'footer.cooperation': '合作流程', 'footer.specs': '规格参数', 'footer.afterSales': '售后服务', 'footer.location': '中国江西', 'footer.copy': '© 2026 VLEGI Space Capsule · 赣企海外国际。保留所有权利。',
-      'productPage.inside': '内部空间', 'productPage.interiorLayout': '室内布局', 'productPage.interiorDesc': '体验精致室内设计，让智能布局与全景视野融合。', 'productPage.loadingInterior': '内部图片加载中…', 'productPage.modernLiving': '为现代旅居<br>精心设计', 'productPage.summary': '每一款 VLEGI 太空舱都通过精细规划提升空间、采光与舒适度，优质材料、智能分区和全景窗共同营造高端居住体验。', 'productPage.description': '产品介绍', 'productPage.specifications': '规格参数', 'productPage.techDetails': '技术详情', 'productPage.highlights': '产品亮点', 'productPage.keyFeatures': '核心特点', 'productPage.applications': '应用场景', 'productPage.idealScenarios': '理想场景', 'productPage.interested': '对该型号感兴趣？', 'productPage.ctaDesc': '联系我们获取价格、定制方案与交付周期。', 'productPage.view3dHero': '点击查看3D效果',
-      'newsPage.subtitle': '新闻资讯', 'newsPage.title': '预制旅居行业洞察', 'newsPage.desc': '了解 VLEGI 项目案例、模块化建筑趋势，以及度假村、营地、景区和商业空间产品资讯。', 'newsPage.chip1': '太空旅居舱', 'newsPage.chip2': '全球项目', 'newsPage.chip3': '工厂直供', 'newsPage.loading': '新闻加载中…', 'newsPage.empty': '暂无新闻，请稍后查看 VLEGI 最新动态。', 'newsPage.loadError': '新闻加载失败，请稍后重试。', 'newsPage.readMore': '阅读全文 →', 'newsPage.noContent': '暂无正文内容。',
-      'admin.loginHeading': 'VLEGI 后台管理', 'admin.username': '用户名', 'admin.password': '密码', 'admin.login': '登 录', 'admin.backSite': '返回官网首页', 'admin.loginFailed': '登录失败', 'admin.dashboard': '控制台', 'admin.productMgmt': '产品管理', 'admin.newsMgmt': '新闻管理', 'admin.visitStats': '流量统计', 'admin.returnSite': '返回官网', 'admin.logout': '退出', 'admin.messages': '访客留言', 'admin.loading': '加载中…', 'admin.noMessages': '暂无留言', 'admin.noProducts': '暂无产品，点击右上角新增', 'admin.noNews': '暂无新闻', 'admin.addProduct': '+ 新增产品', 'admin.editProduct': '编辑产品', 'admin.addNews': '+ 新增新闻', 'admin.editNews': '编辑新闻', 'admin.save': '保存', 'admin.cancel': '取消', 'admin.upload': '上传', 'admin.edit': '编辑', 'admin.delete': '删除', 'admin.refresh': '刷新', 'admin.filter': '筛选', 'admin.allDates': '全部日期', 'admin.id': 'ID', 'admin.image': '图片', 'admin.cover': '封面', 'admin.name': '姓名', 'admin.email': '邮箱', 'admin.projectType': '项目类型', 'admin.message': '留言', 'admin.time': '时间', 'admin.series': '系列', 'admin.area': '面积', 'admin.tag': '标签', 'admin.actions': '操作', 'admin.title': '标题', 'admin.summary': '摘要', 'admin.country': '国家', 'admin.ip': '访客IP', 'admin.page': '访问页面', 'admin.browser': '浏览器', 'admin.todayVisits': '今日访问', 'admin.totalVisits': '累计访问', 'admin.countriesRegions': '国家/地区', 'admin.statDays': '统计天数', 'admin.avgDaily': '日均访问', 'admin.todayCountries': '今日国家数', 'admin.countryDistribution': '国家 / 地区分布', 'admin.visits': '访问次数', 'admin.share': '占比', 'admin.dailyTraffic': '每日流量', 'admin.visitorDetails': '访客明细', 'admin.productName': '产品名称 *', 'admin.productRequired': '产品名称不能为空', 'admin.newsTitleRequired': '新闻标题不能为空', 'admin.saveFailed': '保存失败: ', 'admin.deleteProductConfirm': '请再次确认：删除后该产品将从官网产品列表移除，是否继续？', 'admin.deleteNewsConfirm': '请再次确认：删除后该新闻将从官网新闻列表移除，是否继续？', 'admin.productDeleted': '产品已删除', 'admin.newsDeleted': '新闻已删除', 'admin.uploadSuccess': '图片上传成功，已写入URL', 'admin.coverUploadSuccess': '封面上传成功，已写入URL', 'admin.uploadFailed': '上传失败'
+      'footer.company': '赣企海外国际进出口贸易（江西省）有限公司 — 全球模块化移动旅居解决方案供应商。', 'footer.companyShort': '赣企海外国际 — 全球模块化移动旅居解决方案供应商。', 'footer.product': '产品', 'footer.support': '支持', 'footer.contact': '联系', 'footer.cooperation': '合作流程', 'footer.specs': '规格参数', 'footer.afterSales': '售后服务', 'footer.location': '中国江西', 'footer.copy': '© 2026 Nova_capsule Space Capsule · 赣企海外国际。保留所有权利。',
+      'productPage.inside': '内部空间', 'productPage.interiorLayout': '室内布局', 'productPage.interiorDesc': '体验精致室内设计，让智能布局与全景视野融合。', 'productPage.loadingInterior': '内部图片加载中…', 'productPage.modernLiving': '为现代旅居<br>精心设计', 'productPage.summary': '每一款 Nova_capsule 太空舱都通过精细规划提升空间、采光与舒适度，优质材料、智能分区和全景窗共同营造高端居住体验。', 'productPage.description': '产品介绍', 'productPage.specifications': '规格参数', 'productPage.techDetails': '技术详情', 'productPage.highlights': '产品亮点', 'productPage.keyFeatures': '核心特点', 'productPage.applications': '应用场景', 'productPage.idealScenarios': '理想场景', 'productPage.interested': '对该型号感兴趣？', 'productPage.ctaDesc': '联系我们获取价格、定制方案与交付周期。', 'productPage.view3dHero': '点击查看3D效果',
+      'newsPage.subtitle': '新闻资讯', 'newsPage.title': '预制旅居行业洞察', 'newsPage.desc': '了解 Nova_capsule 项目案例、模块化建筑趋势，以及度假村、营地、景区和商业空间产品资讯。', 'newsPage.chip1': '太空旅居舱', 'newsPage.chip2': '全球项目', 'newsPage.chip3': '工厂直供', 'newsPage.loading': '新闻加载中…', 'newsPage.empty': '暂无新闻，请稍后查看 Nova_capsule 最新动态。', 'newsPage.loadError': '新闻加载失败，请稍后重试。', 'newsPage.readMore': '阅读全文 →', 'newsPage.noContent': '暂无正文内容。',
+      'admin.loginHeading': 'Nova_capsule 后台管理', 'admin.username': '用户名', 'admin.password': '密码', 'admin.login': '登 录', 'admin.backSite': '返回官网首页', 'admin.loginFailed': '登录失败', 'admin.dashboard': '控制台', 'admin.productMgmt': '产品管理', 'admin.newsMgmt': '新闻管理', 'admin.visitStats': '流量统计', 'admin.returnSite': '返回官网', 'admin.logout': '退出', 'admin.messages': '访客留言', 'admin.loading': '加载中…', 'admin.noMessages': '暂无留言', 'admin.noProducts': '暂无产品，点击右上角新增', 'admin.noNews': '暂无新闻', 'admin.addProduct': '+ 新增产品', 'admin.editProduct': '编辑产品', 'admin.addNews': '+ 新增新闻', 'admin.editNews': '编辑新闻', 'admin.save': '保存', 'admin.cancel': '取消', 'admin.upload': '上传', 'admin.edit': '编辑', 'admin.delete': '删除', 'admin.refresh': '刷新', 'admin.filter': '筛选', 'admin.allDates': '全部日期', 'admin.id': 'ID', 'admin.image': '图片', 'admin.cover': '封面', 'admin.name': '姓名', 'admin.email': '邮箱', 'admin.projectType': '项目类型', 'admin.message': '留言', 'admin.time': '时间', 'admin.series': '系列', 'admin.area': '面积', 'admin.tag': '标签', 'admin.actions': '操作', 'admin.title': '标题', 'admin.summary': '摘要', 'admin.country': '国家', 'admin.ip': '访客IP', 'admin.page': '访问页面', 'admin.browser': '浏览器', 'admin.todayVisits': '今日访问', 'admin.totalVisits': '累计访问', 'admin.countriesRegions': '国家/地区', 'admin.statDays': '统计天数', 'admin.avgDaily': '日均访问', 'admin.todayCountries': '今日国家数', 'admin.countryDistribution': '国家 / 地区分布', 'admin.visits': '访问次数', 'admin.share': '占比', 'admin.dailyTraffic': '每日流量', 'admin.visitorDetails': '访客明细', 'admin.productName': '产品名称 *', 'admin.productRequired': '产品名称不能为空', 'admin.newsTitleRequired': '新闻标题不能为空', 'admin.saveFailed': '保存失败: ', 'admin.deleteProductConfirm': '请再次确认：删除后该产品将从官网产品列表移除，是否继续？', 'admin.deleteNewsConfirm': '请再次确认：删除后该新闻将从官网新闻列表移除，是否继续？', 'admin.productDeleted': '产品已删除', 'admin.newsDeleted': '新闻已删除', 'admin.uploadSuccess': '图片上传成功，已写入URL', 'admin.coverUploadSuccess': '封面上传成功，已写入URL', 'admin.uploadFailed': '上传失败'
     }
   };
 
   Object.assign(PACKS['zh-CN'], {
-    'meta.homeTitle': 'VLEGI — 模块化太空旅居舱 | 预制住房解决方案',
-    'meta.newsTitle': '新闻资讯 — VLEGI 太空舱',
-    'meta.productTitle': '产品详情 — VLEGI 太空舱',
-    'meta.adminLoginTitle': '后台登录 — VLEGI Admin',
-    'meta.adminHomeTitle': '后台首页 — VLEGI Admin',
-    'meta.adminProductTitle': '产品管理 — VLEGI Admin',
-    'meta.adminNewsTitle': '新闻管理 — VLEGI Admin',
-    'meta.adminVisitTitle': '流量统计 — VLEGI Admin',
+    'meta.homeTitle': 'Nova_capsule — 模块化太空旅居舱 | 预制住房解决方案',
+    'meta.newsTitle': '新闻资讯 — Nova_capsule 太空舱',
+    'meta.productTitle': '产品详情 — Nova_capsule 太空舱',
+    'meta.adminLoginTitle': '后台登录 — Nova_capsule Admin',
+    'meta.adminHomeTitle': '后台首页 — Nova_capsule Admin',
+    'meta.adminProductTitle': '产品管理 — Nova_capsule Admin',
+    'meta.adminNewsTitle': '新闻管理 — Nova_capsule Admin',
+    'meta.adminVisitTitle': '流量统计 — Nova_capsule Admin',
     'productPage.capacity': '容纳人数',
     'productPage.dimensions': '尺寸',
     'productPage.temperature': '温度范围',
@@ -410,7 +410,7 @@
       'cooperation.subtitle': q.cooperation, 'newsPage.subtitle': q.news, 'newsPage.title': q.news,
       'footer.product': q.products, 'footer.support': q.cooperation, 'footer.contact': q.contact,
       'contact.subtitle': q.contact, 'contact.title': q.quote,
-      'form.send': q.send, 'admin.loginHeading': `VLEGI ${q.admin}`, 'admin.login': q.login,
+      'form.send': q.send, 'admin.loginHeading': `Nova_capsule ${q.admin}`, 'admin.login': q.login,
       'admin.logout': q.logout, 'admin.dashboard': q.admin, 'admin.returnSite': q.back,
       'admin.productMgmt': q.products, 'admin.newsMgmt': q.news, 'admin.visitStats': q.admin,
       'admin.addProduct': `+ ${q.products}`, 'admin.addNews': `+ ${q.news}`,

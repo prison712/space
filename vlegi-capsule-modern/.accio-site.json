@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "siteId": "vlegi-capsule-modern",
+  "name": "vlegi-capsule-modern",
+  "kind": "react-vite",
+  "devCommand": "vite",
+  "buildCommand": "vite build",
+  "outputDir": "dist",
+  "entry": "index.html",
+  "databaseUrl": "https://supabase.com/dashboard/project/niifwrdpxurireneesiu",
+  "createdBy": "accio-site-builder",
+  "createdAt": "2026-07-31T03:45:38.610Z",
+  "updatedAt": "2026-07-31T05:43:41.828Z",
+  "integrations": {
+    "supabase": {
+      "projectUrl": "https://niifwrdpxurireneesiu.supabase.co",
+      "projectRef": "niifwrdpxurireneesiu",
+      "dashboardUrl": "https://supabase.com/dashboard/project/niifwrdpxurireneesiu",
+      "connectedAt": "2026-07-31T05:43:41.828Z",
+      "updatedAt": "2026-07-31T05:43:41.828Z"
+    }
+  },
+  "installedAt": "2026-07-31T06:02:52.181Z"
+}
